@@ -28,6 +28,18 @@ const languagesMap: LanguageMap = {
     label: "English",
     icon: "🇬🇧",
   },
+  ar: {
+    label: "العربية",
+    icon: "🇸🇦",
+  },
+  fr: {
+    label: "Français",
+    icon: "🇫🇷",
+  },
+  es: {
+    label: "Español",
+    icon: "🇪🇸",
+  },
 };
 
 export function LanguageToggle() {

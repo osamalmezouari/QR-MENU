@@ -158,10 +158,13 @@ CREATE TABLE IF NOT EXISTS public.variant_translations (
   PRIMARY KEY (language_id, dish_variant_id)
 );
 
--- Insert some default languages
+-- Insert default languages
 INSERT INTO public.languages (name, iso_code, flag_url) VALUES
-  ('English', 'en', ''),
-  ('Polish', 'pl', '')
+  ('English', 'en', 'https://flagsapi.com/GB/flat/64.png'),
+  ('Polish', 'pl', 'https://flagsapi.com/PL/flat/64.png'),
+  ('Arabic', 'ar', 'https://flagsapi.com/SA/flat/64.png'),
+  ('French', 'fr', 'https://flagsapi.com/FR/flat/64.png'),
+  ('Spanish', 'es', 'https://flagsapi.com/ES/flat/64.png')
 ON CONFLICT (name) DO NOTHING;
 
 COMMENT ON SCHEMA public IS 'FeastQR application data schema - all menus, dishes, and related data';

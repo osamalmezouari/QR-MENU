@@ -10,8 +10,14 @@ import { getOptions, type Language } from "~/i18n/settings";
 import { zodI18nMap } from "zod-i18n-map";
 import zodMessages from "~/i18n/locales/pl/zod";
 import zodMessagesEn from "~/i18n/locales/en/zod";
+import zodMessagesAr from "~/i18n/locales/ar/zod";
+import zodMessagesFr from "~/i18n/locales/fr/zod";
+import zodMessagesEs from "~/i18n/locales/es/zod";
 import messages from "~/i18n/locales/pl/common";
 import messagesEn from "~/i18n/locales/en/common";
+import messagesAr from "~/i18n/locales/ar/common";
+import messagesFr from "~/i18n/locales/fr/common";
+import messagesEs from "~/i18n/locales/es/common";
 
 export const langaugeCookieExpirationTimeMs = 1000 * 60 * 60 * 24 * 365;
 
@@ -34,6 +40,18 @@ void i18next
       en: {
         zod: zodMessagesEn,
         common: messagesEn,
+      },
+      ar: {
+        zod: zodMessagesAr,
+        common: messagesAr,
+      },
+      fr: {
+        zod: zodMessagesFr,
+        common: messagesFr,
+      },
+      es: {
+        zod: zodMessagesEs,
+        common: messagesEs,
       },
     },
     lng: undefined,

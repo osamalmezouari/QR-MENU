@@ -13,7 +13,7 @@ const messages: Resources["common"] = {
     title: "التسجيل",
     submitButton: "التسجيل",
     loginButton: "تسجيل الدخول",
-    checkYourEmail ForConfirmation: "تحقق من بريدك الإلكتروني للتأكيد",
+    checkYourEmailForConfirmation: "تحقق من بريدك الإلكتروني للتأكيد",
   },
   resetPassword: {
     title: "إعادة تعيين كلمة المرور",

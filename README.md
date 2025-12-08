@@ -36,6 +36,76 @@ pnpm install
 
 - Copy the .env.example into .env and fill out the envs
 
+## Local PostgreSQL Setup (Recommended for Development) 🐘
+
+This project now supports using a local PostgreSQL database while keeping Supabase for authentication and file storage only.
+
+### Prerequisites
+
+- PostgreSQL installed locally (PostgreSQL 12 or higher)
+- PostgreSQL server running on localhost:5432
+
+### Setup Steps
+
+1. **Create the database:**
+
+```bash
+# Connect to PostgreSQL
+psql -U postgres
+
+# Create the database
+CREATE DATABASE feastqr;
+
+# Exit psql
+\q
+```
+
+2. **Initialize the database schema:**
+
+```bash
+# Run the initialization script
+psql -U postgres -d feastqr -f database/init.sql
+```
+
+Or use Prisma to push the schema:
+
+```bash
+pnpm prisma db push
+```
+
+3. **Configure environment variables:**
+
+Copy `.env.example` to `.env` and update with your local configuration:
+
+```env
+# Supabase - For Auth and Storage Only
+NEXT_PUBLIC_SUPABASE_URL=https://<YOUR_PROJECT_ID>.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=<your-anon-key>
+SUPABASE_SERVICE_KEY=<your-service-key>
+
+# Local PostgreSQL Database
+DATABASE_URL="postgresql://postgres:0000@localhost:5432/feastqr"
+DIRECT_URL="postgresql://postgres:0000@localhost:5432/feastqr"
+```
+
+4. **Generate Prisma Client:**
+
+```bash
+pnpm prisma generate
+```
+
+5. **Run the project:**
+
+```bash
+pnpm dev
+```
+
+### Architecture Notes
+
+- **Supabase**: Used ONLY for authentication (sign up, login, OAuth) and file storage (images)
+- **Local PostgreSQL**: Stores all application data (menus, dishes, categories, profiles, subscriptions)
+- **Profile Sync**: User profiles are automatically synced from Supabase auth to your local database on login
+
 ## If you want to develop on local supabase instance, follow the steps below: 👨‍💻
 
 Then go to supabase/config.toml file and change your service name.

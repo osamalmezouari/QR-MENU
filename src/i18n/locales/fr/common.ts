@@ -442,8 +442,21 @@ const messages: Resources["common"] = {
     subscriptionCancelled: "Abonnement annulé",
     subscriptionCancelledDescription:
       "N'hésitez pas à nous faire part de vos commentaires sur la façon dont nous pouvons nous améliorer ! support@feastqr.com",
-    somethingWentWrong: "Quelque chose s'est mal passé.",
+    somethingWentWrong: "Quelque chose s'est mal passé",
     tryAgainLater: "Réessayez plus tard.",
+  },
+  footer: {
+    aboutUs: "À propos de nous",
+    whatWeDo: "Ce que nous faisons",
+    contactUs: "Nous contacter",
+    followUs: "Suivez-nous",
+    legal: "Légal",
+    privacyPolicy: "Politique de confidentialité",
+    termsAndConditions: "Termes & Conditions",
+    refundPolicy: "Politique de remboursement",
+    discordCommunity: "Communauté Discord",
+    twitterPage: "Page Twitter",
+    ventures: "Miłosz Jankiewicz ventures.",
   },
 };
 

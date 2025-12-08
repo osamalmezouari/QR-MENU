@@ -441,6 +441,19 @@ const messages = {
     somethingWentWrong: "Coś poszło nie tak. ",
     tryAgainLater: "Spróbuj ponownie później.",
   },
+  footer: {
+    aboutUs: "O nas",
+    whatWeDo: "Co robimy",
+    contactUs: "Skontaktuj się z nami",
+    followUs: "Obserwuj nas",
+    legal: "Prawne",
+    privacyPolicy: "Polityka prywatności",
+    termsAndConditions: "Regulamin",
+    refundPolicy: "Polityka zwrotów",
+    discordCommunity: "Społeczność Discord",
+    twitterPage: "Strona Twitter",
+    ventures: "Miłosz Jankiewicz ventures.",
+  },
 };
 
 export default messages;

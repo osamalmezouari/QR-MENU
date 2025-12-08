@@ -445,6 +445,19 @@ const messages: Resources["common"] = {
     somethingWentWrong: "Algo salió mal.",
     tryAgainLater: "Inténtalo de nuevo más tarde.",
   },
+  footer: {
+    aboutUs: "Sobre nosotros",
+    whatWeDo: "Lo que hacemos",
+    contactUs: "Contáctanos",
+    followUs: "Síguenos",
+    legal: "Legal",
+    privacyPolicy: "Política de privacidad",
+    termsAndConditions: "Términos y condiciones",
+    refundPolicy: "Política de reembolso",
+    discordCommunity: "Comunidad de Discord",
+    twitterPage: "Página de Twitter",
+    ventures: "Miłosz Jankiewicz ventures.",
+  },
 };
 
 export default messages;

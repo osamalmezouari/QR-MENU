@@ -445,6 +445,19 @@ const messages: Resources["common"] = {
     somethingWentWrong: "حدث خطأ ما.",
     tryAgainLater: "حاول مرة أخرى لاحقًا.",
   },
+  footer: {
+    aboutUs: "من نحن",
+    whatWeDo: "ما نفعله",
+    contactUs: "اتصل بنا",
+    followUs: "تابعنا",
+    legal: "قانوني",
+    privacyPolicy: "سياسة الخصوصية",
+    termsAndConditions: "الشروط والأحكام",
+    refundPolicy: "سياسة الاسترداد",
+    discordCommunity: "مجتمع Discord",
+    twitterPage: "صفحة Twitter",
+    ventures: "Miłosz Jankiewicz ventures.",
+  },
 };
 
 export default messages;

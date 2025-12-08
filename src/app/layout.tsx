@@ -49,12 +49,16 @@ const font = Roboto({
 
 async function RootLayout({ children }: { children: React.ReactNode }) {
   const initialLanguage = detectLanguage(); // Detect on server, pass to client
+  
+  // Determine text direction based on language
+  const isRTL = initialLanguage === 'ar';
+  const textDirection = isRTL ? 'rtl' : 'ltr';
 
   const user = await getServerUser();
 
   return (
     <>
-      <html lang={initialLanguage}>
+      <html lang={initialLanguage} dir={textDirection}>
         <head />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <body

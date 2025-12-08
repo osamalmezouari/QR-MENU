@@ -30,7 +30,7 @@ INSERT INTO "public"."languages" ("id", "name", "iso_code", "flag_url") VALUES
 	('0754133c-0c7d-4c66-a26e-5c07922d12ad', 'Abkhazian', 'GE', 'https://flagsapi.com/GE/flat/64.png'),
 	('6a373f45-a818-402b-b990-958fa74d666c', 'Afrikaans', 'ZA', 'https://flagsapi.com/ZA/flat/64.png'),
 	('b5e11ba1-c2f9-4275-8353-27b32a0efc50', 'Amharic', 'ET', 'https://flagsapi.com/ET/flat/64.png'),
-	('70ea2f77-b6f7-49a7-9ad0-02a1a7913d8a', 'Arabic', 'AE', 'https://flagsapi.com/AE/flat/64.png'),
+	('70ea2f77-b6f7-49a7-9ad0-02a1a7913d8a', 'Arabic', 'ar', 'https://flagsapi.com/SA/flat/64.png'),
 	('f1ab07aa-38c6-47a5-aaed-63ad02e82afd', 'Assamese', 'IN', 'https://flagsapi.com/IN/flat/64.png'),
 	('c635e92d-37c1-436b-859c-142302459723', 'Aymara', 'BO', 'https://flagsapi.com/BO/flat/64.png'),
 	('14f1ba6a-c319-4144-a262-bf2010e92b61', 'Azerbaijani', 'AZ', 'https://flagsapi.com/AZ/flat/64.png'),

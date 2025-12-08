@@ -22,7 +22,6 @@
   "dependencies": {
     "@headlessui/react": "^1.7.17",
     "@hookform/resolvers": "^3.3.2",
-    "@prisma/client": "7.1.0",
     "@radix-ui/react-accordion": "^1.1.2",
     "@radix-ui/react-alert-dialog": "^1.0.5",
     "@radix-ui/react-aspect-ratio": "^1.0.3",
@@ -78,6 +77,7 @@
     "zod-i18n-map": "^2.20.0"
   },
   "devDependencies": {
+    "@prisma/client": "5.20.0",
     "@types/eslint": "^8.44.4",
     "@types/node": "^18.18.5",
     "@types/ramda": "^0.29.6",
@@ -94,7 +94,7 @@
     "postcss": "^8.4.31",
     "prettier": "^3.0.3",
     "prettier-plugin-tailwindcss": "^0.5.6",
-    "prisma": "^7.1.0",
+    "prisma": "^5.20.0",
     "prisma-case-format": "^1.7.3",
     "tailwindcss": "^3.3.3",
     "typescript": "^5.2.2"

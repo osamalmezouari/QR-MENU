@@ -12,6 +12,7 @@ import { ZodError } from "zod";
 
 import { db } from "~/server/db";
 import { getUserAsAdmin } from "../supabase/supabaseClient";
+import { syncUserProfile } from "../db/syncUserProfile";
 
 /**
  * This is the actual context you will use in your router. It will be used to process every request
@@ -25,6 +26,16 @@ export const createTRPCContext = async (opts: { headers: Headers }) => {
   const authToken = headers.get("authorization");
 
   const { user } = authToken ? await getUserAsAdmin(authToken) : { user: null };
+
+  // Sync user profile from Supabase auth to local database
+  if (user) {
+    try {
+      await syncUserProfile(db, user);
+    } catch (error) {
+      console.error("Failed to sync user profile:", error);
+      // Continue even if sync fails - the user is still authenticated
+    }
+  }
 
   return {
     ...opts,

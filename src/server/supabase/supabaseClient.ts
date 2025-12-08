@@ -4,6 +4,18 @@ import { type Database } from "./supabaseTypes";
 
 import { env } from "~/env.mjs";
 
+/**
+ * Supabase Client Configuration
+ * 
+ * IMPORTANT: Supabase is used ONLY for:
+ * 1. Authentication (user sign up, login, password reset, OAuth, etc.)
+ * 2. File Storage (menu images, dish images, logos)
+ * 
+ * All application data (menus, dishes, categories, profiles, etc.) is stored
+ * in the local PostgreSQL database configured via Prisma.
+ */
+
+
 export const getServiceSupabase = () =>
   createClient<Database>(
     env.NEXT_PUBLIC_SUPABASE_URL,

@@ -1,121 +1,183 @@
 "use client";
 
 import React from "react";
-import { useState } from "react";
 import { Icons } from "~/components/Icons";
-import { PricingToggle } from "./PricingToggle";
-import { useTranslation } from "react-i18next";
 import Link from "next/link";
+import { ScrollAnimate } from "~/components/ScrollAnimate/ScrollAnimate";
 
 export function PricingSection() {
-  const [enabled, setEnabled] = useState(false);
-  const { t } = useTranslation();
   const pricingOptions = [
     {
-      price: "$6.99",
-      yearlyPrice: "$59.99",
-      name: t("landingPage.pricing.standard.name"),
-      description: t("landingPage.pricing.standard.description"),
+      name: "Starter",
+      subtitle: "1 Restaurant",
+      originalPrice: "$84",
+      price: "$59",
+      period: "/year",
+      description: "Perfect for single-location restaurants",
       features: [
-        t("landingPage.pricing.standard.feature1"),
-        t("landingPage.pricing.standard.feature2"),
-        t("landingPage.pricing.standard.feature3"),
+        "Manage 1 restaurant",
+        "Digital QR menu with instant updates",
+        "Multi-language support (AR, EN, FR, ES, PL)",
+        "Menu categories & dish variants",
+        "Nutritional info & dietary tags",
+        "Generate QR codes & unique menu URL",
+        "Publish/unpublish menus anytime",
       ],
-      backgroundColor: "#FFFFFF",
-      buttonColor: "bg-[F2B53C]/10",
-      buttonTextColor: "text-black",
-      tagColor: "bg-gray-200",
-      tagTextColor: "text-black",
+      featured: false,
+      buttonText: "Get Started",
+      buttonStyle: "outline",
     },
-
     {
-      name: t("landingPage.pricing.enterprise.name"),
-      price: t("landingPage.pricing.enterprise.price"),
-      yearlyPrice: t("landingPage.pricing.enterprise.yearlyPrice"),
-      description: t("landingPage.pricing.enterprise.description"),
+      name: "Pro",
+      subtitle: "Up to 3 Restaurants",
+      originalPrice: "$222",
+      price: "$156",
+      period: "/year",
+      description: "Best for growing restaurant groups",
       features: [
-        t("landingPage.pricing.enterprise.feature1"),
-        t("landingPage.pricing.enterprise.feature2"),
-        t("landingPage.pricing.enterprise.feature3"),
+        "Manage up to 3 restaurants",
+        "All Starter features per restaurant",
+        "Multi-restaurant dashboard",
+        "Personalized onboarding support",
+        "Multi-language menus per restaurant",
+        "QR code generation per location",
+        "Priority customer support",
       ],
-      extraBenefits: t("landingPage.pricing.enterprise.extraBenefits"),
-      backgroundColor: "#ffffff",
-      borderColor: "#F2B53C",
-      buttonColor: "bg-[#F2B53C]",
-      buttonTextColor: "text-white",
-      tagColor: "bg-gray-200",
-      tagTextColor: "text-black",
+      featured: true,
+      buttonText: "Choose Pro",
+      buttonStyle: "primary",
+    },
+    {
+      name: "Business",
+      subtitle: "More than 3 Restaurants",
+      originalPrice: "",
+      price: "Costum",
+      period: "/year",
+      description: "Ideal for franchises & large groups",
+      features: [
+        "Manage 3+ restaurants",
+        "All Pro features",
+        "Flexible per-restaurant pricing",
+        "Custom onboarding & priority support",
+        "Multi-language menus for all locations",
+        "Dedicated account management",
+        "Perfect for franchises",
+      ],
+      featured: false,
+      buttonText: "Contact Sales",
+      buttonStyle: "outline",
     },
   ];
 
   return (
-    <section className="pricing__section mx-auto max-w-5xl py-20">
-      <div className="pricing-headline flex flex-col gap-y-2">
-        <div className="flex flex-col items-center justify-center gap-y-3">
-          <h3 className="mx-auto max-w-xs text-center text-3xl font-bold leading-[1.15] text-black sm:text-4xl md:mx-0 md:max-w-full">
-            Ready to start with us?
-          </h3>
-          <p className="text-sm text-slate-700/70">
-            Choose the best package that suits you
-          </p>
+    <section id="pricing" className="relative bg-white pb-24 pt-8 lg:pb-32 lg:pt-12">
+      <div className="container px-4">
+        {/* Section Header */}
+        <div className="mb-16 flex flex-col items-center text-center">
+          <ScrollAnimate variant="fade-up">
+            <span className="mb-4 text-sm font-medium uppercase tracking-widest text-[#FF811A]">
+              Pricing Plans
+            </span>
+          </ScrollAnimate>
+          <ScrollAnimate variant="fade-up" delay={100}>
+            <h2 className="font-fraunces mb-6 max-w-3xl text-4xl text-[#1C1C1C] md:text-5xl">
+              Simple, Transparent{" "}
+              <span className="text-[#FF811A]">Pricing</span>
+            </h2>
+          </ScrollAnimate>
+          <ScrollAnimate variant="fade-up" delay={200}>
+            <p className="max-w-2xl text-lg text-[#696969]">
+              Choose the plan that fits your restaurant. All plans include yearly billing with no hidden fees.
+            </p>
+          </ScrollAnimate>
         </div>
-        <div className="mt-8 flex justify-center">
-          <PricingToggle enabled={enabled} setEnabled={setEnabled} />
-        </div>
-        <div className="pricing-card mx-auto grid w-full max-w-3xl gap-6 px-10 py-8 md:grid-cols-2 lg:px-14 lg:py-12 lg:pb-20 lg:pt-8 xl:px-2">
+
+        {/* Pricing Cards */}
+        <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-3">
           {pricingOptions.map((option, index) => (
-            <div
-              key={index}
-              className={`card pricing-card-box flex h-fit w-full flex-col rounded-xl border border-[#d4d4d440] `}
-              style={{ borderColor: option.borderColor }}
-            >
-              <div className="">
-                <div className="flex flex-col gap-y-2 p-5">
-                  <p className={` text-2xl font-semibold text-[#295D4E]`}>
+            <ScrollAnimate key={index} variant="fade-up" delay={index * 150}>
+              <div
+                className={`group relative flex flex-col overflow-hidden rounded-2xl border transition-all duration-300 h-full ${
+                  option.featured
+                    ? "border-[#FF811A] bg-white shadow-xl shadow-[#FF811A]/10 scale-105 z-10"
+                    : "border-gray-200 bg-white shadow-sm hover:border-[#FF811A]/30 hover:shadow-lg"
+                }`}
+              >
+                {/* Discount Badge */}
+                <div className="absolute -right-8 top-6 rotate-45 bg-red-500 px-10 py-1 text-xs font-bold text-white shadow-md">
+                  -30%
+                </div>
+
+                {/* Featured Badge */}
+                {option.featured && (
+                  <div className="bg-[#FF811A] px-4 py-2 text-center text-sm font-semibold text-white">
+                    Most Popular
+                  </div>
+                )}
+
+                <div className="flex flex-1 flex-col p-8">
+                  {/* Plan Name */}
+                  <h3 className="font-fraunces text-2xl text-[#1C1C1C]">
                     {option.name}
+                  </h3>
+                  <p className="mt-1 text-sm text-[#FF811A] font-medium">
+                    {option.subtitle}
                   </p>
-                  <p className="text-xs font-medium text-zinc-500">
+                  <p className="mt-2 text-sm text-[#696969]">
                     {option.description}
                   </p>
-                  <h3 className="mt-5 text-sm font-medium text-slate-500/70">
-                    <span className="text-3xl font-[620] text-slate-800">
-                      {enabled ? option.yearlyPrice : option.price}
-                      <span className="text-sm font-medium text-zinc-500">
-                        {enabled ? "/year" : "/month"}
+
+                  {/* Price */}
+                  <div className="mt-6">
+                    <div className="flex items-baseline gap-2">
+                      <span className="text-lg text-[#696969] line-through">
+                        {option.originalPrice}
                       </span>
-                    </span>
-                  </h3>
+                      <span className="font-fraunces text-5xl text-[#1C1C1C]">
+                        {option.price}
+                      </span>
+                      <span className="text-[#696969]">{option.period}</span>
+                    </div>
+                  </div>
+
+                  {/* Features */}
+                  <ul className="mt-8 flex-1 space-y-4">
+                    {option.features.map((feature, idx) => (
+                      <li key={idx} className="flex items-start gap-3">
+                        <span className={`mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full ${
+                          option.featured ? "bg-[#FF811A]" : "bg-[#FF811A]/10"
+                        }`}>
+                          <Icons.check className={`h-3 w-3 ${option.featured ? "text-white" : "text-[#FF811A]"}`} />
+                        </span>
+                        <span className="text-sm text-[#696969]">{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  {/* CTA Button */}
+                  <Link
+                    href={option.name === "Business" ? "mailto:support@feastqr.com" : "/login"}
+                    className={`mt-8 flex h-14 w-full items-center justify-center rounded-xl text-base font-semibold transition-all duration-300 ${
+                      option.buttonStyle === "primary"
+                        ? "bg-[#FF811A] text-white hover:bg-[#E5740F] hover:shadow-lg hover:shadow-[#FF811A]/25"
+                        : "border-2 border-[#FF811A]/30 text-[#FF811A] hover:border-[#FF811A] hover:bg-[#FF811A]/5"
+                    }`}
+                  >
+                    {option.buttonText}
+                    <Icons.arrowRight className="ml-2 h-4 w-4" />
+                  </Link>
                 </div>
               </div>
-
-              <div className="pricing-features flex flex-col gap-y-5 p-5">
-                {option.extraBenefits && (
-                  <p className="text-sm font-[400] text-[#7D7D82]">
-                    {option.extraBenefits}
-                  </p>
-                )}
-                {option.features.map((feature, idx) => (
-                  <div key={idx} className="flex gap-x-3">
-                    <Icons.check className="text-xl text-[#295D4E]" />
-                    <p className="text-sm text-[#486581]">{feature}</p>
-                  </div>
-                ))}
-                <Link
-                  href="/dashboard"
-                  className={`my-2 flex h-12 w-full items-center justify-center rounded-full border border-slate-500 text-base  font-bold transition duration-200 hover:shadow-lg hover:drop-shadow-lg lg:text-lg ${option.buttonColor} ${option.buttonTextColor}`}
-                >
-                  <span
-                    className="tracking-tight"
-                    style={{ color: option.buttonTextColor }}
-                  >
-                    Choose Plan
-                  </span>
-                  <Icons.arrowRight className="ml-2" />
-                </Link>
-              </div>
-            </div>
+            </ScrollAnimate>
           ))}
         </div>
+
+        {/* Payment Note */}
+        <ScrollAnimate variant="fade-up" delay={500}>
+          <p className="mt-12 text-center text-sm text-[#696969]">
+            Payment via bank transfer. Get instant access to your account with flexible 24-hour payment terms.
+          </p>
+        </ScrollAnimate>
       </div>
     </section>
   );

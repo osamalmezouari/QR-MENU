@@ -2,14 +2,31 @@
 
 import React from "react";
 import { UserAccountNav } from "./molecules/UserAccountNav";
-import { MainNav, type NavItem } from "./molecules/MainNav";
-import { cn } from "~/utils/cn";
-import { buttonVariants } from "../ui/button";
+import { type NavItem } from "./molecules/MainNav";
 import Link from "next/link";
 import { useUser } from "~/providers/AuthProvider/AuthProvider";
 import { LanguageToggle } from "../LanguageToggle/LanguageToggle";
 import { useTranslation } from "react-i18next";
 import { TranslatedText } from "../TranslatedText";
+import { Fraunces, Urbanist } from "next/font/google";
+import { FeastQRLogo } from "./molecules/FeastQRLogo";
+import { cn } from "~/utils/cn";
+import { Icons } from "../Icons";
+import { MobileNav } from "./molecules/MobileNav";
+
+// Fraunces - Elegant serif font for headings
+const fraunces = Fraunces({
+  weight: ["400", "500", "600", "700", "900"],
+  subsets: ["latin"],
+  variable: "--font-fraunces",
+});
+
+// Urbanist - Clean sans-serif font for body text
+const urbanist = Urbanist({
+  weight: ["300", "400", "500", "600", "700"],
+  subsets: ["latin"],
+  variable: "--font-urbanist",
+});
 
 const navbarItems: NavItem[] = [
   {
@@ -17,8 +34,16 @@ const navbarItems: NavItem[] = [
     href: "/",
   },
   {
-    title: <TranslatedText id="navbar.dashboard"></TranslatedText>,
-    href: "/dashboard",
+    title: "Features",
+    href: "/#features" as any,
+  },
+  {
+    title: "Pricing",
+    href: "/#pricing" as any,
+  },
+  {
+    title: "FAQs",
+    href: "/#faqs" as any,
   },
 ];
 
@@ -26,28 +51,73 @@ export const Navbar = () => {
   const { user } = useUser();
   const userLoggedIn = !!user;
   const { t } = useTranslation();
+  const [showMobileMenu, setShowMobileMenu] = React.useState<boolean>(false);
+
+  const handleClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (href.startsWith("/#")) {
+      e.preventDefault();
+      const id = href.replace("/#", "");
+      const element = document.getElementById(id);
+      if (element) {
+        element.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+  };
 
   return (
-    <header className="sticky top-0 z-40 border-b bg-background/80 backdrop-blur-sm">
-      <div className="container flex h-16 items-center justify-between py-4">
-        <MainNav items={navbarItems} />
-        <div className="flex items-center justify-center gap-4">
+    <header className={`${fraunces.variable} ${urbanist.variable} ${urbanist.className} fixed top-0 z-50 w-full border-b border-gray-100 bg-white/95 backdrop-blur-md`}>
+      <div className="container flex h-20 items-center justify-between py-4">
+        {/* Left - Logo */}
+        <Link href="/" className="flex items-center">
+          <FeastQRLogo />
+        </Link>
+
+        {/* Center - Navigation Links */}
+        <nav className="hidden absolute left-1/2 -translate-x-1/2 gap-8 md:flex">
+          {navbarItems.map((item, index) => (
+            <Link
+              key={index}
+              href={item.disabled ? ("#" as any) : item.href}
+              onClick={(e) => handleClick(e, item.href as string)}
+              className={cn(
+                "flex items-center text-sm font-medium transition-colors hover:text-[#FF811A]",
+                item.href === "/" ? "text-[#1C1C1C]" : "text-[#696969]",
+                item.disabled && "cursor-not-allowed opacity-80",
+              )}
+            >
+              {item.title}
+            </Link>
+          ))}
+        </nav>
+
+        {/* Right - Actions */}
+        <div className="flex items-center gap-4">
           <LanguageToggle />
           {userLoggedIn ? (
             <UserAccountNav />
           ) : (
             <Link
               href="/login"
-              className={cn(
-                buttonVariants({ variant: "secondary", size: "sm" }),
-                "px-4",
-              )}
+              className="hidden md:inline-flex items-center justify-center rounded-lg border-2 border-[#FF811A] bg-[#FF811A] px-6 py-2 text-sm font-medium text-white transition-all hover:bg-transparent hover:text-[#FF811A]"
             >
               {t("navbar.login")}
             </Link>
           )}
+          
+          {/* Mobile Menu Button */}
+          <button
+            className="flex items-center md:hidden"
+            onClick={() => setShowMobileMenu(!showMobileMenu)}
+          >
+            {showMobileMenu ? <Icons.close /> : <Icons.menu />}
+          </button>
         </div>
       </div>
+      
+      {/* Mobile Menu */}
+      {showMobileMenu && (
+        <MobileNav items={navbarItems} />
+      )}
     </header>
   );
 };

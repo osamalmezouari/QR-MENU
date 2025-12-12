@@ -138,7 +138,7 @@ const messages: Resources["common"] = {
     logout: "Logout",
   },
   navbar: {
-    login: "Login",
+    login: "Sign In",
     home: "Home",
     dashboard: "Dashboard",
   },

@@ -25,22 +25,34 @@ export function MainNav({ items, children }: MainNavProps) {
   const segment = useSelectedLayoutSegment();
   const [showMobileMenu, setShowMobileMenu] = React.useState<boolean>(false);
 
+  const handleClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (href.startsWith("/#")) {
+      e.preventDefault();
+      const id = href.replace("/#", "");
+      const element = document.getElementById(id);
+      if (element) {
+        element.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+  };
+
   return (
     <div className="flex gap-6 md:gap-10">
       <Link href="/" className="hidden items-center space-x-2 md:flex">
         <FeastQRLogo />
       </Link>
       {items?.length ? (
-        <nav className="hidden gap-6 md:flex">
+        <nav className="hidden gap-8 md:flex">
           {items?.map((item, index) => (
             <Link
               key={index}
               href={item.disabled ? ("#" as Route) : item.href}
+              onClick={(e) => handleClick(e, item.href as string)}
               className={cn(
-                "flex items-center text-lg font-medium transition-colors hover:text-foreground/80 sm:text-sm",
-                item.href.startsWith(`/${segment || ""}`)
-                  ? "text-foreground"
-                  : "text-foreground/60",
+                "flex items-center text-sm font-medium transition-colors hover:text-[#FF811A]",
+                item.href.startsWith(`/${segment || ""}`) && !item.href.includes("#")
+                  ? "text-[#1C1C1C]"
+                  : "text-[#696969]",
                 item.disabled && "cursor-not-allowed opacity-80",
                 item.mobileOnly && "md:hidden",
               )}
@@ -55,7 +67,7 @@ export function MainNav({ items, children }: MainNavProps) {
         onClick={() => setShowMobileMenu(!showMobileMenu)}
       >
         {showMobileMenu ? <Icons.close /> : <Icons.menu />}
-        <span className="font-bold">FeastQR</span>
+        <span className="font-bold text-[#1C1C1C]">FeastQR</span>
       </button>
       {showMobileMenu && items && (
         <MobileNav items={items}>{children}</MobileNav>

@@ -26,7 +26,7 @@ export const Footer = () => {
               </span>
             </Link>
             <p className="mt-4 text-sm text-[#696969]">
-              Create beautiful digital menus and QR codes for your restaurant. The modern way to showcase your offerings.
+              {t("footer.description")}
             </p>
           </div>
 
@@ -35,22 +35,22 @@ export const Footer = () => {
             {/* Product */}
             <div>
               <h2 className="mb-4 text-sm font-semibold uppercase tracking-wider text-[#FF811A]">
-                Product
+                {t("footer.product")}
               </h2>
               <ul className="space-y-3 text-sm text-[#696969]">
                 <li>
                   <Link href="/#features" className="hover:text-[#FF811A] transition-colors">
-                    Features
+                    {t("navbar.features")}
                   </Link>
                 </li>
                 <li>
                   <Link href="/#pricing" className="hover:text-[#FF811A] transition-colors">
-                    Pricing
+                    {t("navbar.pricing")}
                   </Link>
                 </li>
                 <li>
                   <Link href="/#faqs" className="hover:text-[#FF811A] transition-colors">
-                    FAQs
+                    {t("navbar.faqs")}
                   </Link>
                 </li>
               </ul>

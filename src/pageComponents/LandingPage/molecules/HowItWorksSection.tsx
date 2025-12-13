@@ -1,8 +1,11 @@
 "use client";
 
 import { ScrollAnimate } from "~/components/ScrollAnimate/ScrollAnimate";
+import { useTranslation } from "react-i18next";
 
 export function HowItWorksSection() {
+  const { t } = useTranslation();
+  
   const steps = [
     {
       icon: (
@@ -14,7 +17,7 @@ export function HowItWorksSection() {
           <path d="M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7"></path>
         </svg>
       ),
-      title: "Add Your Restaurant",
+      title: t("landingPage.howItWorks.step1"),
     },
     {
       icon: (
@@ -23,7 +26,7 @@ export function HowItWorksSection() {
           <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path>
         </svg>
       ),
-      title: "Build Your Menu",
+      title: t("landingPage.howItWorks.step2"),
     },
     {
       icon: (
@@ -42,7 +45,7 @@ export function HowItWorksSection() {
           <path d="M12 21v-1"></path>
         </svg>
       ),
-      title: "Print Your QR Code",
+      title: t("landingPage.howItWorks.step3"),
     },
     {
       icon: (
@@ -51,7 +54,7 @@ export function HowItWorksSection() {
           <path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"></path>
         </svg>
       ),
-      title: "Customers Scan & Order",
+      title: t("landingPage.howItWorks.step4"),
     },
   ];
 
@@ -61,7 +64,7 @@ export function HowItWorksSection() {
         {/* Section Title */}
         <ScrollAnimate variant="fade-up">
           <h2 className="font-fraunces text-4xl md:text-5xl font-bold capitalize text-center">
-            Get Started in 4 Simple Steps
+            {t("landingPage.howItWorks.title")}
           </h2>
         </ScrollAnimate>
 

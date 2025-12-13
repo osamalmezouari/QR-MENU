@@ -7,41 +7,38 @@ import {
   AccordionTrigger,
 } from "~/components/ui/accordion";
 import { ScrollAnimate } from "~/components/ScrollAnimate/ScrollAnimate";
-
-const faqs = [
-  {
-    question: "How does FeastQR save me money?",
-    answer:
-      "With FeastQR, you never need to reprint menus again. Every time you change a price, add a dish, or update your offerings, your digital menu updates instantly — at no extra cost. Print once (just your QR code), and you're done forever.",
-  },
-  {
-    question: "What languages does FeastQR support?",
-    answer:
-      "FeastQR supports 15+ languages including Arabic, English, French, Spanish, German, Italian, Portuguese, Chinese, and more. Your customers simply tap to switch languages — perfect for tourist areas and international guests.",
-  },
-  {
-    question: "How fast can I update my menu?",
-    answer:
-      "Instantly. Change a price, mark an item as sold out, or add a new dish — it takes just seconds. As soon as you save, every customer scanning your QR code sees the updated menu immediately.",
-  },
-  {
-    question: "Do my customers need to download an app?",
-    answer:
-      "No. Customers simply scan your QR code with their phone's camera, and your menu opens directly in their browser. No downloads, no sign-ups — just an instant, smooth experience.",
-  },
-  {
-    question: "Is there a free plan I can start with?",
-    answer:
-      "Yes! Our free Starter plan lets you create a basic menu with up to 10 items and one QR code. It's the perfect way to try FeastQR before upgrading to unlock more features.",
-  },
-  {
-    question: "Can I add photos to my menu items?",
-    answer:
-      "Absolutely. Upload photos for any menu item to make your dishes look irresistible. High-quality images help customers decide faster and can increase orders.",
-  },
-];
+import { useTranslation } from "react-i18next";
 
 export function FAQsSection() {
+  const { t } = useTranslation();
+  
+  const faqs = [
+    {
+      question: t("landingPage.faqs.q1.question"),
+      answer: t("landingPage.faqs.q1.answer"),
+    },
+    {
+      question: t("landingPage.faqs.q2.question"),
+      answer: t("landingPage.faqs.q2.answer"),
+    },
+    {
+      question: t("landingPage.faqs.q3.question"),
+      answer: t("landingPage.faqs.q3.answer"),
+    },
+    {
+      question: t("landingPage.faqs.q4.question"),
+      answer: t("landingPage.faqs.q4.answer"),
+    },
+    {
+      question: t("landingPage.faqs.q5.question"),
+      answer: t("landingPage.faqs.q5.answer"),
+    },
+    {
+      question: t("landingPage.faqs.q6.question"),
+      answer: t("landingPage.faqs.q6.answer"),
+    },
+  ];
+
   return (
     <section id="faqs" className="relative bg-[#FFF8F3] py-24 lg:py-32">
       <div className="container px-4">
@@ -49,18 +46,18 @@ export function FAQsSection() {
         <div className="mb-16 flex flex-col items-center text-center">
           <ScrollAnimate variant="fade-up">
             <span className="mb-4 text-sm font-medium uppercase tracking-widest text-[#FF811A]">
-              Got Questions?
+              {t("landingPage.faqs.tagline")}
             </span>
           </ScrollAnimate>
           <ScrollAnimate variant="fade-up" delay={100}>
             <h2 className="font-fraunces mb-6 max-w-3xl text-4xl text-[#1C1C1C] md:text-5xl">
-              Frequently Asked{" "}
-              <span className="text-[#FF811A]">Questions</span>
+              {t("landingPage.faqs.title")}{" "}
+              <span className="text-[#FF811A]">{t("landingPage.faqs.titleHighlight")}</span>
             </h2>
           </ScrollAnimate>
           <ScrollAnimate variant="fade-up" delay={200}>
             <p className="max-w-2xl text-lg text-[#696969]">
-              Everything you need to know about FeastQR and digital menus
+              {t("landingPage.faqs.subtitle")}
             </p>
           </ScrollAnimate>
         </div>

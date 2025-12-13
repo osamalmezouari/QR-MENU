@@ -2,61 +2,94 @@
 
 import Link from "next/link";
 import { type PropsWithChildren } from "react";
-import { useTranslation } from "react-i18next";
-import { Icons } from "~/components/Icons";
-import { Navbar } from "~/components/Navbar/Navbar";
-import { Button } from "~/components/ui/button";
 import { withPublicRoute } from "~/providers/AuthProvider/withPublicRoute";
-import { supabase } from "~/server/supabase/supabaseClient";
+import { Fraunces, Urbanist } from "next/font/google";
 
-const testAccounts = [
-  { email: "random@gmail.com", password: "testPassword" },
-  { email: "random2@gmail.com", password: "testPassword2" },
-];
+// Fraunces - Elegant serif font for headings (same as landing page)
+const fraunces = Fraunces({
+  weight: ["400", "500", "600", "700", "900"],
+  subsets: ["latin"],
+  variable: "--font-fraunces",
+});
+
+// Urbanist - Clean sans-serif font for body text (same as landing page)
+const urbanist = Urbanist({
+  weight: ["300", "400", "500", "600", "700"],
+  subsets: ["latin"],
+  variable: "--font-urbanist",
+});
 
 const Layout = ({ children }: PropsWithChildren) => {
-  const { t } = useTranslation();
-
   return (
-    <>
-      <Navbar />
-      <div className="container relative flex h-full w-full grow flex-col items-center justify-center">
-        <Link href="/">
-          <Button
-            variant="ghost"
-            className="absolute left-4 top-4 md:left-8 md:top-8"
-          >
-            <>
-              <Icons.chevronLeft className="mr-2 h-4 w-4" />
-              {t("common.backButton")}
-            </>
-          </Button>
-        </Link>
-        {children}
-        {process.env.NEXT_PUBLIC_VERCEL_ENV !== "production" && (
-          <div className="flex flex-col gap-2">
-            {testAccounts.map((account, index) => (
-              <div key={index} className="flex flex-col items-start ">
-                <button
-                  onClick={() => {
-                    void supabase().auth.signInWithPassword(account);
-                  }}
-                >
-                  Login {account.email}
-                </button>
-                <button
-                  onClick={() => {
-                    void supabase().auth.signUp(account);
-                  }}
-                >
-                  Register {account.email}
-                </button>
-              </div>
-            ))}
+    <div
+      className={`${fraunces.variable} ${urbanist.variable} ${urbanist.className} flex h-screen w-screen overflow-hidden bg-[#F8FAFC]`}
+    >
+      {/* Left Side - Video (Full Height) */}
+      <div className="relative hidden w-1/2 overflow-hidden lg:block">
+        {/* Video Background */}
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="absolute inset-0 h-full w-full object-cover"
+        >
+          <source src="/scanQrVideo.mp4" type="video/mp4" />
+        </video>
+
+        {/* Dark Overlay */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-black/40" />
+
+        {/* Logo */}
+        <div className="absolute left-8 top-8 z-20">
+          <Link href="/" className="flex items-center gap-2">
+            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#FF811A]">
+              <svg
+                className="h-6 w-6 text-white"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"
+                />
+              </svg>
+            </div>
+            <span className="text-xl font-semibold text-white">FeastQR</span>
+          </Link>
+        </div>
+
+        {/* Quote at Bottom */}
+        <div className="absolute bottom-12 left-8 right-8 z-20">
+          <p className="font-fraunces text-2xl font-medium leading-relaxed text-white md:text-3xl">
+            "The easiest way to manage our restaurant menu. Our customers love
+            it!"
+          </p>
+          <div className="mt-4">
+            <p className="font-semibold text-[#FF811A]">Restaurant Owner</p>
+            <p className="text-sm text-white/70">Happy FeastQR Customer</p>
           </div>
-        )}
+        </div>
       </div>
-    </>
+
+      {/* Right Side - Form */}
+      <div className="flex w-full flex-col lg:w-1/2">
+        {/* Form Container - Centered */}
+        <div className="flex flex-1 flex-col items-center justify-center px-8 lg:px-16">
+          <div className="w-full max-w-md">{children}</div>
+        </div>
+
+        {/* Footer */}
+        <div className="px-8 py-6 text-center lg:text-left">
+          <p className="text-sm text-gray-400">
+            © 2024 FeastQR. All rights reserved.
+          </p>
+        </div>
+      </div>
+    </div>
   );
 };
 

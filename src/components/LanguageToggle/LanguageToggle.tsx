@@ -21,30 +21,55 @@ type LanguageMap = {
 };
 
 const languagesMap: LanguageMap = {
-  pl: {
-    label: "Polski",
-    shortLabel: "PL",
-    icon: "🇵🇱",
-  },
   en: {
     label: "English",
     shortLabel: "EN",
     icon: "🇬🇧",
+  },
+  es: {
+    label: "Español",
+    shortLabel: "ES",
+    icon: "🇪🇸",
   },
   ar: {
     label: "العربية",
     shortLabel: "AR",
     icon: "🇸🇦",
   },
+  pt: {
+    label: "Português",
+    shortLabel: "PT",
+    icon: "🇧🇷",
+  },
   fr: {
     label: "Français",
     shortLabel: "FR",
     icon: "🇫🇷",
   },
-  es: {
-    label: "Español",
-    shortLabel: "ES",
-    icon: "🇪🇸",
+  de: {
+    label: "Deutsch",
+    shortLabel: "DE",
+    icon: "🇩🇪",
+  },
+  it: {
+    label: "Italiano",
+    shortLabel: "IT",
+    icon: "🇮🇹",
+  },
+  pl: {
+    label: "Polski",
+    shortLabel: "PL",
+    icon: "🇵🇱",
+  },
+  nl: {
+    label: "Nederlands",
+    shortLabel: "NL",
+    icon: "🇳🇱",
+  },
+  el: {
+    label: "Ελληνικά",
+    shortLabel: "EL",
+    icon: "🇬🇷",
   },
 };
 

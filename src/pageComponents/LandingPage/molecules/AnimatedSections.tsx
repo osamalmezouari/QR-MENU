@@ -46,15 +46,14 @@ export function HeroSection() {
           {/* Main Heading - Single Line */}
           <ScrollAnimate variant="fade-up" duration={800}>
             <h1 className="font-fraunces text-4xl md:text-5xl lg:text-6xl xl:text-7xl text-[#1C1C1C] leading-[1.1]">
-              Modern Restaurant <span className="text-[#FF811A] italic">QR Menus</span>
+              {t("landingPage.hero.title")} <span className="text-[#FF811A] italic">{t("landingPage.hero.titleHighlight")}</span>
             </h1>
           </ScrollAnimate>
 
           {/* Subtitle - Feature-based marketing */}
           <ScrollAnimate variant="fade-up" delay={200} duration={800}>
             <p className="mt-6 text-lg md:text-xl text-[#696969] max-w-2xl">
-              Multi-language support. Zero printing costs. Instant updates. 
-              Create a menu your customers scan, read in their language, and love.
+              {t("landingPage.hero.subtitle")}
             </p>
           </ScrollAnimate>
         </div>
@@ -81,15 +80,15 @@ export function HeroSection() {
         <ScrollAnimate variant="fade-up" delay={600} duration={800}>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4 md:gap-8 text-sm text-[#696969]">
             <div className="flex items-center gap-2">
-              <span className="uppercase tracking-wider text-[#FF811A] font-medium">Save Money</span>
+              <span className="uppercase tracking-wider text-[#FF811A] font-medium">{t("landingPage.hero.saveMoney")}</span>
               <span>:</span>
-              <span>No more printing costs</span>
+              <span>{t("landingPage.hero.noPrintingCosts")}</span>
             </div>
             <span className="hidden md:inline text-[#FF811A]">+</span>
             <div className="flex items-center gap-2">
-              <span className="uppercase tracking-wider text-[#FF811A] font-medium">Update Instantly</span>
+              <span className="uppercase tracking-wider text-[#FF811A] font-medium">{t("landingPage.hero.updateInstantly")}</span>
               <span>:</span>
-              <span>Change prices and items in seconds</span>
+              <span>{t("landingPage.hero.changePricesSeconds")}</span>
             </div>
           </div>
         </ScrollAnimate>
@@ -113,8 +112,8 @@ export function HeroSection() {
                 <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" fill="#00b67a"/>
               </svg>
               <div className="flex flex-col items-start">
-                <span className="text-xs text-[#696969]">Excellent on</span>
-                <span className="text-sm font-semibold text-[#1C1C1C] group-hover:text-[#00b67a]">Trustpilot</span>
+                <span className="text-xs text-[#696969]">{t("landingPage.hero.excellentOn")}</span>
+                <span className="text-sm font-semibold text-[#1C1C1C] group-hover:text-[#00b67a]">{t("landingPage.hero.trustpilot")}</span>
               </div>
               {/* Star Rating */}
               <div className="flex gap-0.5">
@@ -154,18 +153,18 @@ export function FeaturesSection() {
         <div className="mb-16 flex flex-col items-center text-center">
           <ScrollAnimate variant="fade-up">
             <span className="mb-4 text-sm font-medium uppercase tracking-widest text-[#FF811A]">
-              Why FeastQR
+              {t("landingPage.features.tagline")}
             </span>
           </ScrollAnimate>
           <ScrollAnimate variant="fade-up" delay={100}>
             <h2 className="font-fraunces mb-6 max-w-3xl text-4xl text-[#1C1C1C] md:text-5xl lg:text-6xl">
-              Save Time, Save Money,{" "}
-              <span className="text-[#FF811A]">Reach Everyone</span>
+              {t("landingPage.features.title")}{" "}
+              <span className="text-[#FF811A]">{t("landingPage.features.titleHighlight")}</span>
             </h2>
           </ScrollAnimate>
           <ScrollAnimate variant="fade-up" delay={200}>
             <p className="max-w-2xl text-lg text-[#696969]">
-              Three powerful features that help restaurants grow smarter.
+              {t("landingPage.features.subtitle")}
             </p>
           </ScrollAnimate>
         </div>
@@ -183,10 +182,10 @@ export function FeaturesSection() {
                   </svg>
                 </div>
                 <h3 className="font-fraunces mb-3 text-2xl text-[#1C1C1C]">
-                  <span className="text-[#FF811A]">Multi-Language</span> Menus
+                  <span className="text-[#FF811A]">{t("landingPage.features.multiLanguage.title")}</span> {t("landingPage.features.multiLanguage.titleSuffix")}
                 </h3>
                 <p className="text-[#696969] leading-relaxed">
-                  Offer your menu in Arabic, English, French, Spanish, and 15+ other languages. Tourists and locals alike can read your menu in their own language.
+                  {t("landingPage.features.multiLanguage.description")}
                 </p>
               </div>
             </div>
@@ -203,10 +202,10 @@ export function FeaturesSection() {
                   </svg>
                 </div>
                 <h3 className="font-fraunces mb-3 text-2xl text-[#1C1C1C]">
-                  <span className="text-[#FF811A]">Zero</span> Printing Costs
+                  <span className="text-[#FF811A]">{t("landingPage.features.zeroPrinting.title")}</span> {t("landingPage.features.zeroPrinting.titleSuffix")}
                 </h3>
                 <p className="text-[#696969] leading-relaxed">
-                  Stop reprinting menus every time prices change. Update your digital menu once, and every customer sees the latest version instantly.
+                  {t("landingPage.features.zeroPrinting.description")}
                 </p>
               </div>
             </div>
@@ -223,10 +222,10 @@ export function FeaturesSection() {
                   </svg>
                 </div>
                 <h3 className="font-fraunces mb-3 text-2xl text-[#1C1C1C]">
-                  <span className="text-[#FF811A]">Instant</span> Menu Updates
+                  <span className="text-[#FF811A]">{t("landingPage.features.instantUpdates.title")}</span> {t("landingPage.features.instantUpdates.titleSuffix")}
                 </h3>
                 <p className="text-[#696969] leading-relaxed">
-                  Change a dish, update a price, or add a photo — it takes seconds. Customers scanning your QR code always see the freshest menu.
+                  {t("landingPage.features.instantUpdates.description")}
                 </p>
               </div>
             </div>
@@ -260,17 +259,17 @@ export function ShowcaseSection() {
           <div className="flex-1 space-y-8">
             <ScrollAnimate variant="fade-left">
               <span className="text-sm font-medium uppercase tracking-widest text-[#FF811A]">
-                For Restaurant Owners
+                {t("landingPage.showcase.tagline")}
               </span>
             </ScrollAnimate>
             <ScrollAnimate variant="fade-left" delay={100}>
               <h2 className="font-fraunces text-4xl text-[#1C1C1C] md:text-5xl">
-                Run Your Restaurant Smarter
+                {t("landingPage.showcase.title")}
               </h2>
             </ScrollAnimate>
             <ScrollAnimate variant="fade-left" delay={200}>
               <p className="text-lg leading-relaxed text-[#696969]">
-                Stop wasting money on printed menus that go out of date. With FeastQR, you update your menu once and every customer sees the latest version — no reprinting required.
+                {t("landingPage.showcase.description")}
               </p>
             </ScrollAnimate>
             
@@ -283,7 +282,7 @@ export function ShowcaseSection() {
                       <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                     </svg>
                   </span>
-                  <span className="text-[#1C1C1C]">Update prices and items instantly</span>
+                  <span className="text-[#1C1C1C]">{t("landingPage.showcase.feature1")}</span>
                 </li>
                 <li className="flex items-center gap-3">
                   <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#FF811A]">
@@ -291,7 +290,7 @@ export function ShowcaseSection() {
                       <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                     </svg>
                   </span>
-                  <span className="text-[#1C1C1C]">Eliminate printing costs forever</span>
+                  <span className="text-[#1C1C1C]">{t("landingPage.showcase.feature2")}</span>
                 </li>
                 <li className="flex items-center gap-3">
                   <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#FF811A]">
@@ -299,7 +298,7 @@ export function ShowcaseSection() {
                       <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                     </svg>
                   </span>
-                  <span className="text-[#1C1C1C]">Serve international customers easily</span>
+                  <span className="text-[#1C1C1C]">{t("landingPage.showcase.feature3")}</span>
                 </li>
               </ul>
             </ScrollAnimate>
@@ -329,17 +328,17 @@ export function MobileShowcaseSection() {
           <div className="flex-1 space-y-8">
             <ScrollAnimate variant="fade-right">
               <span className="text-sm font-medium uppercase tracking-widest text-[#FF811A]">
-                For Your Customers
+                {t("landingPage.mobileShowcase.tagline")}
               </span>
             </ScrollAnimate>
             <ScrollAnimate variant="fade-right" delay={100}>
               <h2 className="font-fraunces text-4xl text-[#1C1C1C] md:text-5xl">
-                A Better Dining Experience
+                {t("landingPage.mobileShowcase.title")}
               </h2>
             </ScrollAnimate>
             <ScrollAnimate variant="fade-right" delay={200}>
               <p className="text-lg leading-relaxed text-[#696969]">
-                Customers scan your QR code and instantly see your menu in their language — no app downloads, no waiting. It's fast, smooth, and works on any phone.
+                {t("landingPage.mobileShowcase.description")}
               </p>
             </ScrollAnimate>
             
@@ -349,19 +348,19 @@ export function MobileShowcaseSection() {
                   <svg className="h-5 w-5 text-[#FF811A]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
                   </svg>
-                  <span className="text-sm text-[#1C1C1C]">Works on Any Phone</span>
+                  <span className="text-sm text-[#1C1C1C]">{t("landingPage.mobileShowcase.worksOnAnyPhone")}</span>
                 </div>
                 <div className="flex items-center gap-2 rounded-full border border-gray-200 bg-white px-4 py-2 shadow-sm">
                   <svg className="h-5 w-5 text-[#FF811A]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
                   </svg>
-                  <span className="text-sm text-[#1C1C1C]">15+ Languages</span>
+                  <span className="text-sm text-[#1C1C1C]">{t("landingPage.mobileShowcase.languages15Plus")}</span>
                 </div>
                 <div className="flex items-center gap-2 rounded-full border border-gray-200 bg-white px-4 py-2 shadow-sm">
                   <svg className="h-5 w-5 text-[#FF811A]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                   </svg>
-                  <span className="text-sm text-[#1C1C1C]">No App Needed</span>
+                  <span className="text-sm text-[#1C1C1C]">{t("landingPage.mobileShowcase.noAppNeeded")}</span>
                 </div>
               </div>
             </ScrollAnimate>
@@ -393,12 +392,12 @@ export function CTASection() {
       <div className="container relative px-4 text-center">
         <ScrollAnimate variant="fade-up">
           <h2 className="font-fraunces mb-6 text-4xl text-white md:text-5xl lg:text-6xl">
-            Stop Printing. Start Saving.
+            {t("landingPage.cta.title")}
           </h2>
         </ScrollAnimate>
         <ScrollAnimate variant="fade-up" delay={100}>
           <p className="mx-auto mb-10 max-w-2xl text-lg text-white/80">
-            Create your digital menu in minutes. Update it anytime. Let customers view it in any language. Start free today.
+            {t("landingPage.cta.subtitle")}
           </p>
         </ScrollAnimate>
         <ScrollAnimate variant="fade-up" delay={200}>
@@ -410,7 +409,7 @@ export function CTASection() {
             </Link>
             <Link href="mailto:support@feastqr.com">
               <Button variant="outline" className="border-white px-10 py-6 text-lg text-white hover:bg-white/10">
-                Contact Us
+                {t("landingPage.cta.contactUs")}
               </Button>
             </Link>
           </div>

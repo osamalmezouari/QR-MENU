@@ -13,11 +13,21 @@ import zodMessagesEn from "~/i18n/locales/en/zod";
 import zodMessagesAr from "~/i18n/locales/ar/zod";
 import zodMessagesFr from "~/i18n/locales/fr/zod";
 import zodMessagesEs from "~/i18n/locales/es/zod";
+import zodMessagesEl from "~/i18n/locales/el/zod";
+import zodMessagesNl from "~/i18n/locales/nl/zod";
+import zodMessagesDe from "~/i18n/locales/de/zod";
+import zodMessagesPt from "~/i18n/locales/pt/zod";
+import zodMessagesIt from "~/i18n/locales/it/zod";
 import messages from "~/i18n/locales/pl/common";
 import messagesEn from "~/i18n/locales/en/common";
 import messagesAr from "~/i18n/locales/ar/common";
 import messagesFr from "~/i18n/locales/fr/common";
 import messagesEs from "~/i18n/locales/es/common";
+import messagesEl from "~/i18n/locales/el/common";
+import messagesNl from "~/i18n/locales/nl/common";
+import messagesDe from "~/i18n/locales/de/common";
+import messagesPt from "~/i18n/locales/pt/common";
+import messagesIt from "~/i18n/locales/it/common";
 
 export const langaugeCookieExpirationTimeMs = 1000 * 60 * 60 * 24 * 365;
 
@@ -52,6 +62,26 @@ void i18next
       es: {
         zod: zodMessagesEs,
         common: messagesEs,
+      },
+      el: {
+        zod: zodMessagesEl,
+        common: messagesEl,
+      },
+      nl: {
+        zod: zodMessagesNl,
+        common: messagesNl,
+      },
+      de: {
+        zod: zodMessagesDe,
+        common: messagesDe,
+      },
+      pt: {
+        zod: zodMessagesPt,
+        common: messagesPt,
+      },
+      it: {
+        zod: zodMessagesIt,
+        common: messagesIt,
       },
     },
     lng: undefined,

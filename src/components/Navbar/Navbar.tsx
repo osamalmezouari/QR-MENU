@@ -34,15 +34,15 @@ const navbarItems: NavItem[] = [
     href: "/",
   },
   {
-    title: "Features",
+    title: <TranslatedText id="navbar.features"></TranslatedText>,
     href: "/#features" as any,
   },
   {
-    title: "Pricing",
+    title: <TranslatedText id="navbar.pricing"></TranslatedText>,
     href: "/#pricing" as any,
   },
   {
-    title: "FAQs",
+    title: <TranslatedText id="navbar.faqs"></TranslatedText>,
     href: "/#faqs" as any,
   },
 ];

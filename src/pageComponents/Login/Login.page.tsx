@@ -4,49 +4,36 @@ import React from "react";
 import { UserAuthForm } from "./molecules/UserAuthForm";
 import { useServerTranslation } from "~/i18n";
 
-const ContactUsCard = async () => {
-  const { t } = await useServerTranslation();
-
-  return (
-    <div className="max-w-xs rounded-md bg-slate-200  p-10 ">
-      <p className="mb-3 text-lg font-bold">{t("contactUsCard.title")}</p>
-      <p className="mb-2 text-base">{t("contactUsCard.subtitle")}</p>
-      <p>
-        {t("contactUsCard.contactUs")} <strong>support@feastqr.com</strong>
-      </p>
-    </div>
-  );
-};
-
 export const Login = async () => {
   const { t } = await useServerTranslation();
 
   return (
-    <div className="mx-auto flex w-full flex-col items-center justify-center gap-4 lg:flex-row lg:gap-40">
-      <div className=" flex  flex-col justify-center gap-6 sm:w-[350px]">
-        <div className="flex flex-col space-y-2 text-center">
-          <h1 className="text-2xl font-semibold tracking-tight">
-            {t("login.title")}
-          </h1>
-        </div>
-        <UserAuthForm />
-        <div className="flex flex-col items-center justify-center gap-2">
+    <div className="flex w-full flex-col">
+      {/* Header */}
+      <div className="mb-8 text-center">
+        <h1 className="font-fraunces text-3xl font-bold tracking-tight text-[#1C1C1C] md:text-4xl">
+          {t("login.title") || "Welcome Back"}
+        </h1>
+        <p className="mt-3 text-gray-500">
+          Enter your email and password to access your account.
+        </p>
+      </div>
+
+      {/* Form */}
+      <UserAuthForm />
+
+      {/* Links */}
+      <div className="mt-8 text-center">
+        <p className="text-sm text-gray-500">
+          Don&apos;t have an account?{" "}
           <Link
-            className="text-sm font-medium text-secondary-foreground hover:underline"
+            className="font-semibold text-[#FF811A] transition-colors hover:text-[#E5740F] hover:underline"
             href="/register"
           >
-            {t("login.registerButton")}
+            Sign up
           </Link>
-
-          <Link
-            className="text-sm font-medium text-secondary-foreground  hover:underline"
-            href="/reset-password"
-          >
-            {t("login.forgotPasswordButton")}
-          </Link>
-        </div>
+        </p>
       </div>
-      <ContactUsCard />
     </div>
   );
 };

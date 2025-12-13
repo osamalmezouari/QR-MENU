@@ -103,7 +103,7 @@ export function UserAuthForm() {
   return (
     <Form {...form}>
       <form
-        className="grid gap-6"
+        className="grid gap-4"
         onSubmit={(e) => void form.handleSubmit(onSubmit)(e)}
       >
         <FormField
@@ -111,7 +111,11 @@ export function UserAuthForm() {
           name="email"
           render={({ field }) => (
             <FormInput label={t("common.emailLabel")}>
-              <Input {...field} />
+              <Input
+                {...field}
+                className="h-12 rounded-lg border-gray-200 bg-white px-4 text-base text-gray-900 transition-all focus:border-[#FF811A] focus:ring-[#FF811A]/20"
+                placeholder="you@example.com"
+              />
             </FormInput>
           )}
         />
@@ -120,7 +124,12 @@ export function UserAuthForm() {
           name="password"
           render={({ field }) => (
             <FormInput label={t("common.passwordLabel")}>
-              <Input {...field} type="password" />
+              <Input
+                {...field}
+                type="password"
+                className="h-12 rounded-lg border-gray-200 bg-white px-4 text-base text-gray-900 transition-all focus:border-[#FF811A] focus:ring-[#FF811A]/20"
+                placeholder="••••••••"
+              />
             </FormInput>
           )}
         />
@@ -129,12 +138,47 @@ export function UserAuthForm() {
           name="passwordConfirmation"
           render={({ field }) => (
             <FormInput label={t("common.passwordConfirmLabel")}>
-              <Input {...field} type="password" />
+              <Input
+                {...field}
+                type="password"
+                className="h-12 rounded-lg border-gray-200 bg-white px-4 text-base text-gray-900 transition-all focus:border-[#FF811A] focus:ring-[#FF811A]/20"
+                placeholder="••••••••"
+              />
             </FormInput>
           )}
         />
-        <Button loading={form.formState.isSubmitting} type="submit">
-          {t("register.submitButton")}
+
+        {/* Password Requirements */}
+        <div className="rounded-lg border border-gray-100 bg-gray-50 p-4">
+          <p className="mb-2 text-xs font-medium text-gray-500">
+            Password requirements:
+          </p>
+          <ul className="grid grid-cols-2 gap-1 text-xs text-gray-400">
+            <li className="flex items-center gap-1">
+              <span className="h-1 w-1 rounded-full bg-[#FF811A]"></span>
+              At least 8 characters
+            </li>
+            <li className="flex items-center gap-1">
+              <span className="h-1 w-1 rounded-full bg-[#FF811A]"></span>
+              One uppercase letter
+            </li>
+            <li className="flex items-center gap-1">
+              <span className="h-1 w-1 rounded-full bg-[#FF811A]"></span>
+              One lowercase letter
+            </li>
+            <li className="flex items-center gap-1">
+              <span className="h-1 w-1 rounded-full bg-[#FF811A]"></span>
+              One special character
+            </li>
+          </ul>
+        </div>
+
+        <Button
+          loading={form.formState.isSubmitting}
+          type="submit"
+          className="mt-2 h-12 rounded-lg bg-[#FF811A] text-base font-semibold text-white shadow-lg shadow-[#FF811A]/25 transition-all hover:bg-[#E5740F] hover:shadow-xl hover:shadow-[#FF811A]/30"
+        >
+          {t("register.submitButton") || "Create Account"}
         </Button>
       </form>
     </Form>

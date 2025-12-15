@@ -4,6 +4,7 @@ import React from "react";
 import { UserAccountNav } from "./molecules/UserAccountNav";
 import { type NavItem } from "./molecules/MainNav";
 import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 import { useUser } from "~/providers/AuthProvider/AuthProvider";
 import { LanguageToggle } from "../LanguageToggle/LanguageToggle";
 import { useTranslation } from "react-i18next";
@@ -52,15 +53,24 @@ export const Navbar = () => {
   const userLoggedIn = !!user;
   const { t } = useTranslation();
   const [showMobileMenu, setShowMobileMenu] = React.useState<boolean>(false);
+  const pathname = usePathname();
+  const router = useRouter();
 
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     if (href.startsWith("/#")) {
-      e.preventDefault();
       const id = href.replace("/#", "");
-      const element = document.getElementById(id);
-      if (element) {
-        element.scrollIntoView({ behavior: "smooth" });
+      
+      // If we're on the homepage, just scroll to the section
+      if (pathname === "/") {
+        e.preventDefault();
+        const element = document.getElementById(id);
+        if (element) {
+          element.scrollIntoView({ behavior: "smooth" });
+        }
       }
+      // If we're on a different page (like dashboard), navigate to homepage with hash
+      // Let the default Link behavior handle the navigation
+      // The browser will handle scrolling to the anchor after navigation
     }
   };
 

@@ -32,7 +32,7 @@ export function DashboardPage() {
 
         <div>
           {menus?.length ? (
-            <div className="divide-y divide-border rounded-md border">
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {menus
                 .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())
                 .map((menu) => (

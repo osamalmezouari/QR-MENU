@@ -2,6 +2,14 @@
 
 import { ScrollAnimate } from "~/components/ScrollAnimate/ScrollAnimate";
 import { useTranslation } from "react-i18next";
+import { Fraunces } from "next/font/google";
+
+// Fraunces - Elegant serif font for headings
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-fraunces",
+});
 
 export function HowItWorksSection() {
   const { t } = useTranslation();
@@ -59,17 +67,17 @@ export function HowItWorksSection() {
   ];
 
   return (
-    <section id="how-it-works" className="bg-[#FF811A] py-14 md:py-24 text-white">
+    <section id="how-it-works" className={`${fraunces.variable} bg-[#FF811A] py-14 md:py-24 text-white`}>
       <div className="container px-4 space-y-12">
         {/* Section Title */}
         <ScrollAnimate variant="fade-up">
-          <h2 className="font-fraunces text-4xl md:text-5xl font-bold capitalize text-center">
+          <h2 className="font-fraunces text-4xl md:text-5xl text-center">
             {t("landingPage.howItWorks.title")}
           </h2>
         </ScrollAnimate>
 
         {/* Steps */}
-        <div className="flex justify-between gap-y-8 gap-x-4 mx-auto mt-26">
+        <div className="flex items-center gap-y-8 gap-x-4 mx-auto mt-26">
           {steps.map((step, index) => (
             <ScrollAnimate
               key={index}
@@ -89,7 +97,7 @@ export function HowItWorksSection() {
 
               {/* Arrow Separator (hidden on mobile and last item) */}
               {index < steps.length - 1 && (
-                <div className="hidden md:flex absolute right-0 top-8 translate-x-1/2 w-12">
+                <div className="hidden md:flex absolute right-0 translate-x-1/2 w-12">
                   <svg viewBox="0 0 144 141" fill="none" xmlns="http://www.w3.org/2000/svg" className="rotate-45 opacity-70">
                     <path
                       fillRule="evenodd"

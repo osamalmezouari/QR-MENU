@@ -5,6 +5,14 @@ import { Icons } from "~/components/Icons";
 import Link from "next/link";
 import { ScrollAnimate } from "~/components/ScrollAnimate/ScrollAnimate";
 import { useTranslation } from "react-i18next";
+import { Fraunces } from "next/font/google";
+
+// Fraunces - Elegant serif font for headings
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-fraunces",
+});
 
 export function PricingSection() {
   const { t } = useTranslation();
@@ -73,7 +81,7 @@ export function PricingSection() {
   ];
 
   return (
-    <section id="pricing" className="relative bg-white pb-24 pt-8 lg:pb-32 lg:pt-12">
+    <section id="pricing" className={`${fraunces.variable} relative bg-white pb-24 pt-8 lg:pb-32 lg:pt-12`}>
       <div className="container px-4">
         {/* Section Header */}
         <div className="mb-16 flex flex-col items-center text-center">

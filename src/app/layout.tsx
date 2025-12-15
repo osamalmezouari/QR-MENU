@@ -3,13 +3,27 @@ import { detectLanguage, useServerTranslation } from "~/i18n";
 import { Providers } from "~/providers";
 import "~/styles/globals.css";
 import { cn } from "~/utils/cn";
-import { Roboto } from "next/font/google";
+import { Fraunces, Urbanist } from "next/font/google";
 import { Toaster } from "~/components/ui/toaster";
 import { TRPCReactProvider } from "~/trpc/react";
 import { headers } from "next/headers";
 import { getServerUser } from "~/utils/auth";
 import { AuthProvider } from "~/providers/AuthProvider/AuthProvider";
 import { type Metadata } from "next";
+
+// Fraunces - Elegant serif font for headings
+const fraunces = Fraunces({
+  weight: ["400", "500", "600", "700", "900"],
+  subsets: ["latin"],
+  variable: "--font-fraunces",
+});
+
+// Urbanist - Clean sans-serif font for body text
+const urbanist = Urbanist({
+  weight: ["300", "400", "500", "600", "700"],
+  subsets: ["latin"],
+  variable: "--font-urbanist",
+});
 
 export async function generateMetadata() {
   // eslint-disable-next-line react-hooks/rules-of-hooks
@@ -42,11 +56,6 @@ export async function generateMetadata() {
   } satisfies Metadata;
 }
 
-const font = Roboto({
-  weight: ["100", "300", "400", "500", "700", "900"],
-  subsets: ["latin"],
-});
-
 async function RootLayout({ children }: { children: React.ReactNode }) {
   const initialLanguage = detectLanguage(); // Detect on server, pass to client
   
@@ -64,7 +73,7 @@ async function RootLayout({ children }: { children: React.ReactNode }) {
         <body
           className={cn(
             "min-h-screen bg-background antialiased",
-            font.className,
+            `${fraunces.variable} ${urbanist.variable} ${urbanist.className}`,
           )}
         >
           <TRPCReactProvider headers={headers()}>

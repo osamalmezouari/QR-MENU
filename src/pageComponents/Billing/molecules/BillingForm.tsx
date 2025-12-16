@@ -28,7 +28,7 @@ import { api } from "~/trpc/react";
 import { useUserSubscription } from "~/shared/hooks/useUserSubscription";
 import { useToast } from "~/components/ui/use-toast";
 import { cn } from "~/utils/cn";
-import { openLemonSqueezy } from "~/utils/payments";
+import { openGumroadOverlay } from "~/utils/payments";
 import { Skeleton } from "~/components/ui/skeleton";
 import { useTranslation } from "react-i18next";
 
@@ -142,17 +142,15 @@ export function BillingForm() {
                 // eslint-disable-next-line @typescript-eslint/no-misused-promises
                 onClick={async () => {
                   if (isSubscribed) {
-                    openLemonSqueezy(subscriptionData?.updatePaymentUrl || "");
+                    openGumroadOverlay(subscriptionData?.updatePaymentUrl || "");
 
                     return;
                   }
 
-                  const checkoutUrl = await mutateAsync({
-                    language: i18n.language as "en" | "pl",
-                  });
+                  const checkoutUrl = await mutateAsync({ package: "starter" });
 
                   if (checkoutUrl) {
-                    openLemonSqueezy(checkoutUrl);
+                    openGumroadOverlay(checkoutUrl);
                   } else {
                     toast({
                       title: "Error",

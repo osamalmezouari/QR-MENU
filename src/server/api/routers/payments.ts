@@ -1,62 +1,34 @@
 import { createTRPCRouter, privateProcedure } from "~/server/api/trpc";
-import { LemonsqueezyClient } from "lemonsqueezy.ts";
 import { env } from "~/env.mjs";
 import { TRPCError } from "@trpc/server";
 import { checkIfSubscribed } from "~/shared/hooks/useUserSubscription";
 import { z } from "zod";
 
-const client = new LemonsqueezyClient(env.LEMON_SQUEEZY_API_KEY);
+// Package types for subscription
+const packageSchema = z.enum(["starter", "pro"]);
+type PackageType = z.infer<typeof packageSchema>;
 
 const createPremiumCheckoutSchema = z.object({
-  language: z.enum(["en", "pl"]),
+  package: packageSchema,
 });
-
-const checkoutTranslations: Record<"en" | "pl", LemonsqueezyProductOptions> = {
-  en: {
-    description: "Display QR menus to your clients.",
-    name: "FeastQR Menu",
-    receipt_button_text: "Go to FeastQR",
-    receipt_link_url: "https://www.feastqr.com/dashboard",
-    receipt_thank_you_note: "Thank you for your purchase!",
-    redirect_url: "https://www.feastqr.com/dashboard",
-  },
-  pl: {
-    description: "Wyświetlaj menu QR Twoim klientom.",
-    name: "FeastQR Menu",
-    receipt_button_text: "Przejdź do FeastQR",
-    receipt_link_url: "https://www.feastqr.com/dashboard",
-    receipt_thank_you_note: "Dziękujemy za zakup!",
-    redirect_url: "https://www.feastqr.com/dashboard",
-  },
-};
 
 export const paymentsRouter = createTRPCRouter({
   createPremiumCheckout: privateProcedure
     .input(createPremiumCheckoutSchema)
     .mutation(async ({ ctx, input }) => {
-      const language = input.language;
-      const translations = checkoutTranslations[language];
-      const newCheckout = await client.createCheckout({
-        checkout_data: {
-          custom: {
-            // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-            // @ts-ignore
-            userId: ctx.user.id,
-          },
-          name: ctx.user.email || "",
-          email: ctx.user.email || "",
-        },
-        checkout_options: {
-          embed: true,
-        },
+      // Get the appropriate Gumroad product ID based on package type
+      const productId =
+        input.package === "starter"
+          ? env.GUMROAD_STARTER_PRODUCT_ID
+          : env.GUMROAD_PRO_PRODUCT_ID;
 
-        store: env.LEMON_SQUEEZY_STORE_ID,
-        variant: env.LEMON_SQUEEZY_SUBSCRIPTION_VARIANT_ID,
-        product_options: translations,
-      });
-
-      return newCheckout.data.attributes.url;
+      // Generate Gumroad checkout URL with userId in URL params
+      // The userId will be captured via Gumroad's custom fields during checkout
+      const baseUrl = `https://gum.co/${productId}`;
+      const checkoutUrl = `${baseUrl}?wanted=true&userId=${ctx.user.id}`;
+      return checkoutUrl;
     }),
+
   cancelSubscription: privateProcedure.mutation(async ({ ctx }) => {
     const subscription = await ctx.db.subscriptions.findFirst({
       where: {
@@ -71,23 +43,19 @@ export const paymentsRouter = createTRPCRouter({
       });
     }
 
-    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-    // @ts-ignore
-    const updateResult = await client.updateSubscription({
-      id: subscription.lemonSqueezyId,
-      cancelled: true,
+    // For Gumroad, cancellation is handled by users through their Gumroad library
+    // We just update the local status to indicate pending cancellation
+    // The actual cancellation will be confirmed via webhook
+    await ctx.db.subscriptions.update({
+      where: {
+        profileId: ctx.user.id,
+      },
+      data: {
+        status: "cancelled",
+      },
     });
-
-    const didCancelSuccessfully =
-      updateResult.data.attributes.cancelled === true;
-
-    if (!didCancelSuccessfully) {
-      throw new TRPCError({
-        code: "INTERNAL_SERVER_ERROR",
-        message: "Failed to cancel subscription",
-      });
-    }
   }),
+
   getSubscriptionInfo: privateProcedure.query(async ({ ctx }) => {
     return ctx.db.subscriptions.findFirst({
       where: {
@@ -101,6 +69,7 @@ export const paymentsRouter = createTRPCRouter({
       },
     });
   }),
+
   getCustomerPortalUrl: privateProcedure.query(async ({ ctx }) => {
     const subscription = await ctx.db.subscriptions.findFirst({
       where: {
@@ -117,47 +86,7 @@ export const paymentsRouter = createTRPCRouter({
       });
     }
 
-    const subscriptionResult = await client.retrieveSubscription({
-      id: subscription.lemonSqueezyId,
-    });
-
-    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-    // @ts-ignore
-    return subscriptionResult.data.attributes.urls.customer_portal as string;
+    // Return Gumroad's library page where users can manage their subscriptions
+    return "https://gumroad.com/library";
   }),
 });
-
-interface LemonsqueezyProductOptions {
-  /**
-   * A custom description for the product
-   */
-  description: string;
-  /**
-   * An array of variant IDs to enable for this checkout. If this is empty, all variants will be enabled
-   */
-  enabled_variants?: Array<string>;
-  /**
-   * An array of image URLs to use as the product's media
-   */
-  media?: Array<string>;
-  /**
-   * A custom name for the product
-   */
-  name: string;
-  /**
-   * A custom text to use for the order receipt email button
-   */
-  receipt_button_text: string;
-  /**
-   * A custom URL to use for the order receipt email button
-   */
-  receipt_link_url: string;
-  /**
-   * A custom thank you note to use for the order receipt email
-   */
-  receipt_thank_you_note: string;
-  /**
-   * A custom URL to redirect to after a successful purchase
-   */
-  redirect_url: string;
-}

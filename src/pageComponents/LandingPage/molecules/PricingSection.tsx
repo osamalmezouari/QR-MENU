@@ -37,6 +37,7 @@ export function PricingSection() {
       featured: false,
       buttonText: t("landingPage.newPricing.starter.buttonText"),
       buttonStyle: "outline",
+      discount: "30%",
     },
     {
       name: t("landingPage.newPricing.pro.name"),
@@ -57,6 +58,7 @@ export function PricingSection() {
       featured: true,
       buttonText: t("landingPage.newPricing.pro.buttonText"),
       buttonStyle: "primary",
+      discount: "30%",
     },
     {
       name: t("landingPage.newPricing.business.name"),
@@ -77,6 +79,7 @@ export function PricingSection() {
       featured: false,
       buttonText: t("landingPage.newPricing.business.buttonText"),
       buttonStyle: "outline",
+      discount: "",
     },
   ];
 
@@ -114,11 +117,6 @@ export function PricingSection() {
                     : "border-gray-200 bg-white shadow-sm hover:border-[#FF811A]/30 hover:shadow-lg"
                 }`}
               >
-                {/* Discount Badge */}
-                <div className="absolute -right-8 top-6 rotate-45 bg-red-500 px-10 py-1 text-xs font-bold text-white shadow-md">
-                  {t("landingPage.newPricing.discount")}
-                </div>
-
                 {/* Featured Badge */}
                 {option.featured && (
                   <div className="bg-[#FF811A] px-4 py-2 text-center text-sm font-semibold text-white">

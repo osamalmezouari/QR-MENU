@@ -29,11 +29,13 @@ const sidebarNavItems = [
 function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <div className="flex w-full flex-1 flex-col gap-4 md:flex-row">
-        <aside className=" flex flex-col  md:w-[200px]">
+      <div dir="ltr" className="flex w-full flex-1 flex-col gap-5 md:flex-row">
+        <aside className="flex flex-col md:w-[200px]">
           <DashboardNav items={sidebarNavItems} />
         </aside>
-        {children}
+        <div dir="auto" className="flex-1">
+          {children}
+        </div>
       </div>
     </>
   );

@@ -14,7 +14,7 @@ import { useTranslation } from "react-i18next";
 import { useUserSubscription } from "~/shared/hooks/useUserSubscription";
 import QRCode from "qrcode.react";
 import { SocialMediaHandlesForm } from "./molecules/SocialMediaHandles/SocialMediaHandles";
-import { openLemonSqueezy } from "~/utils/payments";
+import { openGumroadOverlay } from "~/utils/payments";
 
 export const RestaurantDashboard = ({
   params: { slug },
@@ -125,11 +125,9 @@ export const RestaurantDashboard = ({
               loading={isCreatePremiumCheckoutLoading}
               size="lg"
               onClick={async () => {
-                const checkoutUrl = await createPremiumCheckout({
-                  language: i18n.language as "en" | "pl",
-                });
+                const checkoutUrl = await createPremiumCheckout({ package: "starter" });
 
-                openLemonSqueezy(checkoutUrl);
+                openGumroadOverlay(checkoutUrl);
               }}
             >
               {t("restaurantDashboard.upgradeAccount")}

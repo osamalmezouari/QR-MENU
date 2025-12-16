@@ -47,10 +47,10 @@ export function Sidebar() {
           <Link href={item.href.replace("[slug]", slug)} key={item.href}>
             <span
               className={cn(
-                "group flex items-center rounded-md px-3 py-2 text-sm font-medium hover:bg-accent hover:text-accent-foreground",
+                "group flex items-center whitespace-nowrap rounded-md px-3 py-2 text-sm font-medium hover:bg-accent hover:text-accent-foreground",
               )}
             >
-              <Icon className="mr-2 h-4 w-4" />
+              <Icon className="me-2 h-4 w-4 shrink-0" />
               <span>{item.title}</span>
             </span>
           </Link>

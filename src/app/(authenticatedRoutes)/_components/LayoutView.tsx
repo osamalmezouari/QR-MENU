@@ -14,7 +14,7 @@ const LayoutViewComponent = ({ children }: { children: React.ReactNode }) => {
       </Suspense>
       <Navbar />
       <div className="flex h-full w-full grow flex-col justify-center px-2 pt-[100px] md:items-center md:px-0">
-        <Script src="https://app.lemonsqueezy.com/js/lemon.js"></Script>
+        <Script src="https://gumroad.com/js/gumroad.js"></Script>
         <div className="flex-1 md:container">{children}</div>
       </div>
     </>

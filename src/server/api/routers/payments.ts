@@ -1,12 +1,10 @@
 import { createTRPCRouter, privateProcedure } from "~/server/api/trpc";
-import { env } from "~/env.mjs";
 import { TRPCError } from "@trpc/server";
 import { checkIfSubscribed } from "~/shared/hooks/useUserSubscription";
 import { z } from "zod";
 
 // Package types for subscription
 const packageSchema = z.enum(["starter", "pro"]);
-type PackageType = z.infer<typeof packageSchema>;
 
 const createPremiumCheckoutSchema = z.object({
   package: packageSchema,
@@ -16,17 +14,12 @@ export const paymentsRouter = createTRPCRouter({
   createPremiumCheckout: privateProcedure
     .input(createPremiumCheckoutSchema)
     .mutation(async ({ ctx, input }) => {
-      // Get the appropriate Gumroad product ID based on package type
-      const productId =
-        input.package === "starter"
-          ? env.GUMROAD_STARTER_PRODUCT_ID
-          : env.GUMROAD_PRO_PRODUCT_ID;
-
-      // Generate Gumroad checkout URL with userId in URL params
-      // The userId will be captured via Gumroad's custom fields during checkout
-      const baseUrl = `https://gum.co/${productId}`;
-      const checkoutUrl = `${baseUrl}?wanted=true&userId=${ctx.user.id}`;
-      return checkoutUrl;
+      // TODO: Implement payment provider checkout
+      // This will be implemented when integrating a payment provider
+      throw new TRPCError({
+        code: "NOT_IMPLEMENTED",
+        message: "Payment provider not configured",
+      });
     }),
 
   cancelSubscription: privateProcedure.mutation(async ({ ctx }) => {
@@ -43,9 +36,7 @@ export const paymentsRouter = createTRPCRouter({
       });
     }
 
-    // For Gumroad, cancellation is handled by users through their Gumroad library
-    // We just update the local status to indicate pending cancellation
-    // The actual cancellation will be confirmed via webhook
+    // TODO: Implement cancellation with payment provider
     await ctx.db.subscriptions.update({
       where: {
         profileId: ctx.user.id,
@@ -86,7 +77,7 @@ export const paymentsRouter = createTRPCRouter({
       });
     }
 
-    // Return Gumroad's library page where users can manage their subscriptions
-    return "https://gumroad.com/library";
+    // TODO: Return payment provider's customer portal URL
+    return subscription.updatePaymentUrl;
   }),
 });

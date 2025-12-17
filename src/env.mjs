@@ -19,8 +19,7 @@ export const env = createEnv({
       .default("development"),
     SUPABASE_SERVICE_KEY: z.string().min(1),
     DIRECT_URL: z.string().min(1),
-    GUMROAD_STARTER_PRODUCT_ID: z.string().default(""),
-    GUMROAD_PRO_PRODUCT_ID: z.string().default(""),
+    // Payment provider env vars will be added when integrating
   },
 
   /**
@@ -48,8 +47,6 @@ export const env = createEnv({
     SUPABASE_SERVICE_KEY: process.env.SUPABASE_SERVICE_KEY,
     NEXT_PUBLIC_UMAMI_WEBSITE_ID: process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID,
     NEXT_PUBLIC_UMAMI_URL: process.env.NEXT_PUBLIC_UMAMI_URL,
-    GUMROAD_STARTER_PRODUCT_ID: process.env.GUMROAD_STARTER_PRODUCT_ID,
-    GUMROAD_PRO_PRODUCT_ID: process.env.GUMROAD_PRO_PRODUCT_ID,
   },
   /**
    * Run `build` or `dev` with `SKIP_ENV_VALIDATION` to skip env validation. This is especially

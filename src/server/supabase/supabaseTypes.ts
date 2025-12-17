@@ -378,7 +378,7 @@ export interface Database {
           created_at: string | null
           ends_at: string | null
           json_data: Json
-          gumroad_subscription_id: string
+          subscription_id: string
           profile_id: string
           renews_at: string
           status: string
@@ -388,7 +388,7 @@ export interface Database {
           created_at?: string | null
           ends_at?: string | null
           json_data: Json
-          gumroad_subscription_id: string
+          subscription_id: string
           profile_id: string
           renews_at: string
           status: string
@@ -398,7 +398,7 @@ export interface Database {
           created_at?: string | null
           ends_at?: string | null
           json_data?: Json
-          gumroad_subscription_id?: string
+          subscription_id?: string
           profile_id?: string
           renews_at?: string
           status?: string

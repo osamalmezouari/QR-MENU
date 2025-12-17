@@ -14,7 +14,7 @@ import { useTranslation } from "react-i18next";
 import { useUserSubscription } from "~/shared/hooks/useUserSubscription";
 import QRCode from "qrcode.react";
 import { SocialMediaHandlesForm } from "./molecules/SocialMediaHandles/SocialMediaHandles";
-import { openGumroadOverlay } from "~/utils/payments";
+import { openCheckout } from "~/utils/payments";
 
 export const RestaurantDashboard = ({
   params: { slug },
@@ -127,7 +127,7 @@ export const RestaurantDashboard = ({
               onClick={async () => {
                 const checkoutUrl = await createPremiumCheckout({ package: "starter" });
 
-                openGumroadOverlay(checkoutUrl);
+                openCheckout(checkoutUrl);
               }}
             >
               {t("restaurantDashboard.upgradeAccount")}

@@ -28,7 +28,7 @@ import { api } from "~/trpc/react";
 import { useUserSubscription } from "~/shared/hooks/useUserSubscription";
 import { useToast } from "~/components/ui/use-toast";
 import { cn } from "~/utils/cn";
-import { openGumroadOverlay } from "~/utils/payments";
+import { openCheckout } from "~/utils/payments";
 import { Skeleton } from "~/components/ui/skeleton";
 import { useTranslation } from "react-i18next";
 
@@ -142,7 +142,7 @@ export function BillingForm() {
                 // eslint-disable-next-line @typescript-eslint/no-misused-promises
                 onClick={async () => {
                   if (isSubscribed) {
-                    openGumroadOverlay(subscriptionData?.updatePaymentUrl || "");
+                    openCheckout(subscriptionData?.updatePaymentUrl || "");
 
                     return;
                   }
@@ -150,7 +150,7 @@ export function BillingForm() {
                   const checkoutUrl = await mutateAsync({ package: "starter" });
 
                   if (checkoutUrl) {
-                    openGumroadOverlay(checkoutUrl);
+                    openCheckout(checkoutUrl);
                   } else {
                     toast({
                       title: "Error",

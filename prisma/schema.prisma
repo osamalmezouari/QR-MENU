@@ -153,15 +153,15 @@ model Profiles {
 }
 
 model Subscriptions {
-  profileId             String    @id @map("profile_id") @db.Uuid
-  updatePaymentUrl      String    @map("update_payment_url")
-  renewsAt              DateTime  @map("renews_at") @db.Timestamptz(6)
-  endsAt                DateTime? @map("ends_at") @db.Timestamptz(6)
-  status                String
-  createdAt             DateTime? @map("created_at") @db.Timestamptz(6)
-  gumroadSubscriptionId String    @map("gumroad_subscription_id")
-  jsonData              Json      @map("json_data")
-  profiles              Profiles  @relation(fields: [profileId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  profileId        String    @id @map("profile_id") @db.Uuid
+  updatePaymentUrl String    @map("update_payment_url")
+  renewsAt         DateTime  @map("renews_at") @db.Timestamptz(6)
+  endsAt           DateTime? @map("ends_at") @db.Timestamptz(6)
+  status           String
+  createdAt        DateTime? @map("created_at") @db.Timestamptz(6)
+  subscriptionId   String    @map("subscription_id")
+  jsonData         Json      @map("json_data")
+  profiles         Profiles  @relation(fields: [profileId], references: [id], onDelete: NoAction, onUpdate: NoAction)
 
   @@map("subscriptions")
   @@schema("public")

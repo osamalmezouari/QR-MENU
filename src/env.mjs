@@ -19,7 +19,11 @@ export const env = createEnv({
       .default("development"),
     SUPABASE_SERVICE_KEY: z.string().min(1),
     DIRECT_URL: z.string().min(1),
-    // Payment provider env vars will be added when integrating
+    // Paddle Payment
+    PADDLE_API_KEY: z.string().min(1),
+    PADDLE_WEBHOOK_SECRET: z.string().min(1),
+    PADDLE_STARTER_PRICE_ID: z.string().default("pri_01kcpkfg5fptwk99e0ee5svacv"),
+    PADDLE_PRO_PRICE_ID: z.string().default("pri_01kcpkh2s2es6p919x8s0fbbbs"),
   },
 
   /**
@@ -32,6 +36,11 @@ export const env = createEnv({
     NEXT_PUBLIC_SUPABASE_ANON_KEY: z.string().min(1),
     NEXT_PUBLIC_UMAMI_WEBSITE_ID: z.string().optional(),
     NEXT_PUBLIC_UMAMI_URL: z.string().optional(),
+    // Paddle.js Client-Side
+    NEXT_PUBLIC_PADDLE_CLIENT_TOKEN: z.string().min(1),
+    NEXT_PUBLIC_PADDLE_ENV: z.enum(["sandbox", "production"]).default("sandbox"),
+    NEXT_PUBLIC_PADDLE_STARTER_PRICE_ID: z.string().min(1),
+    NEXT_PUBLIC_PADDLE_PRO_PRICE_ID: z.string().min(1),
   },
 
   /**
@@ -47,6 +56,16 @@ export const env = createEnv({
     SUPABASE_SERVICE_KEY: process.env.SUPABASE_SERVICE_KEY,
     NEXT_PUBLIC_UMAMI_WEBSITE_ID: process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID,
     NEXT_PUBLIC_UMAMI_URL: process.env.NEXT_PUBLIC_UMAMI_URL,
+    // Paddle Payment (server)
+    PADDLE_API_KEY: process.env.PADDLE_API_KEY,
+    PADDLE_WEBHOOK_SECRET: process.env.PADDLE_WEBHOOK_SECRET,
+    PADDLE_STARTER_PRICE_ID: process.env.PADDLE_STARTER_PRICE_ID,
+    PADDLE_PRO_PRICE_ID: process.env.PADDLE_PRO_PRICE_ID,
+    // Paddle.js (client)
+    NEXT_PUBLIC_PADDLE_CLIENT_TOKEN: process.env.NEXT_PUBLIC_PADDLE_CLIENT_TOKEN,
+    NEXT_PUBLIC_PADDLE_ENV: process.env.NEXT_PUBLIC_PADDLE_ENV,
+    NEXT_PUBLIC_PADDLE_STARTER_PRICE_ID: process.env.NEXT_PUBLIC_PADDLE_STARTER_PRICE_ID,
+    NEXT_PUBLIC_PADDLE_PRO_PRICE_ID: process.env.NEXT_PUBLIC_PADDLE_PRO_PRICE_ID,
   },
   /**
    * Run `build` or `dev` with `SKIP_ENV_VALIDATION` to skip env validation. This is especially

@@ -9,6 +9,7 @@ import { TRPCReactProvider } from "~/trpc/react";
 import { headers } from "next/headers";
 import { getServerUser } from "~/utils/auth";
 import { AuthProvider } from "~/providers/AuthProvider/AuthProvider";
+import { PaddleProvider } from "~/providers/PaddleProvider";
 import { type Metadata } from "next";
 
 // Fraunces - Elegant serif font for headings
@@ -58,10 +59,10 @@ export async function generateMetadata() {
 
 async function RootLayout({ children }: { children: React.ReactNode }) {
   const initialLanguage = detectLanguage(); // Detect on server, pass to client
-  
+
   // Determine text direction based on language
-  const isRTL = initialLanguage === 'ar';
-  const textDirection = isRTL ? 'rtl' : 'ltr';
+  const isRTL = initialLanguage === "ar";
+  const textDirection = isRTL ? "rtl" : "ltr";
 
   const user = await getServerUser();
 
@@ -78,13 +79,15 @@ async function RootLayout({ children }: { children: React.ReactNode }) {
         >
           <TRPCReactProvider headers={headers()}>
             <AuthProvider {...user}>
-              <Providers initialLanugage={initialLanguage}>
-                <div className="flex min-h-screen flex-col gap-6">
-                  {children}
-                  <TailwindIndicator />
-                </div>
-                <Toaster />
-              </Providers>
+              <PaddleProvider>
+                <Providers initialLanugage={initialLanguage}>
+                  <div className="flex min-h-screen flex-col gap-6">
+                    {children}
+                    <TailwindIndicator />
+                  </div>
+                  <Toaster />
+                </Providers>
+              </PaddleProvider>
             </AuthProvider>
           </TRPCReactProvider>
         </body>

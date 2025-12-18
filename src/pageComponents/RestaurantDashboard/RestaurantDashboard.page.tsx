@@ -1,3 +1,4 @@
+import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { redirect, useRouter } from "next/navigation";
@@ -14,7 +15,11 @@ import { useTranslation } from "react-i18next";
 import { useUserSubscription } from "~/shared/hooks/useUserSubscription";
 import QRCode from "qrcode.react";
 import { SocialMediaHandlesForm } from "./molecules/SocialMediaHandles/SocialMediaHandles";
-import { openCheckout } from "~/utils/payments";
+import {
+  openPaddleCheckout,
+  getPaddlePriceId,
+} from "~/providers/PaddleProvider";
+import { useUser } from "~/providers/AuthProvider/AuthProvider";
 
 export const RestaurantDashboard = ({
   params: { slug },
@@ -26,10 +31,8 @@ export const RestaurantDashboard = ({
   const router = useRouter();
   const { t, i18n } = useTranslation();
   const { isSubscribed } = useUserSubscription();
-  const {
-    mutateAsync: createPremiumCheckout,
-    isLoading: isCreatePremiumCheckoutLoading,
-  } = api.payments.createPremiumCheckout.useMutation();
+  const { user } = useUser();
+  const [isCheckoutLoading, setIsCheckoutLoading] = React.useState(false);
   const { mutateAsync: publishMenu } = api.menus.publishMenu.useMutation();
   const { mutateAsync: unpublishMenu } = api.menus.unpublishMenu.useMutation();
 
@@ -122,12 +125,22 @@ export const RestaurantDashboard = ({
           ) : (
             <Button
               variant="default"
-              loading={isCreatePremiumCheckoutLoading}
+              loading={isCheckoutLoading}
               size="lg"
-              onClick={async () => {
-                const checkoutUrl = await createPremiumCheckout({ package: "starter" });
-
-                openCheckout(checkoutUrl);
+              onClick={() => {
+                setIsCheckoutLoading(true);
+                try {
+                  openPaddleCheckout({
+                    priceId: getPaddlePriceId("starter"),
+                    userId: user?.id || "",
+                    userEmail: user?.email || undefined,
+                    successUrl: `${window.location.origin}/dashboard`,
+                  });
+                } catch (error) {
+                  console.error("Checkout error:", error);
+                } finally {
+                  setIsCheckoutLoading(false);
+                }
               }}
             >
               {t("restaurantDashboard.upgradeAccount")}

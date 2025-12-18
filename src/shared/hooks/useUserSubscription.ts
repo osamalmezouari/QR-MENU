@@ -5,7 +5,8 @@ export const checkIfSubscribed = (status?: string) => {
     status === "active" ||
     status === "cancelled" ||
     status === "on_trial" ||
-    status === "past_due"
+    status === "past_due" ||
+    status === "paused"
   );
 };
 

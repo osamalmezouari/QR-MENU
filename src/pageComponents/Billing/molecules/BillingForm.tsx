@@ -29,6 +29,7 @@ import { useUserSubscription } from "~/shared/hooks/useUserSubscription";
 import { useToast } from "~/components/ui/use-toast";
 import { cn } from "~/utils/cn";
 import { openCheckout } from "~/utils/payments";
+import { useRouter } from "next/navigation";
 import { Skeleton } from "~/components/ui/skeleton";
 import { useTranslation } from "react-i18next";
 
@@ -84,12 +85,10 @@ const CancelButton = () => {
 
 export function BillingForm() {
   const { i18n, t } = useTranslation();
+  const router = useRouter();
 
   const { isSubscribed, isSubscriptionLoading, subscriptionData } =
     useUserSubscription();
-
-  const { mutateAsync, isLoading: isCreatePremiumCheckoutLoading } =
-    api.payments.createPremiumCheckout.useMutation();
 
   const { data: customerPortalUrl } =
     api.payments.getCustomerPortalUrl.useQuery(undefined, {
@@ -139,33 +138,17 @@ export function BillingForm() {
           <div className="flex gap-4">
             {subscriptionData?.status !== "cancelled" && (
               <button
-                // eslint-disable-next-line @typescript-eslint/no-misused-promises
-                onClick={async () => {
+                onClick={() => {
                   if (isSubscribed) {
                     openCheckout(subscriptionData?.updatePaymentUrl || "");
-
                     return;
                   }
-
-                  const checkoutUrl = await mutateAsync({ package: "starter" });
-
-                  if (checkoutUrl) {
-                    openCheckout(checkoutUrl);
-                  } else {
-                    toast({
-                      title: "Error",
-                      description: t("notifications.somethingWentWrong"),
-                      variant: "destructive",
-                    });
-                  }
+                  // Redirect to pricing section to choose plan
+                  router.push("/#pricing");
                 }}
                 className={cn(buttonVariants())}
-                disabled={isCreatePremiumCheckoutLoading}
               >
-                {isCreatePremiumCheckoutLoading ? (
-                  <Icons.spinner className="mr-2 h-4 w-4 animate-spin" />
-                ) : null}
-                {isSubscribed ? "Update payment details" : "Upgrade to PRO"}
+                {isSubscribed ? "Update payment details" : "Choose a Plan"}
               </button>
             )}
             <CancelButton />

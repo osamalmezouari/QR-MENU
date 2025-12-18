@@ -9,10 +9,14 @@ import { LoadingScreen } from "~/components/Loading";
 import Link from "next/link";
 import { Button } from "~/components/ui/button";
 import { useTranslation } from "react-i18next";
+import { usePendingCheckout } from "~/shared/hooks/usePendingCheckout";
 
 export function DashboardPage() {
   const { data: menus, isLoading } = api.menus.getMenus.useQuery();
   const { t } = useTranslation();
+
+  // Handle pending checkout from landing page (after user logs in)
+  usePendingCheckout();
 
   if (isLoading) return <LoadingScreen />;
 

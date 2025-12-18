@@ -153,17 +153,38 @@ model Profiles {
 }
 
 model Subscriptions {
-  profileId        String    @id @map("profile_id") @db.Uuid
-  updatePaymentUrl String    @map("update_payment_url")
-  renewsAt         DateTime  @map("renews_at") @db.Timestamptz(6)
-  endsAt           DateTime? @map("ends_at") @db.Timestamptz(6)
+  profileId        String         @id @map("profile_id") @db.Uuid
+  updatePaymentUrl String         @map("update_payment_url")
+  renewsAt         DateTime       @map("renews_at") @db.Timestamptz(6)
+  endsAt           DateTime?      @map("ends_at") @db.Timestamptz(6)
   status           String
-  createdAt        DateTime? @map("created_at") @db.Timestamptz(6)
-  subscriptionId   String    @map("subscription_id")
-  jsonData         Json      @map("json_data")
-  profiles         Profiles  @relation(fields: [profileId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  createdAt        DateTime?      @map("created_at") @db.Timestamptz(6)
+  subscriptionId   String         @map("subscription_id")
+  jsonData         Json           @map("json_data")
+  planType         String         @default("starter") @map("plan_type")
+  pausedAt         DateTime?      @map("paused_at") @db.Timestamptz(6)
+  profiles         Profiles       @relation(fields: [profileId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  transactions     Transactions[]
 
   @@map("subscriptions")
+  @@schema("public")
+}
+
+model Transactions {
+  id                 String        @id @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  profileId          String        @map("profile_id") @db.Uuid
+  transactionId      String        @unique @map("transaction_id")
+  planType           String        @map("plan_type")
+  amount             Int
+  currency           String        @default("USD")
+  status             String        @default("success")
+  invoiceUrl         String?       @map("invoice_url")
+  createdAt          DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
+  billingPeriodStart DateTime?     @map("billing_period_start") @db.Timestamptz(6)
+  billingPeriodEnd   DateTime?     @map("billing_period_end") @db.Timestamptz(6)
+  subscription       Subscriptions @relation(fields: [profileId], references: [profileId], onDelete: Cascade, onUpdate: NoAction)
+
+  @@map("transactions")
   @@schema("public")
 }
 

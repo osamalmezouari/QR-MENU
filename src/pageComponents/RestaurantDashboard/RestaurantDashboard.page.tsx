@@ -12,14 +12,8 @@ import { DefaultLanguagesSelector } from "./molecules/DefaultLanguageSelector/De
 import { getDefaultLanguage } from "~/utils/getDefaultLanguage";
 import { LanguagesSelector } from "./molecules/LanguagesSelector/LanguagesSelector";
 import { useTranslation } from "react-i18next";
-import { useUserSubscription } from "~/shared/hooks/useUserSubscription";
 import QRCode from "qrcode.react";
 import { SocialMediaHandlesForm } from "./molecules/SocialMediaHandles/SocialMediaHandles";
-import {
-  openPaddleCheckout,
-  getPaddlePriceId,
-} from "~/providers/PaddleProvider";
-import { useUser } from "~/providers/AuthProvider/AuthProvider";
 
 export const RestaurantDashboard = ({
   params: { slug },
@@ -29,10 +23,7 @@ export const RestaurantDashboard = ({
   const { data, error, isLoading } = api.menus.getMenuBySlug.useQuery({ slug });
   const { toast } = useToast();
   const router = useRouter();
-  const { t, i18n } = useTranslation();
-  const { isSubscribed } = useUserSubscription();
-  const { user } = useUser();
-  const [isCheckoutLoading, setIsCheckoutLoading] = React.useState(false);
+  const { t } = useTranslation();
   const { mutateAsync: publishMenu } = api.menus.publishMenu.useMutation();
   const { mutateAsync: unpublishMenu } = api.menus.unpublishMenu.useMutation();
 
@@ -112,40 +103,16 @@ export const RestaurantDashboard = ({
               ? t("restaurantDashboard.menuPublished")
               : t("restaurantDashboard.menuNotPublished")}
           </p>
-          {isSubscribed ? (
-            <Button
-              size="lg"
-              onClick={handleTogglePublish}
-              variant={data.isPublished ? "destructive" : "default"}
-            >
-              {data.isPublished
-                ? t("restaurantDashboard.unpublish")
-                : t("restaurantDashboard.publish")}
-            </Button>
-          ) : (
-            <Button
-              variant="default"
-              loading={isCheckoutLoading}
-              size="lg"
-              onClick={() => {
-                setIsCheckoutLoading(true);
-                try {
-                  openPaddleCheckout({
-                    priceId: getPaddlePriceId("starter"),
-                    userId: user?.id || "",
-                    userEmail: user?.email || undefined,
-                    successUrl: `${window.location.origin}/dashboard`,
-                  });
-                } catch (error) {
-                  console.error("Checkout error:", error);
-                } finally {
-                  setIsCheckoutLoading(false);
-                }
-              }}
-            >
-              {t("restaurantDashboard.upgradeAccount")}
-            </Button>
-          )}
+          {/* TODO: Add subscription check after billing is re-implemented */}
+          <Button
+            size="lg"
+            onClick={handleTogglePublish}
+            variant={data.isPublished ? "destructive" : "default"}
+          >
+            {data.isPublished
+              ? t("restaurantDashboard.unpublish")
+              : t("restaurantDashboard.publish")}
+          </Button>
         </div>
       </div>
       <hr />

@@ -20,7 +20,6 @@ import {
   storageBucketsNames,
   supabase,
 } from "~/server/supabase/supabaseClient";
-import { checkIfSubscribed } from "~/shared/hooks/useUserSubscription";
 import { asOptionalField } from "~/utils/utils";
 
 const prepareTextForSlug = (text: string) => {
@@ -614,20 +613,7 @@ export const menusRouter = createTRPCRouter({
   publishMenu: privateProcedure
     .input(z.object({ menuId: z.string() }))
     .mutation(async ({ ctx, input }) => {
-      const subscription = await ctx.db.subscriptions.findFirst({
-        where: {
-          profileId: ctx.user.id,
-        },
-      });
-      const isSubscriptionActive = checkIfSubscribed(subscription?.status);
-
-      if (!isSubscriptionActive) {
-        throw new TRPCError({
-          code: "NOT_FOUND",
-          message: "You need to subscribe to publish your menu",
-        });
-      }
-
+      // TODO: Add subscription check after billing is re-implemented
       return ctx.db.menus.update({
         where: {
           id: input.menuId,

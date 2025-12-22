@@ -164,11 +164,33 @@ export const BillingPage = () => {
         {isLoading ? (
           <Card className="w-full max-w-xl border-border bg-card">
             <CardHeader className="pb-3">
-              <Skeleton className="h-6 w-48" />
-              <Skeleton className="mt-2 h-4 w-64" />
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <Skeleton className="h-6 w-32" />
+                  <Skeleton className="h-5 w-16 rounded-full" />
+                </div>
+              </div>
+              <Skeleton className="mt-2 h-4 w-72" />
             </CardHeader>
-            <CardContent>
-              <Skeleton className="h-9 w-24" />
+            <CardContent className="space-y-4">
+              <div className="grid gap-2">
+                <div className="flex justify-between">
+                  <Skeleton className="h-4 w-28" />
+                  <Skeleton className="h-4 w-40" />
+                </div>
+                <div className="flex justify-between">
+                  <Skeleton className="h-4 w-32" />
+                  <Skeleton className="h-4 w-28" />
+                </div>
+                <div className="flex justify-between">
+                  <Skeleton className="h-4 w-24" />
+                  <Skeleton className="h-4 w-32" />
+                </div>
+              </div>
+              <div className="flex justify-end gap-2 pt-2">
+                <Skeleton className="h-9 w-24" />
+                <Skeleton className="h-9 w-40" />
+              </div>
             </CardContent>
           </Card>
         ) : subscription ? (

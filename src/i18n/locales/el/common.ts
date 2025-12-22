@@ -102,6 +102,7 @@ const messages: Resources["common"] = {
     edit: "Επεξεργασία",
   },
   categoryForm: {
+    isVisible: "Visible on menu",
     save: "Αποθήκευση",
   },
   deleteDishButton: {
@@ -122,7 +123,7 @@ const messages: Resources["common"] = {
     descriptionPlaceholder: "Ζυμαρικά με σάλτσα ντομάτας και μοτσαρέλα.",
     dishName: "Όνομα Πιάτου",
     dishDescription: "Περιγραφή Πιάτου",
-    priceInPLN: "Τιμή (MAD)",
+    priceInPLN: "Τιμή",
     dishPhoto: "Φωτογραφία Πιάτου",
     categoryLabel: "Κατηγορία",
     macronutrientsButton: "Μακροθρεπτικά",
@@ -134,6 +135,7 @@ const messages: Resources["common"] = {
     macronutrientsDescription:
       "Αυτά τα πεδία είναι προαιρετικά. Οι πελάτες σας θα το εκτιμήσουν!",
     tagsLabel: "Ετικέτες",
+    isVisible: "Visible on menu",
   },
   menuForm: {
     save: "Αποθήκευση",
@@ -143,6 +145,7 @@ const messages: Resources["common"] = {
     city: "Πόλη",
     streetAndNumber: "Οδός και Αριθμός",
     phoneNumber: "Τηλέφωνο",
+    currencySymbol: "Σύμβολο νομίσματος",
   },
   userAccountNav: {
     dashboard: "Πίνακας Ελέγχου",
@@ -458,9 +461,9 @@ const messages: Resources["common"] = {
       },
     },
     cta: {
-      title: "Σταματήστε να Εκτυπώνετε. Αρχίστε να Εξοικονομείτε.",
+      title: "Ψηφιοποιούμε το Μενού σας για Εσάς",
       subtitle:
-        "Δημιουργήστε το ψηφιακό σας μενού σε λεπτά. Ενημερώστε το οποτεδήποτε. Αφήστε τους πελάτες να το βλέπουν σε οποιαδήποτε γλώσσα. Ξεκινήστε δωρεάν σήμερα.",
+        "Έχετε χάρτινο μενού ή βιβλίο μενού; Στείλτε το μέσω email και η ομάδα μας θα το μετατρέψει σε ένα όμορφο ψηφιακό μενού — έτοιμο για QR κώδικες και άμεσες ενημερώσεις.",
       contactUs: "Επικοινωνήστε μαζί μας",
     },
   },
@@ -496,7 +499,7 @@ const messages: Resources["common"] = {
   dishVariantForm: {
     variantName: "Όνομα Παραλλαγής",
     variantDescription: "Περιγραφή Παραλλαγής",
-    priceInPLN: "Τιμή (MAD)",
+    priceInPLN: "Τιμή",
     variantNamePlaceholder: "Κουτί Combo",
     variantDescriptionPlaceholder:
       "Το κουτί combo περιλαμβάνει πατάτες και αναψυκτικό.",

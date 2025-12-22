@@ -101,6 +101,7 @@ const messages: Resources["common"] = {
     edit: "Editar",
   },
   categoryForm: {
+    isVisible: "Visible on menu",
     save: "Guardar",
   },
   deleteDishButton: {
@@ -121,7 +122,7 @@ const messages: Resources["common"] = {
     descriptionPlaceholder: "Pierogi rusos con cebolla frita y tocino.",
     dishName: "Nombre del plato",
     dishDescription: "Descripción del plato",
-    priceInPLN: "Precio (MAD)",
+    priceInPLN: "Precio",
     dishPhoto: "Foto del plato",
     categoryLabel: "Categoría",
     macronutrientsButton: "Macronutrientes",
@@ -133,6 +134,7 @@ const messages: Resources["common"] = {
     macronutrientsDescription:
       "Estos campos son opcionales. ¡Tus clientes lo apreciarán!",
     tagsLabel: "Etiquetas",
+    isVisible: "Visible on menu",
   },
   menuForm: {
     save: "Guardar",
@@ -142,6 +144,7 @@ const messages: Resources["common"] = {
     city: "Ciudad",
     streetAndNumber: "Calle y número",
     phoneNumber: "Número de teléfono",
+    currencySymbol: "Símbolo de moneda",
   },
   userAccountNav: {
     dashboard: "Panel",
@@ -456,9 +459,9 @@ const messages: Resources["common"] = {
       },
     },
     cta: {
-      title: "Deja de Imprimir. Empieza a Ahorrar.",
+      title: "Digitalizamos Tu Menú Por Ti",
       subtitle:
-        "Crea tu menú digital en minutos. Actualízalo cuando quieras. Deja que los clientes lo vean en cualquier idioma. Comienza gratis hoy.",
+        "¿Tienes un menú en papel o un libro de menús? Envíanoslo por correo electrónico y nuestro equipo lo transformará en un hermoso menú digital — listo para códigos QR y actualizaciones instantáneas.",
       contactUs: "Contáctanos",
     },
   },
@@ -493,7 +496,7 @@ const messages: Resources["common"] = {
   dishVariantForm: {
     variantName: "Nombre de la variante",
     variantDescription: "Descripción de la variante",
-    priceInPLN: "Precio (MAD)",
+    priceInPLN: "Precio",
     variantNamePlaceholder: "Combo",
     variantDescriptionPlaceholder:
       "El combo incluye papas fritas y una bebida.",

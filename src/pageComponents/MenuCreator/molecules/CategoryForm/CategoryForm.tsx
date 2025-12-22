@@ -5,6 +5,7 @@ import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { FormInput } from "~/components/FormInput/FormInput";
 import { Button } from "~/components/ui/button";
+import { Checkbox } from "~/components/ui/checkbox";
 import { Form, FormField } from "~/components/ui/form";
 import { Input } from "~/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "~/components/ui/tabs";
@@ -29,6 +30,7 @@ export const CategoryForm = ({
   const form = useForm<AddCategoryFormValues>({
     defaultValues: {
       translatedCategoriesData: [],
+      isVisible: true,
       ...defaultValues,
     },
     resolver: zodResolver(addCategoryValidationSchema),
@@ -109,6 +111,25 @@ export const CategoryForm = ({
               </TabsContent>
             ))}
           </Tabs>
+          <FormField
+            control={form.control}
+            name="isVisible"
+            render={({ field }) => (
+              <div className="flex items-center space-x-2">
+                <Checkbox
+                  id="categoryIsVisible"
+                  checked={field.value}
+                  onCheckedChange={field.onChange}
+                />
+                <label
+                  htmlFor="categoryIsVisible"
+                  className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+                >
+                  {t("categoryForm.isVisible")}
+                </label>
+              </div>
+            )}
+          />
         </div>
         <Button loading={form.formState.isSubmitting} type="submit">
           {t("categoryForm.save")}

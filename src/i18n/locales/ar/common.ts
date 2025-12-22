@@ -98,6 +98,7 @@ const messages: Resources["common"] = {
     edit: "تحرير",
   },
   categoryForm: {
+    isVisible: "Visible on menu",
     save: "حفظ",
   },
   deleteDishButton: {
@@ -116,7 +117,7 @@ const messages: Resources["common"] = {
     descriptionPlaceholder: "فطائر روسية مع بصل مقلي ولحم مقدد.",
     dishName: "اسم الطبق",
     dishDescription: "وصف الطبق",
-    priceInPLN: "السعر (MAD)",
+    priceInPLN: "السعر",
     dishPhoto: "صورة الطبق",
     categoryLabel: "الفئة",
     macronutrientsButton: "العناصر الغذائية الكبرى",
@@ -127,6 +128,7 @@ const messages: Resources["common"] = {
     weight: "الوزن (غ)",
     macronutrientsDescription: "هذه الحقول اختيارية. سيقدرها عملاؤك!",
     tagsLabel: "الوسوم",
+    isVisible: "Visible on menu",
   },
   menuForm: {
     save: "حفظ",
@@ -136,6 +138,7 @@ const messages: Resources["common"] = {
     city: "المدينة",
     streetAndNumber: "الشارع والرقم",
     phoneNumber: "رقم الهاتف",
+    currencySymbol: "رمز العملة",
   },
   userAccountNav: {
     dashboard: "لوحة التحكم",
@@ -447,9 +450,9 @@ const messages: Resources["common"] = {
       },
     },
     cta: {
-      title: "توقف عن الطباعة. ابدأ بالتوفير.",
+      title: "سنحول قائمتك إلى قائمة رقمية",
       subtitle:
-        "أنشئ قائمتك الرقمية في دقائق. حدّثها في أي وقت. دع العملاء يعرضونها بأي لغة. ابدأ مجاناً اليوم.",
+        "لديك قائمة ورقية أو كتاب قوائم؟ أرسلها إلينا عبر البريد الإلكتروني وسيقوم فريقنا بتحويلها إلى قائمة رقمية جميلة — جاهزة لرموز QR والتحديثات الفورية.",
       contactUs: "اتصل بنا",
     },
   },
@@ -484,7 +487,7 @@ const messages: Resources["common"] = {
   dishVariantForm: {
     variantName: "اسم الخيار",
     variantDescription: "وصف الخيار",
-    priceInPLN: "السعر (MAD)",
+    priceInPLN: "السعر",
     variantNamePlaceholder: "وجبة كومبو",
     variantDescriptionPlaceholder: "تتضمن وجبة الكومبو بطاطس مقلية ومشروب.",
   },

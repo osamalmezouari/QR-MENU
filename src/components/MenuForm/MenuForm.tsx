@@ -110,6 +110,7 @@ export const MenuForm = ({
       city: "",
       address: "",
       contactPhoneNumber: "",
+      currencySymbol: "$",
       ...defaultValues,
     },
     resolver: zodResolver(menuValidationSchemaWithImage),
@@ -180,6 +181,15 @@ export const MenuForm = ({
           render={({ field }) => (
             <FormInput label={t("menuForm.phoneNumber")}>
               <Input {...field} />
+            </FormInput>
+          )}
+        />
+        <FormField
+          control={form.control}
+          name="currencySymbol"
+          render={({ field }) => (
+            <FormInput label={t("menuForm.currencySymbol")}>
+              <Input {...field} placeholder="$, €, £, MAD..." />
             </FormInput>
           )}
         />

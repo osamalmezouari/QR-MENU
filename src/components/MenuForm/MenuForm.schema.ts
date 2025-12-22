@@ -11,6 +11,7 @@ export const menuValidationSchema = z.object({
   contactPhoneNumber: asOptionalField(z.string()),
   backgroundImgUrl: z.string().optional(),
   logoImgUrl: z.string().optional(),
+  currencySymbol: z.string().min(1).max(10).default("$"),
 });
 
 export const menuValidationSchemaWithImage = menuValidationSchema.extend({

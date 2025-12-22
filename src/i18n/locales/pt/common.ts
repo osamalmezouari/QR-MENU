@@ -101,6 +101,7 @@ const messages: Resources["common"] = {
     edit: "Editar",
   },
   categoryForm: {
+    isVisible: "Visible on menu",
     save: "Salvar",
   },
   deleteDishButton: {
@@ -121,7 +122,7 @@ const messages: Resources["common"] = {
     descriptionPlaceholder: "Pierogi russo com cebola frita e bacon.",
     dishName: "Nome do Prato",
     dishDescription: "Descrição do Prato",
-    priceInPLN: "Preço (MAD)",
+    priceInPLN: "Preço",
     dishPhoto: "Foto do Prato",
     categoryLabel: "Categoria",
     macronutrientsButton: "Macronutrientes",
@@ -133,6 +134,7 @@ const messages: Resources["common"] = {
     macronutrientsDescription:
       "Estes campos são opcionais. Seus clientes vão apreciar!",
     tagsLabel: "Tags",
+    isVisible: "Visible on menu",
   },
   menuForm: {
     save: "Salvar",
@@ -142,6 +144,7 @@ const messages: Resources["common"] = {
     city: "Cidade",
     streetAndNumber: "Rua e Número",
     phoneNumber: "Número de Telefone",
+    currencySymbol: "Símbolo da moeda",
   },
   userAccountNav: {
     dashboard: "Painel",
@@ -456,9 +459,9 @@ const messages: Resources["common"] = {
       },
     },
     cta: {
-      title: "Pare de Imprimir. Comece a Economizar.",
+      title: "Digitalizamos Seu Menu Para Você",
       subtitle:
-        "Crie seu menu digital em minutos. Atualize-o quando quiser. Deixe os clientes verem em qualquer idioma. Comece grátis hoje.",
+        "Tem um menu em papel ou livro de menus? Envie-nos por e-mail e nossa equipe o transformará em um lindo menu digital — pronto para códigos QR e atualizações instantâneas.",
       contactUs: "Entre em Contato",
     },
   },
@@ -494,7 +497,7 @@ const messages: Resources["common"] = {
   dishVariantForm: {
     variantName: "Nome da Variante",
     variantDescription: "Descrição da Variante",
-    priceInPLN: "Preço (MAD)",
+    priceInPLN: "Preço",
     variantNamePlaceholder: "Combo",
     variantDescriptionPlaceholder:
       "O combo inclui batatas fritas e uma bebida.",

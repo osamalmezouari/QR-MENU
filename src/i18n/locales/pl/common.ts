@@ -99,6 +99,7 @@ const messages = {
   },
   categoryForm: {
     save: "Zapisz",
+    isVisible: "Widoczna na menu",
   },
   deleteDishButton: {
     delete: "Usuń",
@@ -117,7 +118,7 @@ const messages = {
     descriptionPlaceholder: "Pierogi Ruskie z cebulką smażone na bekonie. ",
     dishName: "Nazwa dania",
     dishDescription: "Opis dania",
-    priceInPLN: "Cena (MAD)",
+    priceInPLN: "Cena",
     dishPhoto: "Zdjęcie dania",
     categoryLabel: "Kategoria",
     macronutrientsButton: "Makroskładniki",
@@ -128,6 +129,7 @@ const messages = {
     weight: "Waga (g)",
     tagsLabel: "Tagi",
     macronutrientsDescription: `Pola opcjonalne. Wypełnij je, jeśli chcesz, aby dane o kaloriach i makroskładnikach były widoczne dla klientów.`,
+    isVisible: "Widoczne na menu",
   },
   menuForm: {
     save: "Zapisz",
@@ -137,6 +139,7 @@ const messages = {
     city: "Miasto",
     streetAndNumber: "Ulica i numer Budynku",
     phoneNumber: "Numer telefonu",
+    currencySymbol: "Symbol waluty",
   },
   userAccountNav: {
     dashboard: "Panel Główny",
@@ -451,9 +454,9 @@ const messages = {
       },
     },
     cta: {
-      title: "Przestań Drukować. Zacznij Oszczędzać.",
+      title: "Zdigitalizujemy Twoje Menu Za Ciebie",
       subtitle:
-        "Stwórz swoje cyfrowe menu w kilka minut. Aktualizuj je w dowolnym momencie. Pozwól klientom przeglądać je w dowolnym języku. Zacznij za darmo już dziś.",
+        "Masz papierowe menu lub książkę z menu? Wyślij je do nas mailem, a nasz zespół przekształci je w piękne cyfrowe menu — gotowe na kody QR i natychmiastowe aktualizacje.",
       contactUs: "Skontaktuj się z nami",
     },
   },
@@ -489,7 +492,7 @@ const messages = {
   dishVariantForm: {
     variantName: "Nazwa wariantu",
     variantDescription: "Opis wariantu",
-    priceInPLN: "Cena (MAD)",
+    priceInPLN: "Cena",
     variantNamePlaceholder: "W zestawie",
     variantDescriptionPlaceholder: "W zestawie frytki i napój.",
   },

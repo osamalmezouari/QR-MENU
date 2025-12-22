@@ -120,6 +120,7 @@ const getFullMenu = async (slug: string, db: PrismaClient) =>
       address: true,
       city: true,
       contactNumber: true,
+      currencySymbol: true,
       backgroundImageUrl: true,
       logoImageUrl: true,
       id: true,
@@ -144,6 +145,7 @@ const getFullMenu = async (slug: string, db: PrismaClient) =>
           fats: true,
           protein: true,
           calories: true,
+          isVisible: true,
           dishesTag: {
             select: {
               tagName: true,
@@ -168,6 +170,7 @@ const getFullMenu = async (slug: string, db: PrismaClient) =>
       categories: {
         select: {
           id: true,
+          isVisible: true,
           categoriesTranslation: {
             select: {
               name: true,
@@ -351,6 +354,7 @@ export const menusRouter = createTRPCRouter({
           }),
           userId: ctx.user.id,
           contactNumber: input.contactPhoneNumber,
+          currencySymbol: input.currencySymbol,
           isPublished: false,
           menuLanguages: {
             create: {
@@ -372,6 +376,7 @@ export const menusRouter = createTRPCRouter({
             city: input.city,
           }),
           contactNumber: input.contactPhoneNumber,
+          currencySymbol: input.currencySymbol,
         },
       });
     }),
@@ -516,6 +521,7 @@ export const menusRouter = createTRPCRouter({
           price: input.price * 100,
           menuId: input.menuId,
           categoryId: input.categoryId || null,
+          isVisible: input.isVisible,
           dishesTranslation: {
             createMany: {
               data: input.translatedDishData.map((translation) => ({
@@ -540,6 +546,7 @@ export const menusRouter = createTRPCRouter({
         update: {
           categoryId: input.categoryId || null,
           price: input.price * 100,
+          isVisible: input.isVisible,
           carbohydrates: input.carbohydrates ?? null,
           fats: input.fats ?? null,
           protein: input.proteins ?? null,
@@ -668,6 +675,7 @@ export const menusRouter = createTRPCRouter({
         },
         create: {
           menuId: input.menuId,
+          isVisible: input.isVisible,
           categoriesTranslation: {
             createMany: {
               data: input.translatedCategoriesData.map((translation) => ({
@@ -678,6 +686,7 @@ export const menusRouter = createTRPCRouter({
           },
         },
         update: {
+          isVisible: input.isVisible,
           categoriesTranslation: {
             deleteMany: {
               categoryId: input.id,
@@ -784,6 +793,36 @@ export const menusRouter = createTRPCRouter({
         },
         data: {
           isPublished: false,
+        },
+      });
+    }),
+  toggleDishVisibility: privateProcedure
+    .input(z.object({ dishId: z.string(), isVisible: z.boolean() }))
+    .mutation(({ ctx, input }) => {
+      return ctx.db.dishes.update({
+        where: {
+          id: input.dishId,
+          menus: {
+            userId: ctx.user.id,
+          },
+        },
+        data: {
+          isVisible: input.isVisible,
+        },
+      });
+    }),
+  toggleCategoryVisibility: privateProcedure
+    .input(z.object({ categoryId: z.string(), isVisible: z.boolean() }))
+    .mutation(({ ctx, input }) => {
+      return ctx.db.categories.update({
+        where: {
+          id: input.categoryId,
+          menus: {
+            userId: ctx.user.id,
+          },
+        },
+        data: {
+          isVisible: input.isVisible,
         },
       });
     }),

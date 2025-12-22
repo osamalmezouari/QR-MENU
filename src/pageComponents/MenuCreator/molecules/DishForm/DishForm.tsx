@@ -4,6 +4,7 @@ import { useForm } from "react-hook-form";
 import { FormInput } from "~/components/FormInput/FormInput";
 import { ImageUploadInput } from "~/components/ImageUploadInput/ImageUploadInput";
 import { Button } from "~/components/ui/button";
+import { Checkbox } from "~/components/ui/checkbox";
 import { Form, FormField } from "~/components/ui/form";
 import { Input } from "~/components/ui/input";
 import { useToast } from "~/components/ui/use-toast";
@@ -97,6 +98,7 @@ export const DishForm = ({
       tags: [],
       price: 0,
       categoryId: "",
+      isVisible: true,
       ...defaultValues,
     },
     resolver: zodResolver(addDishValidationSchemaWithImage),
@@ -349,6 +351,25 @@ export const DishForm = ({
               </AccordionContent>
             </AccordionItem>
           </Accordion>
+          <FormField
+            control={form.control}
+            name="isVisible"
+            render={({ field }) => (
+              <div className="flex items-center space-x-2">
+                <Checkbox
+                  id="isVisible"
+                  checked={field.value}
+                  onCheckedChange={field.onChange}
+                />
+                <label
+                  htmlFor="isVisible"
+                  className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+                >
+                  {t("dishForm.isVisible")}
+                </label>
+              </div>
+            )}
+          />
         </div>
         <Button loading={form.formState.isSubmitting} type="submit">
           {t("menuForm.save")}

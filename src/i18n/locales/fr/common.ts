@@ -103,6 +103,7 @@ const messages: Resources["common"] = {
     edit: "Modifier",
   },
   categoryForm: {
+    isVisible: "Visible on menu",
     save: "Enregistrer",
   },
   deleteDishButton: {
@@ -123,7 +124,7 @@ const messages: Resources["common"] = {
     descriptionPlaceholder: "Pierogi russes avec oignons frits et bacon.",
     dishName: "Nom du plat",
     dishDescription: "Description du plat",
-    priceInPLN: "Prix (MAD)",
+    priceInPLN: "Prix",
     dishPhoto: "Photo du plat",
     categoryLabel: "Catégorie",
     macronutrientsButton: "Macronutriments",
@@ -135,6 +136,7 @@ const messages: Resources["common"] = {
     macronutrientsDescription:
       "Ces champs sont optionnels. Vos clients l'apprécieraient !",
     tagsLabel: "Étiquettes",
+    isVisible: "Visible on menu",
   },
   menuForm: {
     save: "Enregistrer",
@@ -144,6 +146,7 @@ const messages: Resources["common"] = {
     city: "Ville",
     streetAndNumber: "Rue et numéro",
     phoneNumber: "Numéro de téléphone",
+    currencySymbol: "Symbole de devise",
   },
   userAccountNav: {
     dashboard: "Tableau de bord",
@@ -460,9 +463,9 @@ const messages: Resources["common"] = {
       },
     },
     cta: {
-      title: "Arrêtez d'Imprimer. Commencez à Économiser.",
+      title: "Nous Numérisons Votre Menu Pour Vous",
       subtitle:
-        "Créez votre menu numérique en minutes. Mettez-le à jour quand vous voulez. Laissez les clients le voir dans n'importe quelle langue. Commencez gratuitement aujourd'hui.",
+        "Vous avez un menu papier ou un livret de menu ? Envoyez-le-nous par email et notre équipe le transformera en un beau menu numérique — prêt pour les codes QR et les mises à jour instantanées.",
       contactUs: "Nous Contacter",
     },
   },
@@ -498,7 +501,7 @@ const messages: Resources["common"] = {
   dishVariantForm: {
     variantName: "Nom de la variante",
     variantDescription: "Description de la variante",
-    priceInPLN: "Prix (MAD)",
+    priceInPLN: "Prix",
     variantNamePlaceholder: "Formule",
     variantDescriptionPlaceholder:
       "La formule comprend des frites et une boisson.",

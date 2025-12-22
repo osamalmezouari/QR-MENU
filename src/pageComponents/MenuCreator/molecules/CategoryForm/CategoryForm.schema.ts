@@ -9,6 +9,7 @@ export const addCategoryValidationSchema = z.object({
       name: z.string().min(3),
     }),
   ),
+  isVisible: z.boolean().default(true),
 });
 
 export type AddCategoryFormValues = ZodReturnType<

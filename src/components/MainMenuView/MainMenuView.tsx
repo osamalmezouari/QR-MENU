@@ -32,6 +32,7 @@ export const MainMenuView = ({ menu }: { menu: FullMenuOutput }) => {
   const parsedDishes = parseDishes(
     menu,
     selectedLanguage || defaultLanguage.languageId,
+    true, // filterHidden - hide invisible items on public menu
   );
 
   return (
@@ -94,7 +95,10 @@ export const MainMenuView = ({ menu }: { menu: FullMenuOutput }) => {
                                 <h4 className="text-lg font-medium">
                                   {dish.name}
                                 </h4>
-                                <PriceCard price={dish.price} />
+                                <PriceCard
+                                  price={dish.price}
+                                  currencySymbol={menu.currencySymbol}
+                                />
                               </div>
                               <div className="gap-2 text-slate-800">
                                 <MacroCard
@@ -137,6 +141,7 @@ export const MainMenuView = ({ menu }: { menu: FullMenuOutput }) => {
                                     name={variant.name || ""}
                                     price={variant.price}
                                     description={variant.description || ""}
+                                    currencySymbol={menu.currencySymbol}
                                   />
                                 );
                               })}
@@ -169,11 +174,17 @@ const Tags = ({ tags }: { tags: string[] }) => {
   );
 };
 
-const PriceCard = ({ price }: { price: number }) => {
+const PriceCard = ({
+  price,
+  currencySymbol,
+}: {
+  price: number;
+  currencySymbol: string;
+}) => {
   return (
     <div className="flex gap-1">
       <div className="text-sm">{price / 100}</div>
-      <span className="text-[9px]">PLN</span>
+      <span className="text-[9px]">{currencySymbol}</span>
     </div>
   );
 };
@@ -295,16 +306,18 @@ const VariantCard = ({
   description,
   name,
   price,
+  currencySymbol,
 }: {
   name: string;
   price: number | null;
   description: string | null;
+  currencySymbol: string;
 }) => {
   return (
     <div className="flex w-full flex-col pl-4 last:pb-2">
       <div className="align flex w-full justify-between">
         <h4 className="text-sm font-medium ">{name}</h4>
-        {price && <PriceCard price={price} />}
+        {price && <PriceCard price={price} currencySymbol={currencySymbol} />}
       </div>
       <p className="text-xs text-slate-500">{description}</p>
     </div>

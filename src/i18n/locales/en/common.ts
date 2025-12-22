@@ -101,6 +101,7 @@ const messages: Resources["common"] = {
     edit: "Edit",
   },
   categoryForm: {
+    isVisible: "Visible on menu",
     save: "Save",
   },
   deleteDishButton: {
@@ -121,7 +122,7 @@ const messages: Resources["common"] = {
     descriptionPlaceholder: "Ruskie dumplings with fried onions and bacon.",
     dishName: "Dish Name",
     dishDescription: "Dish Description",
-    priceInPLN: "Price (MAD)",
+    priceInPLN: "Price",
     dishPhoto: "Dish Photo",
     categoryLabel: "Category",
     macronutrientsButton: "Macronutrients",
@@ -133,6 +134,7 @@ const messages: Resources["common"] = {
     macronutrientsDescription:
       "These fields are optional. Users would appreciate it!",
     tagsLabel: "Tags",
+    isVisible: "Visible on menu",
   },
   menuForm: {
     save: "Save",
@@ -142,6 +144,7 @@ const messages: Resources["common"] = {
     city: "City",
     streetAndNumber: "Street and Building Number",
     phoneNumber: "Phone Number",
+    currencySymbol: "Currency Symbol",
   },
   userAccountNav: {
     dashboard: "Dashboard",
@@ -455,9 +458,9 @@ const messages: Resources["common"] = {
       },
     },
     cta: {
-      title: "Stop Printing. Start Saving.",
+      title: "We'll Digitize Your Menu For You",
       subtitle:
-        "Create your digital menu in minutes. Update it anytime. Let customers view it in any language. Start free today.",
+        "Have a paper or book menu? Send it to us by email and our team will transform it into a beautiful digital menu — ready for QR codes and instant updates.",
       contactUs: "Contact Us",
     },
   },
@@ -492,7 +495,7 @@ const messages: Resources["common"] = {
   dishVariantForm: {
     variantName: "Variant Name",
     variantDescription: "Variant Description",
-    priceInPLN: "Price (MAD)",
+    priceInPLN: "Price",
     variantNamePlaceholder: "Combo box",
     variantDescriptionPlaceholder: "Combo box includes fries and a drink.",
   },

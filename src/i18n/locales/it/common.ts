@@ -103,6 +103,7 @@ const messages: Resources["common"] = {
     edit: "Modifica",
   },
   categoryForm: {
+    isVisible: "Visible on menu",
     save: "Salva",
   },
   deleteDishButton: {
@@ -123,7 +124,7 @@ const messages: Resources["common"] = {
     descriptionPlaceholder: "Pierogi russi con cipolle fritte e pancetta.",
     dishName: "Nome piatto",
     dishDescription: "Descrizione piatto",
-    priceInPLN: "Prezzo (MAD)",
+    priceInPLN: "Prezzo",
     dishPhoto: "Foto piatto",
     categoryLabel: "Categoria",
     macronutrientsButton: "Macronutrienti",
@@ -135,6 +136,7 @@ const messages: Resources["common"] = {
     macronutrientsDescription:
       "Questi campi sono opzionali. I tuoi clienti lo apprezzeranno!",
     tagsLabel: "Etichette",
+    isVisible: "Visible on menu",
   },
   menuForm: {
     save: "Salva",
@@ -144,6 +146,7 @@ const messages: Resources["common"] = {
     city: "Città",
     streetAndNumber: "Via e numero",
     phoneNumber: "Numero di telefono",
+    currencySymbol: "Simbolo valuta",
   },
   userAccountNav: {
     dashboard: "Pannello",
@@ -457,9 +460,9 @@ const messages: Resources["common"] = {
       },
     },
     cta: {
-      title: "Smetti di Stampare. Inizia a Risparmiare.",
+      title: "Digitalizziamo il Tuo Menu Per Te",
       subtitle:
-        "Crea il tuo menu digitale in minuti. Aggiornalo quando vuoi. Lascia che i clienti lo vedano in qualsiasi lingua. Inizia gratis oggi.",
+        "Hai un menu cartaceo o un libretto menu? Invialo via email e il nostro team lo trasformerà in un bellissimo menu digitale — pronto per i codici QR e gli aggiornamenti istantanei.",
       contactUs: "Contattaci",
     },
   },
@@ -494,7 +497,7 @@ const messages: Resources["common"] = {
   dishVariantForm: {
     variantName: "Nome variante",
     variantDescription: "Descrizione variante",
-    priceInPLN: "Prezzo (MAD)",
+    priceInPLN: "Prezzo",
     variantNamePlaceholder: "Combo box",
     variantDescriptionPlaceholder:
       "Il combo box include patatine e una bevanda.",

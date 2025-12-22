@@ -32,6 +32,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "~/components/ui/accordion";
+import { Switch } from "~/components/ui/switch";
 import { DeleteVariantButton } from "./molecules/DeleteVariantButton/DeleteVariantButton";
 import { type AddDishFormValues } from "./molecules/DishForm/DishForm.schema";
 import { useHandleFetchError } from "~/shared/hooks/useHandleFetchError";
@@ -144,6 +145,12 @@ export const MenuCreatorPage = ({
                   )}
               </div>
               <div className="flex flex-row items-center gap-4">
+                {category && (
+                  <CategoryVisibilitySwitch
+                    categoryId={category.id}
+                    isVisible={category.isVisible}
+                  />
+                )}
                 <AddDishButton
                   defaultValues={{
                     categoryId: category?.id || "",
@@ -156,6 +163,7 @@ export const MenuCreatorPage = ({
                     defaultValues={{
                       id: category.id,
                       translatedCategoriesData: category.categoriesTranslation,
+                      isVisible: category.isVisible,
                     }}
                   />
                 )}
@@ -189,6 +197,7 @@ export const MenuCreatorPage = ({
                     languageId: val.languageId,
                     name: val.languages.name,
                   }))}
+                  currencySymbol={data.currencySymbol}
                 />
                 {idx !== dishes.length - 1 && (
                   <hr className="mx-auto w-11/12" />
@@ -217,6 +226,8 @@ const DishItem = ({
   protein,
   variants,
   menuLanguages,
+  currencySymbol,
+  isVisible,
 }: {
   id: string;
   name: string;
@@ -245,6 +256,8 @@ const DishItem = ({
     languageId: string;
     name: string;
   }[];
+  currencySymbol: string;
+  isVisible: boolean;
 }) => {
   const { t } = useTranslation();
 
@@ -271,7 +284,9 @@ const DishItem = ({
               <div className="flex w-full flex-row items-center gap-3">
                 <p className="text-xl font-medium">{name}</p>
               </div>
-              <p className="text-sm ">{price / 100} PLN</p>
+              <p className="text-sm ">
+                {price / 100} {currencySymbol}
+              </p>
 
               <p className="text-xs text-muted-foreground">{description}</p>
               {menuLanguages.length !== translatedDishData.length && (
@@ -283,6 +298,7 @@ const DishItem = ({
           </div>
           <div className="flex flex-col gap-4 ">
             <div className="flex flex-row items-center gap-3">
+              <DishVisibilitySwitch dishId={id} isVisible={isVisible} />
               <AddVariantButton
                 buttonProps={{
                   variant: "outline",
@@ -302,6 +318,7 @@ const DishItem = ({
                   carbohydrates: carbohydrates ?? undefined,
                   fats: fats ?? undefined,
                   proteins: protein ?? undefined,
+                  isVisible: isVisible,
                 }}
               />
               <DeleteDishButton id={id} dishName={name} />
@@ -333,7 +350,9 @@ const DishItem = ({
                     <div className="flex flex-row items-center gap-2">
                       <p className="text-lg font-medium">{variant.name}</p>
                       {variant.price && (
-                        <p className=" text-sm">{variant.price / 100} PLN</p>
+                        <p className=" text-sm">
+                          {variant.price / 100} {currencySymbol}
+                        </p>
                       )}
                     </div>
 
@@ -371,5 +390,53 @@ const DishItem = ({
         )}
       </Accordion>
     </>
+  );
+};
+
+const CategoryVisibilitySwitch = ({
+  categoryId,
+  isVisible,
+}: {
+  categoryId: string;
+  isVisible: boolean;
+}) => {
+  const utils = api.useContext();
+  const { mutate } = api.menus.toggleCategoryVisibility.useMutation({
+    onSuccess: () => {
+      void utils.menus.getMenuBySlug.invalidate();
+    },
+  });
+
+  return (
+    <Switch
+      checked={isVisible}
+      onCheckedChange={(checked) => {
+        mutate({ categoryId, isVisible: checked });
+      }}
+    />
+  );
+};
+
+const DishVisibilitySwitch = ({
+  dishId,
+  isVisible,
+}: {
+  dishId: string;
+  isVisible: boolean;
+}) => {
+  const utils = api.useContext();
+  const { mutate } = api.menus.toggleDishVisibility.useMutation({
+    onSuccess: () => {
+      void utils.menus.getMenuBySlug.invalidate();
+    },
+  });
+
+  return (
+    <Switch
+      checked={isVisible}
+      onCheckedChange={(checked) => {
+        mutate({ dishId, isVisible: checked });
+      }}
+    />
   );
 };

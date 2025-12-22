@@ -20,6 +20,7 @@ export const addDishValidationSchema = z.object({
   proteins: z.coerce.number().optional(),
   fats: z.coerce.number().optional(),
   carbohydrates: z.coerce.number().optional(),
+  isVisible: z.boolean().default(true),
   tags: z.array(
     z
       .string()

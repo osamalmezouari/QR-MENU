@@ -6,17 +6,29 @@ export type FullMenuOutput = RouterOutputs["menus"]["getMenuBySlug"];
 export const parseDishes = <T extends FullMenuOutput>(
   menu: T,
   selectedLanguage: string,
+  filterHidden = false,
 ) => {
-  const translatedCategories = menu.categories.map((category) => ({
+  // Filter out hidden categories if filterHidden is true
+  const visibleCategories = filterHidden
+    ? menu.categories.filter((category) => category.isVisible !== false)
+    : menu.categories;
+
+  // Filter out hidden dishes if filterHidden is true
+  const visibleDishes = filterHidden
+    ? menu.dishes.filter((dish) => dish.isVisible !== false)
+    : menu.dishes;
+
+  const translatedCategories = visibleCategories.map((category) => ({
     ...category,
     name: getCategoryTranslations({ category, languageId: selectedLanguage }),
   }));
   const categorizedDishes = translatedCategories.map((category) => ({
     category,
-    dishes: menu.dishes.filter((dish) => dish.categoryId === category.id) || [],
+    dishes:
+      visibleDishes.filter((dish) => dish.categoryId === category.id) || [],
   }));
 
-  const dishesWithoutCategories = menu.dishes.filter(
+  const dishesWithoutCategories = visibleDishes.filter(
     (dish) => !dish.categoryId,
   );
 

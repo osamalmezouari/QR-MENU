@@ -103,6 +103,7 @@ const messages: Resources["common"] = {
     edit: "Bearbeiten",
   },
   categoryForm: {
+    isVisible: "Visible on menu",
     save: "Speichern",
   },
   deleteDishButton: {
@@ -123,7 +124,7 @@ const messages: Resources["common"] = {
     descriptionPlaceholder: "Pierogi mit gebratenen Zwiebeln und Speck.",
     dishName: "Gerichtname",
     dishDescription: "Gerichtbeschreibung",
-    priceInPLN: "Preis (MAD)",
+    priceInPLN: "Preis",
     dishPhoto: "Gerichtfoto",
     categoryLabel: "Kategorie",
     macronutrientsButton: "Makronährstoffe",
@@ -135,6 +136,7 @@ const messages: Resources["common"] = {
     macronutrientsDescription:
       "Diese Felder sind optional. Benutzer würden es schätzen!",
     tagsLabel: "Tags",
+    isVisible: "Visible on menu",
   },
   menuForm: {
     save: "Speichern",
@@ -144,6 +146,7 @@ const messages: Resources["common"] = {
     city: "Stadt",
     streetAndNumber: "Straße und Hausnummer",
     phoneNumber: "Telefonnummer",
+    currencySymbol: "Währungssymbol",
   },
   userAccountNav: {
     dashboard: "Dashboard",
@@ -456,9 +459,9 @@ const messages: Resources["common"] = {
       },
     },
     cta: {
-      title: "Aufhören zu drucken. Anfangen zu sparen.",
+      title: "Wir Digitalisieren Ihr Menü Für Sie",
       subtitle:
-        "Erstellen Sie Ihr digitales Menü in Minuten. Aktualisieren Sie es jederzeit. Lassen Sie Kunden es in jeder Sprache anzeigen. Starten Sie heute kostenlos.",
+        "Haben Sie ein Papiermenü oder ein Menübuch? Senden Sie es uns per E-Mail und unser Team verwandelt es in ein schönes digitales Menü — bereit für QR-Codes und sofortige Aktualisierungen.",
       contactUs: "Kontaktieren Sie uns",
     },
   },
@@ -494,7 +497,7 @@ const messages: Resources["common"] = {
   dishVariantForm: {
     variantName: "Variantenname",
     variantDescription: "Variantenbeschreibung",
-    priceInPLN: "Preis (MAD)",
+    priceInPLN: "Preis",
     variantNamePlaceholder: "Combo-Box",
     variantDescriptionPlaceholder: "Combo-Box enthält Pommes und ein Getränk.",
   },

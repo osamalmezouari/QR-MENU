@@ -31,6 +31,7 @@ export const EditMenuPage = () => {
           id: data.id,
           backgroundImgUrl: data.backgroundImageUrl || undefined,
           logoImgUrl: data.logoImageUrl || undefined,
+          currencySymbol: data.currencySymbol,
         }}
       />
     </main>

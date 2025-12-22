@@ -101,6 +101,7 @@ const messages: Resources["common"] = {
     edit: "Bewerken",
   },
   categoryForm: {
+    isVisible: "Visible on menu",
     save: "Opslaan",
   },
   deleteDishButton: {
@@ -121,7 +122,7 @@ const messages: Resources["common"] = {
     descriptionPlaceholder: "Pasta met tomatensaus en mozzarella.",
     dishName: "Gerechtnaam",
     dishDescription: "Gerechtbeschrijving",
-    priceInPLN: "Prijs (MAD)",
+    priceInPLN: "Prijs",
     dishPhoto: "Gerechtfoto",
     categoryLabel: "Categorie",
     macronutrientsButton: "Macronutriënten",
@@ -133,6 +134,7 @@ const messages: Resources["common"] = {
     macronutrientsDescription:
       "Deze velden zijn optioneel. Uw klanten zullen het waarderen!",
     tagsLabel: "Tags",
+    isVisible: "Visible on menu",
   },
   menuForm: {
     save: "Opslaan",
@@ -142,6 +144,7 @@ const messages: Resources["common"] = {
     city: "Stad",
     streetAndNumber: "Straat en Nummer",
     phoneNumber: "Telefoonnummer",
+    currencySymbol: "Valutasymbool",
   },
   userAccountNav: {
     dashboard: "Dashboard",
@@ -453,9 +456,9 @@ const messages: Resources["common"] = {
       },
     },
     cta: {
-      title: "Stop met Afdrukken. Begin met Besparen.",
+      title: "Wij Digitaliseren Uw Menu Voor U",
       subtitle:
-        "Maak uw digitale menu in minuten. Update het wanneer u wilt. Laat klanten het in elke taal bekijken. Begin vandaag gratis.",
+        "Heeft u een papieren menu of menuboek? Stuur het naar ons via e-mail en ons team zal het omzetten in een prachtig digitaal menu — klaar voor QR-codes en directe updates.",
       contactUs: "Neem Contact Op",
     },
   },
@@ -491,7 +494,7 @@ const messages: Resources["common"] = {
   dishVariantForm: {
     variantName: "Variantnaam",
     variantDescription: "Variantbeschrijving",
-    priceInPLN: "Prijs (MAD)",
+    priceInPLN: "Prijs",
     variantNamePlaceholder: "Combodoos",
     variantDescriptionPlaceholder: "Combodoos bevat friet en een drankje.",
   },

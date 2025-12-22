@@ -19,7 +19,8 @@ const messages: Resources["common"] = {
     title: "Réinitialiser le mot de passe",
     emailLabel: "Email",
     resetButton: "Réinitialiser",
-    checkYourEmailToReset: "Vérifiez votre email pour réinitialiser votre mot de passe",
+    checkYourEmailToReset:
+      "Vérifiez votre email pour réinitialiser votre mot de passe",
     checkYourEmail: "Vérifiez votre email",
     passwordChangedSuccesfully: "Mot de passe modifié avec succès",
   },
@@ -36,7 +37,8 @@ const messages: Resources["common"] = {
     noTranslation: "Pas de traduction",
     passwordSpecialCharacterValidation:
       "Le mot de passe doit contenir un caractère spécial",
-    passwordLengthValidation: "Le mot de passe doit contenir au moins 8 caractères",
+    passwordLengthValidation:
+      "Le mot de passe doit contenir au moins 8 caractères",
     passwordUppercaseValidation: "Le mot de passe doit contenir une majuscule",
     passwordLowercaseValidation: "Le mot de passe doit contenir une minuscule",
     passwordConfirmationValidation: "Les mots de passe doivent correspondre",
@@ -48,6 +50,13 @@ const messages: Resources["common"] = {
     createMenu: "Créer un restaurant",
     noMenusCreated: "Aucun restaurant créé",
     noMenusCreatedDescription: "Vous n'avez pas encore créé de restaurants",
+    restaurantsUsed: "restaurants",
+    upgradePlan: "Mettre à niveau",
+    subscribeToPlan: "S'abonner à un plan",
+    limitReached:
+      "Vous avez atteint la limite de restaurants de votre plan. Mettez à niveau pour en créer plus.",
+    noSubscription:
+      "Vous avez besoin d'un abonnement actif pour créer des restaurants. Veuillez vous abonner à un plan.",
   },
   menuCard: {
     published: "Publié",
@@ -56,6 +65,7 @@ const messages: Resources["common"] = {
   dashboardSidenav: {
     menus: "Restaurants",
     billing: "Facturation",
+    transactions: "Transactions",
     affiliates: "Affiliés",
     settings: "Paramètres",
   },
@@ -113,7 +123,7 @@ const messages: Resources["common"] = {
     descriptionPlaceholder: "Pierogi russes avec oignons frits et bacon.",
     dishName: "Nom du plat",
     dishDescription: "Description du plat",
-    priceInPLN: "Prix (PLN)",
+    priceInPLN: "Prix (MAD)",
     dishPhoto: "Photo du plat",
     categoryLabel: "Catégorie",
     macronutrientsButton: "Macronutriments",
@@ -273,7 +283,8 @@ const messages: Resources["common"] = {
       },
       standard: {
         name: "Standard",
-        description: "Innovez votre expérience culinaire avec des menus en ligne.",
+        description:
+          "Innovez votre expérience culinaire avec des menus en ligne.",
         feature1: "Créer un menu pour votre restaurant",
         feature2: "Afficher les macronutriments, les allergènes et plus encore",
         feature3: "Traductions du menu",
@@ -294,7 +305,8 @@ const messages: Resources["common"] = {
     hero: {
       title: "Menus QR Modernes",
       titleHighlight: "pour Restaurants",
-      subtitle: "Support multilingue. Zéro frais d'impression. Mises à jour instantanées. Créez un menu que vos clients scannent, lisent dans leur langue et adorent.",
+      subtitle:
+        "Support multilingue. Zéro frais d'impression. Mises à jour instantanées. Créez un menu que vos clients scannent, lisent dans leur langue et adorent.",
       saveMoney: "Économisez",
       noPrintingCosts: "Plus de frais d'impression",
       updateInstantly: "Mise à Jour Instantanée",
@@ -313,27 +325,32 @@ const messages: Resources["common"] = {
       tagline: "Pourquoi FeastQR",
       title: "Gagnez du Temps, Économisez,",
       titleHighlight: "Atteignez Tous",
-      subtitle: "Trois fonctionnalités puissantes qui aident les restaurants à croître intelligemment.",
+      subtitle:
+        "Trois fonctionnalités puissantes qui aident les restaurants à croître intelligemment.",
       multiLanguage: {
         title: "Menus",
         titleSuffix: "Multilingues",
-        description: "Proposez votre menu en arabe, anglais, français, espagnol et plus de 15 autres langues. Touristes et locaux peuvent lire votre menu dans leur langue.",
+        description:
+          "Proposez votre menu en arabe, anglais, français, espagnol et plus de 15 autres langues. Touristes et locaux peuvent lire votre menu dans leur langue.",
       },
       zeroPrinting: {
         title: "Zéro",
         titleSuffix: "Frais d'Impression",
-        description: "Arrêtez de réimprimer des menus à chaque changement de prix. Mettez à jour votre menu numérique une fois et chaque client voit instantanément la dernière version.",
+        description:
+          "Arrêtez de réimprimer des menus à chaque changement de prix. Mettez à jour votre menu numérique une fois et chaque client voit instantanément la dernière version.",
       },
       instantUpdates: {
         title: "Mises à Jour",
         titleSuffix: "Instantanées",
-        description: "Changez un plat, mettez à jour un prix ou ajoutez une photo — cela prend des secondes. Les clients scannant votre code QR voient toujours le menu le plus frais.",
+        description:
+          "Changez un plat, mettez à jour un prix ou ajoutez une photo — cela prend des secondes. Les clients scannant votre code QR voient toujours le menu le plus frais.",
       },
     },
     showcase: {
       tagline: "Pour les Restaurateurs",
       title: "Gérez Votre Restaurant Plus Intelligemment",
-      description: "Arrêtez de gaspiller de l'argent sur des menus imprimés qui deviennent obsolètes. Avec FeastQR, vous mettez à jour votre menu une fois et chaque client voit la dernière version — sans réimpression.",
+      description:
+        "Arrêtez de gaspiller de l'argent sur des menus imprimés qui deviennent obsolètes. Avec FeastQR, vous mettez à jour votre menu une fois et chaque client voit la dernière version — sans réimpression.",
       feature1: "Mettez à jour prix et articles instantanément",
       feature2: "Éliminez les frais d'impression pour toujours",
       feature3: "Servez facilement les clients internationaux",
@@ -341,7 +358,8 @@ const messages: Resources["common"] = {
     mobileShowcase: {
       tagline: "Pour Vos Clients",
       title: "Une Meilleure Expérience Culinaire",
-      description: "Les clients scannent votre code QR et voient instantanément votre menu dans leur langue — pas de téléchargement d'app, pas d'attente. C'est rapide, fluide et fonctionne sur tous les téléphones.",
+      description:
+        "Les clients scannent votre code QR et voient instantanément votre menu dans leur langue — pas de téléchargement d'app, pas d'attente. C'est rapide, fluide et fonctionne sur tous les téléphones.",
       worksOnAnyPhone: "Fonctionne sur Tous les Téléphones",
       languages15Plus: "15+ Langues",
       noAppNeeded: "Pas d'App Nécessaire",
@@ -350,10 +368,12 @@ const messages: Resources["common"] = {
       tagline: "Plans Tarifaires",
       title: "Simple, Transparent",
       titleHighlight: "Tarification",
-      subtitle: "Choisissez le plan qui convient à votre restaurant. Tous les plans incluent une facturation annuelle sans frais cachés.",
+      subtitle:
+        "Choisissez le plan qui convient à votre restaurant. Tous les plans incluent une facturation annuelle sans frais cachés.",
       discount: "-30%",
       mostPopular: "Le Plus Populaire",
-      paymentNote: "Paiement par virement bancaire. Accès instantané à votre compte avec des conditions de paiement flexibles de 24 heures.",
+      paymentNote:
+        "Paiement par virement bancaire. Accès instantané à votre compte avec des conditions de paiement flexibles de 24 heures.",
       starter: {
         name: "Starter",
         subtitle: "1 Restaurant",
@@ -368,7 +388,7 @@ const messages: Resources["common"] = {
         feature5: "Infos nutritionnelles et tags diététiques",
         feature6: "Génération de codes QR et URL de menu unique",
         feature7: "Publier/dépublier les menus à tout moment",
-        buttonText: "Commencer",
+        buttonText: "Essai Gratuit 7 Jours",
       },
       pro: {
         name: "Pro",
@@ -406,35 +426,43 @@ const messages: Resources["common"] = {
       tagline: "Des Questions ?",
       title: "Questions",
       titleHighlight: "Fréquentes",
-      subtitle: "Tout ce que vous devez savoir sur FeastQR et les menus numériques",
+      subtitle:
+        "Tout ce que vous devez savoir sur FeastQR et les menus numériques",
       q1: {
         question: "Comment FeastQR me fait-il économiser de l'argent ?",
-        answer: "Avec FeastQR, vous n'avez plus jamais à réimprimer de menus. Chaque fois que vous changez un prix, ajoutez un plat ou mettez à jour vos offres, votre menu numérique se met à jour instantanément — sans frais supplémentaires. Imprimez une fois (juste votre code QR) et c'est fini pour toujours.",
+        answer:
+          "Avec FeastQR, vous n'avez plus jamais à réimprimer de menus. Chaque fois que vous changez un prix, ajoutez un plat ou mettez à jour vos offres, votre menu numérique se met à jour instantanément — sans frais supplémentaires. Imprimez une fois (juste votre code QR) et c'est fini pour toujours.",
       },
       q2: {
         question: "Quelles langues FeastQR supporte-t-il ?",
-        answer: "FeastQR supporte plus de 15 langues dont l'arabe, l'anglais, le français, l'espagnol, l'allemand, l'italien, le portugais, le chinois et plus. Vos clients tapent simplement pour changer de langue — parfait pour les zones touristiques.",
+        answer:
+          "FeastQR supporte plus de 15 langues dont l'arabe, l'anglais, le français, l'espagnol, l'allemand, l'italien, le portugais, le chinois et plus. Vos clients tapent simplement pour changer de langue — parfait pour les zones touristiques.",
       },
       q3: {
         question: "À quelle vitesse puis-je mettre à jour mon menu ?",
-        answer: "Instantanément. Changez un prix, marquez un article comme épuisé ou ajoutez un nouveau plat — cela ne prend que quelques secondes. Dès que vous enregistrez, chaque client scannant votre code QR voit le menu mis à jour immédiatement.",
+        answer:
+          "Instantanément. Changez un prix, marquez un article comme épuisé ou ajoutez un nouveau plat — cela ne prend que quelques secondes. Dès que vous enregistrez, chaque client scannant votre code QR voit le menu mis à jour immédiatement.",
       },
       q4: {
         question: "Mes clients doivent-ils télécharger une app ?",
-        answer: "Non. Les clients scannent simplement votre code QR avec l'appareil photo de leur téléphone et votre menu s'ouvre directement dans leur navigateur. Pas de téléchargements, pas d'inscriptions — juste une expérience instantanée et fluide.",
+        answer:
+          "Non. Les clients scannent simplement votre code QR avec l'appareil photo de leur téléphone et votre menu s'ouvre directement dans leur navigateur. Pas de téléchargements, pas d'inscriptions — juste une expérience instantanée et fluide.",
       },
       q5: {
         question: "Y a-t-il un plan gratuit pour commencer ?",
-        answer: "Oui ! Notre plan Starter gratuit vous permet de créer un menu basique avec jusqu'à 10 articles et un code QR. C'est la façon parfaite d'essayer FeastQR avant de passer à la version supérieure.",
+        answer:
+          "Oui ! Notre plan Starter gratuit vous permet de créer un menu basique avec jusqu'à 10 articles et un code QR. C'est la façon parfaite d'essayer FeastQR avant de passer à la version supérieure.",
       },
       q6: {
         question: "Puis-je ajouter des photos à mes articles de menu ?",
-        answer: "Absolument. Téléchargez des photos pour n'importe quel article de menu pour rendre vos plats irrésistibles. Les images de haute qualité aident les clients à décider plus vite.",
+        answer:
+          "Absolument. Téléchargez des photos pour n'importe quel article de menu pour rendre vos plats irrésistibles. Les images de haute qualité aident les clients à décider plus vite.",
       },
     },
     cta: {
       title: "Arrêtez d'Imprimer. Commencez à Économiser.",
-      subtitle: "Créez votre menu numérique en minutes. Mettez-le à jour quand vous voulez. Laissez les clients le voir dans n'importe quelle langue. Commencez gratuitement aujourd'hui.",
+      subtitle:
+        "Créez votre menu numérique en minutes. Mettez-le à jour quand vous voulez. Laissez les clients le voir dans n'importe quelle langue. Commencez gratuitement aujourd'hui.",
       contactUs: "Nous Contacter",
     },
   },
@@ -449,7 +477,8 @@ const messages: Resources["common"] = {
   },
   errorPage: {
     title: "Une erreur s'est produite",
-    description: "Nous nous excusons ! Si le problème persiste, veuillez nous contacter à",
+    description:
+      "Nous nous excusons ! Si le problème persiste, veuillez nous contacter à",
     tryAgain: "Réessayer",
     goBack: "Retour à la page principale",
   },
@@ -469,9 +498,10 @@ const messages: Resources["common"] = {
   dishVariantForm: {
     variantName: "Nom de la variante",
     variantDescription: "Description de la variante",
-    priceInPLN: "Prix (PLN)",
+    priceInPLN: "Prix (MAD)",
     variantNamePlaceholder: "Formule",
-    variantDescriptionPlaceholder: "La formule comprend des frites et une boisson.",
+    variantDescriptionPlaceholder:
+      "La formule comprend des frites et une boisson.",
   },
   addDishVariantButton: {
     edit: "Modifier",
@@ -558,13 +588,29 @@ const messages: Resources["common"] = {
   },
   billing: {
     heading: "Facturation",
-    description: "Gérez vos informations de facturation et votre plan d'abonnement.",
+    description:
+      "Gérez vos informations de facturation et votre plan d'abonnement.",
     cancel: "Annuler",
     areYouSureYouWantToCancelSubscription:
       "Êtes-vous sûr de vouloir annuler votre abonnement ?",
     sadToSeeYouGo:
       "Nous sommes tristes de vous voir partir :(, si vous avez des commentaires qui peuvent nous aider à nous améliorer, veuillez nous écrire à : support@feastqr.com",
     continue: "Continuer",
+    plan: "Plan",
+    trialDaysRemaining: "Essai de {{days}} jours",
+    currentPeriod: "Période Actuelle",
+    nextBillingDate: "Prochaine Date de Facturation",
+    startedAt: "Membre Depuis",
+    viewPlans: "Voir les Plans",
+    scheduleCancellation: "Planifier l'Annulation",
+    confirmCancellation: "Confirmer l'Annulation",
+    scheduling: "Planification...",
+    cancellationNote:
+      "Votre abonnement restera actif jusqu'à la fin de la période de facturation actuelle.",
+    cancellationScheduled: "Annulation Planifiée",
+    cancellationScheduledTitle: "Annulation Planifiée",
+    cancellationScheduledMessage:
+      "Votre abonnement est planifié pour être annulé le {{date}}",
     subscriptionPlan: "Plan d'abonnement",
     subscriptionDescription:
       "Menu en ligne et code QR pour que vos clients puissent scanner.",
@@ -591,6 +637,20 @@ const messages: Resources["common"] = {
     description: "Gérez votre système d'affiliés",
     comingSoon: "Bientôt disponible !",
   },
+  transactions: {
+    heading: "Transactions",
+    description: "Consultez votre historique de paiements et vos factures.",
+    paymentHistory: "Historique des Paiements",
+    historyDescription: "Tous vos paiements et factures de Paddle.",
+    date: "Date",
+    invoice: "Facture",
+    product: "Produit",
+    status: "Statut",
+    amount: "Montant",
+    noTransactions: "Aucune transaction pour le moment",
+    noTransactionsDescription:
+      "Votre historique de paiements apparaîtra ici après votre premier achat.",
+  },
   notifications: {
     menuNotFound: "Menu non trouvé",
     subscriptionCancelled: "Abonnement annulé",
@@ -600,7 +660,8 @@ const messages: Resources["common"] = {
     tryAgainLater: "Réessayez plus tard.",
   },
   footer: {
-    description: "Créez de beaux menus numériques et codes QR pour votre restaurant. La façon moderne de présenter vos offres.",
+    description:
+      "Créez de beaux menus numériques et codes QR pour votre restaurant. La façon moderne de présenter vos offres.",
     product: "Produit",
     aboutUs: "À propos de nous",
     whatWeDo: "Ce que nous faisons",
@@ -613,6 +674,12 @@ const messages: Resources["common"] = {
     discordCommunity: "Communauté Discord",
     twitterPage: "Page Twitter",
     ventures: "Miłosz Jankiewicz ventures.",
+  },
+  paymentSuccess: {
+    title: "Paiement réussi",
+    message: "Succès ! Votre paiement est terminé et tout est prêt.",
+    goToDashboard: "Aller au tableau de bord",
+    poweredBy: "Propulsé par",
   },
 };
 

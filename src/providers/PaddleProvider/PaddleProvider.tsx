@@ -86,7 +86,8 @@ export function openPaddleCheckout(options: {
     settings: {
       displayMode: "overlay",
       theme: "light",
-      successUrl: options.successUrl || `${window.location.origin}/dashboard`,
+      successUrl:
+        options.successUrl || `${window.location.origin}/payment-success`,
     },
   });
 }

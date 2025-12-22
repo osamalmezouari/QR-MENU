@@ -21,6 +21,8 @@ import {
   supabase,
 } from "~/server/supabase/supabaseClient";
 import { asOptionalField } from "~/utils/utils";
+import { paddle } from "~/lib/paddle";
+import { env } from "~/env.mjs";
 
 const prepareTextForSlug = (text: string) => {
   return text.replace(" ", "-").toLowerCase();
@@ -37,6 +39,75 @@ const generateMenuSlug = ({ name, city }: { name: string; city: string }) => {
 };
 
 export const POLISH_LANGUAGE_NAME = "Polish";
+
+/**
+ * Get the maximum number of restaurants allowed for a subscription price ID
+ * Starter: 1 restaurant
+ * Pro: 3 restaurants
+ * Business/Custom: Unlimited (999)
+ * No subscription: 0 (must subscribe)
+ */
+const getMaxMenusForPriceId = (priceId: string | null): number => {
+  if (!priceId) return 0; // No subscription = no restaurants
+
+  const starterPriceId = env.PADDLE_STARTER_PRICE_ID;
+  const proPriceId = env.PADDLE_PRO_PRICE_ID;
+
+  if (priceId === starterPriceId) return 1;
+  if (priceId === proPriceId) return 3;
+
+  // Any other price ID is considered Business/Custom (unlimited)
+  return 999;
+};
+
+/**
+ * Fetch the user's active subscription price ID from Paddle
+ * Returns null if no active subscription
+ */
+const getUserSubscriptionPriceId = async (
+  email: string,
+): Promise<string | null> => {
+  try {
+    // Find customer by email
+    const customerCollection = paddle.customers.list({ email: [email] });
+    const customers = await customerCollection.next();
+
+    if (!customers || customers.length === 0) {
+      return null;
+    }
+
+    const customer = customers[0];
+    if (!customer) return null;
+
+    // Get subscriptions for this customer
+    const subscriptionCollection = paddle.subscriptions.list({
+      customerId: [customer.id],
+    });
+    const subscriptions = await subscriptionCollection.next();
+
+    if (!subscriptions || subscriptions.length === 0) {
+      return null;
+    }
+
+    // Find active subscription (including trialing)
+    const activeSubscription = subscriptions.find(
+      (sub) =>
+        sub.status === "active" ||
+        sub.status === "trialing" ||
+        sub.status === "past_due",
+    );
+
+    if (!activeSubscription) {
+      return null;
+    }
+
+    // Return the first item's price ID
+    return activeSubscription.items[0]?.price?.id ?? null;
+  } catch (error) {
+    console.error("[Menus] Error fetching subscription:", error);
+    return null;
+  }
+};
 
 const getFullMenu = async (slug: string, db: PrismaClient) =>
   db.menus.findFirst({
@@ -76,17 +147,6 @@ const getFullMenu = async (slug: string, db: PrismaClient) =>
           dishesTag: {
             select: {
               tagName: true,
-            },
-          },
-          categories: {
-            select: {
-              categoriesTranslation: {
-                select: {
-                  name: true,
-                  languageId: true,
-                },
-              },
-              id: true,
             },
           },
           dishVariants: {
@@ -143,6 +203,48 @@ export const menusRouter = createTRPCRouter({
     });
   }),
 
+  /**
+   * Get the user's restaurant limits based on their subscription
+   */
+  getMenuLimits: privateProcedure.query(async ({ ctx }) => {
+    const userEmail = ctx.user.email;
+
+    // Count existing restaurants
+    const currentCount = await ctx.db.menus.count({
+      where: { userId: ctx.user.id },
+    });
+
+    if (!userEmail) {
+      return {
+        currentCount,
+        maxAllowed: 0,
+        canCreate: false,
+        planName: null,
+      };
+    }
+
+    // Get subscription price ID
+    const priceId = await getUserSubscriptionPriceId(userEmail);
+    const maxAllowed = getMaxMenusForPriceId(priceId);
+
+    // Determine plan name for display
+    let planName: string | null = null;
+    if (priceId === env.PADDLE_STARTER_PRICE_ID) {
+      planName = "Starter";
+    } else if (priceId === env.PADDLE_PRO_PRICE_ID) {
+      planName = "Pro";
+    } else if (priceId) {
+      planName = "Business";
+    }
+
+    return {
+      currentCount,
+      maxAllowed,
+      canCreate: currentCount < maxAllowed,
+      planName,
+    };
+  }),
+
   getDishesByCategory: privateProcedure
     .input(z.object({ slug: z.string() }))
     .query(async ({ ctx, input }) => {
@@ -150,42 +252,90 @@ export const menusRouter = createTRPCRouter({
         where: {
           slug: input.slug,
         },
-        include: {
-          dishes: {
-            select: {
-              id: true,
-              dishesTranslation: true,
-              price: true,
-              categories: true,
-              pictureUrl: true,
-            },
-          },
+        select: {
+          id: true,
         },
       });
 
-      const categorizedDishes = await ctx.db.categories.findMany({
+      if (!menu) {
+        return [];
+      }
+
+      // Get categories for this menu
+      const categories = await ctx.db.categories.findMany({
         where: {
-          menuId: menu?.id,
+          menuId: menu.id,
         },
-        include: {
-          dishes: {
-            select: {
-              id: true,
-              dishesTranslation: true,
-              price: true,
-              categories: true,
-              pictureUrl: true,
-            },
-          },
+        select: {
+          id: true,
+          categoriesTranslation: true,
         },
       });
 
-      return categorizedDishes;
+      // Get dishes for this menu
+      const dishes = await ctx.db.dishes.findMany({
+        where: {
+          menuId: menu.id,
+        },
+        select: {
+          id: true,
+          dishesTranslation: true,
+          price: true,
+          categoryId: true,
+          pictureUrl: true,
+        },
+      });
+
+      // Group dishes by category
+      return categories.map((category) => ({
+        ...category,
+        dishes: dishes.filter((dish) => dish.categoryId === category.id),
+      }));
     }),
 
   upsertMenu: privateProcedure
     .input(menuValidationSchema)
     .mutation(async ({ ctx, input }) => {
+      // Check if this is a CREATE operation (no existing menu ID)
+      const isCreating = !input.id;
+
+      if (isCreating) {
+        // Check subscription limits
+        const userEmail = ctx.user.email;
+        if (!userEmail) {
+          throw new TRPCError({
+            code: "BAD_REQUEST",
+            message: "User email is required",
+          });
+        }
+
+        // Get user's subscription price ID
+        const priceId = await getUserSubscriptionPriceId(userEmail);
+        const maxMenus = getMaxMenusForPriceId(priceId);
+
+        // Count existing restaurants for this user
+        const currentMenuCount = await ctx.db.menus.count({
+          where: { userId: ctx.user.id },
+        });
+
+        // Check if limit reached
+        if (currentMenuCount >= maxMenus) {
+          if (maxMenus === 0) {
+            throw new TRPCError({
+              code: "FORBIDDEN",
+              message:
+                "You need an active subscription to create restaurants. Please subscribe to a plan.",
+            });
+          }
+          throw new TRPCError({
+            code: "FORBIDDEN",
+            message: `You have reached your plan's limit of ${maxMenus} restaurant${
+              maxMenus > 1 ? "s" : ""
+            }. Please upgrade your plan to create more.`,
+          });
+        }
+      }
+
       return await ctx.db.menus.upsert({
         where: {
           id: input.id || "00000000-0000-0000-0000-000000000000",

@@ -37,8 +37,10 @@ const messages: Resources["common"] = {
     passwordSpecialCharacterValidation:
       "La password deve contenere un carattere speciale",
     passwordLengthValidation: "La password deve contenere almeno 8 caratteri",
-    passwordUppercaseValidation: "La password deve contenere una lettera maiuscola",
-    passwordLowercaseValidation: "La password deve contenere una lettera minuscola",
+    passwordUppercaseValidation:
+      "La password deve contenere una lettera maiuscola",
+    passwordLowercaseValidation:
+      "La password deve contenere una lettera minuscola",
     passwordConfirmationValidation: "Le password devono corrispondere",
     confirmYourEmail: "Conferma la tua email",
   },
@@ -48,6 +50,13 @@ const messages: Resources["common"] = {
     createMenu: "Crea Ristorante",
     noMenusCreated: "Nessun ristorante creato",
     noMenusCreatedDescription: "Non hai ancora creato nessun ristorante",
+    restaurantsUsed: "ristoranti",
+    upgradePlan: "Aggiorna Piano",
+    subscribeToPlan: "Abbonati a un Piano",
+    limitReached:
+      "Hai raggiunto il limite di ristoranti del tuo piano. Aggiorna per crearne di più.",
+    noSubscription:
+      "Hai bisogno di un abbonamento attivo per creare ristoranti. Per favore abbonati a un piano.",
   },
   menuCard: {
     published: "Pubblicato",
@@ -56,6 +65,7 @@ const messages: Resources["common"] = {
   dashboardSidenav: {
     menus: "Ristoranti",
     billing: "Fatturazione",
+    transactions: "Transazioni",
     affiliates: "Affiliati",
     settings: "Impostazioni",
   },
@@ -113,7 +123,7 @@ const messages: Resources["common"] = {
     descriptionPlaceholder: "Pierogi russi con cipolle fritte e pancetta.",
     dishName: "Nome piatto",
     dishDescription: "Descrizione piatto",
-    priceInPLN: "Prezzo (EUR)",
+    priceInPLN: "Prezzo (MAD)",
     dishPhoto: "Foto piatto",
     categoryLabel: "Categoria",
     macronutrientsButton: "Macronutrienti",
@@ -152,8 +162,7 @@ const messages: Resources["common"] = {
   menuCreator: {
     changeLanguage: "Cambia lingua",
     noDishes: "Nessun piatto",
-    noDishesDescription:
-      "Non hai ancora creato piatti per questa categoria.",
+    noDishesDescription: "Non hai ancora creato piatti per questa categoria.",
     AddDishesToCategory: "Aggiungi piatti alla categoria",
     noCategory: "Nessuna categoria",
     dishesList: "Lista piatti",
@@ -294,7 +303,8 @@ const messages: Resources["common"] = {
     hero: {
       title: "Menu QR Moderni",
       titleHighlight: "per Ristoranti",
-      subtitle: "Supporto multilingue. Zero costi di stampa. Aggiornamenti istantanei. Crea un menu che i tuoi clienti scansionano, leggono nella loro lingua e adorano.",
+      subtitle:
+        "Supporto multilingue. Zero costi di stampa. Aggiornamenti istantanei. Crea un menu che i tuoi clienti scansionano, leggono nella loro lingua e adorano.",
       saveMoney: "Risparmia Denaro",
       noPrintingCosts: "Niente più costi di stampa",
       updateInstantly: "Aggiorna Istantaneamente",
@@ -313,27 +323,32 @@ const messages: Resources["common"] = {
       tagline: "Perché FeastQR",
       title: "Risparmia Tempo, Risparmia Denaro,",
       titleHighlight: "Raggiungi Tutti",
-      subtitle: "Tre potenti funzionalità che aiutano i ristoranti a crescere in modo intelligente.",
+      subtitle:
+        "Tre potenti funzionalità che aiutano i ristoranti a crescere in modo intelligente.",
       multiLanguage: {
         title: "Menu",
         titleSuffix: "Multilingue",
-        description: "Offri il tuo menu in arabo, inglese, francese, spagnolo e oltre 15 altre lingue. Turisti e locali possono leggere il tuo menu nella loro lingua.",
+        description:
+          "Offri il tuo menu in arabo, inglese, francese, spagnolo e oltre 15 altre lingue. Turisti e locali possono leggere il tuo menu nella loro lingua.",
       },
       zeroPrinting: {
         title: "Zero",
         titleSuffix: "Costi di Stampa",
-        description: "Smetti di ristampare menu ogni volta che cambiano i prezzi. Aggiorna il tuo menu digitale una volta e ogni cliente vede istantaneamente l'ultima versione.",
+        description:
+          "Smetti di ristampare menu ogni volta che cambiano i prezzi. Aggiorna il tuo menu digitale una volta e ogni cliente vede istantaneamente l'ultima versione.",
       },
       instantUpdates: {
         title: "Aggiornamenti",
         titleSuffix: "Istantanei del Menu",
-        description: "Cambia un piatto, aggiorna un prezzo o aggiungi una foto — ci vogliono secondi. I clienti che scansionano il tuo codice QR vedono sempre il menu più aggiornato.",
+        description:
+          "Cambia un piatto, aggiorna un prezzo o aggiungi una foto — ci vogliono secondi. I clienti che scansionano il tuo codice QR vedono sempre il menu più aggiornato.",
       },
     },
     showcase: {
       tagline: "Per i Proprietari di Ristoranti",
       title: "Gestisci il Tuo Ristorante in Modo Più Intelligente",
-      description: "Smetti di sprecare soldi in menu stampati che diventano obsoleti. Con FeastQR, aggiorni il tuo menu una volta e ogni cliente vede l'ultima versione — senza ristampe.",
+      description:
+        "Smetti di sprecare soldi in menu stampati che diventano obsoleti. Con FeastQR, aggiorni il tuo menu una volta e ogni cliente vede l'ultima versione — senza ristampe.",
       feature1: "Aggiorna prezzi e articoli istantaneamente",
       feature2: "Elimina i costi di stampa per sempre",
       feature3: "Servi facilmente clienti internazionali",
@@ -341,7 +356,8 @@ const messages: Resources["common"] = {
     mobileShowcase: {
       tagline: "Per i Tuoi Clienti",
       title: "Un'Esperienza Culinaria Migliore",
-      description: "I clienti scansionano il tuo codice QR e vedono istantaneamente il tuo menu nella loro lingua — nessun download di app, nessuna attesa. È veloce, fluido e funziona su qualsiasi telefono.",
+      description:
+        "I clienti scansionano il tuo codice QR e vedono istantaneamente il tuo menu nella loro lingua — nessun download di app, nessuna attesa. È veloce, fluido e funziona su qualsiasi telefono.",
       worksOnAnyPhone: "Funziona su Qualsiasi Telefono",
       languages15Plus: "15+ Lingue",
       noAppNeeded: "Nessuna App Necessaria",
@@ -350,10 +366,12 @@ const messages: Resources["common"] = {
       tagline: "Piani Tariffari",
       title: "Semplice, Trasparente",
       titleHighlight: "Prezzi",
-      subtitle: "Scegli il piano adatto al tuo ristorante. Tutti i piani includono fatturazione annuale senza costi nascosti.",
+      subtitle:
+        "Scegli il piano adatto al tuo ristorante. Tutti i piani includono fatturazione annuale senza costi nascosti.",
       discount: "-30%",
       mostPopular: "Più Popolare",
-      paymentNote: "Pagamento tramite bonifico bancario. Accesso immediato al tuo account con termini di pagamento flessibili di 24 ore.",
+      paymentNote:
+        "Pagamento tramite bonifico bancario. Accesso immediato al tuo account con termini di pagamento flessibili di 24 ore.",
       starter: {
         name: "Starter",
         subtitle: "1 Ristorante",
@@ -368,7 +386,7 @@ const messages: Resources["common"] = {
         feature5: "Info nutrizionali e tag dietetici",
         feature6: "Genera codici QR e URL menu unico",
         feature7: "Pubblica/annulla menu in qualsiasi momento",
-        buttonText: "Inizia",
+        buttonText: "Prova Gratuita 7 Giorni",
       },
       pro: {
         name: "Pro",
@@ -409,32 +427,39 @@ const messages: Resources["common"] = {
       subtitle: "Tutto quello che devi sapere su FeastQR e i menu digitali",
       q1: {
         question: "Come mi fa risparmiare denaro FeastQR?",
-        answer: "Con FeastQR, non dovrai mai più ristampare menu. Ogni volta che cambi un prezzo, aggiungi un piatto o aggiorni le tue offerte, il tuo menu digitale si aggiorna istantaneamente — senza costi aggiuntivi. Stampa una volta (solo il tuo codice QR) e hai finito per sempre.",
+        answer:
+          "Con FeastQR, non dovrai mai più ristampare menu. Ogni volta che cambi un prezzo, aggiungi un piatto o aggiorni le tue offerte, il tuo menu digitale si aggiorna istantaneamente — senza costi aggiuntivi. Stampa una volta (solo il tuo codice QR) e hai finito per sempre.",
       },
       q2: {
         question: "Quali lingue supporta FeastQR?",
-        answer: "FeastQR supporta oltre 15 lingue tra cui arabo, inglese, francese, spagnolo, tedesco, italiano, portoghese, cinese e altre. I tuoi clienti semplicemente toccano per cambiare lingua — perfetto per le zone turistiche.",
+        answer:
+          "FeastQR supporta oltre 15 lingue tra cui arabo, inglese, francese, spagnolo, tedesco, italiano, portoghese, cinese e altre. I tuoi clienti semplicemente toccano per cambiare lingua — perfetto per le zone turistiche.",
       },
       q3: {
         question: "Quanto velocemente posso aggiornare il mio menu?",
-        answer: "Istantaneamente. Cambia un prezzo, segna un articolo come esaurito o aggiungi un nuovo piatto — ci vogliono solo secondi. Appena salvi, ogni cliente che scansiona il tuo codice QR vede immediatamente il menu aggiornato.",
+        answer:
+          "Istantaneamente. Cambia un prezzo, segna un articolo come esaurito o aggiungi un nuovo piatto — ci vogliono solo secondi. Appena salvi, ogni cliente che scansiona il tuo codice QR vede immediatamente il menu aggiornato.",
       },
       q4: {
         question: "I miei clienti devono scaricare un'app?",
-        answer: "No. I clienti semplicemente scansionano il tuo codice QR con la fotocamera del telefono e il tuo menu si apre direttamente nel browser. Nessun download, nessuna registrazione — solo un'esperienza istantanea e fluida.",
+        answer:
+          "No. I clienti semplicemente scansionano il tuo codice QR con la fotocamera del telefono e il tuo menu si apre direttamente nel browser. Nessun download, nessuna registrazione — solo un'esperienza istantanea e fluida.",
       },
       q5: {
         question: "C'è un piano gratuito per iniziare?",
-        answer: "Sì! Il nostro piano Starter gratuito ti permette di creare un menu base con fino a 10 articoli e un codice QR. È il modo perfetto per provare FeastQR prima di passare a un piano superiore.",
+        answer:
+          "Sì! Il nostro piano Starter gratuito ti permette di creare un menu base con fino a 10 articoli e un codice QR. È il modo perfetto per provare FeastQR prima di passare a un piano superiore.",
       },
       q6: {
         question: "Posso aggiungere foto ai miei articoli del menu?",
-        answer: "Assolutamente. Carica foto per qualsiasi articolo del menu per rendere i tuoi piatti irresistibili. Le immagini di alta qualità aiutano i clienti a decidere più velocemente.",
+        answer:
+          "Assolutamente. Carica foto per qualsiasi articolo del menu per rendere i tuoi piatti irresistibili. Le immagini di alta qualità aiutano i clienti a decidere più velocemente.",
       },
     },
     cta: {
       title: "Smetti di Stampare. Inizia a Risparmiare.",
-      subtitle: "Crea il tuo menu digitale in minuti. Aggiornalo quando vuoi. Lascia che i clienti lo vedano in qualsiasi lingua. Inizia gratis oggi.",
+      subtitle:
+        "Crea il tuo menu digitale in minuti. Aggiornalo quando vuoi. Lascia che i clienti lo vedano in qualsiasi lingua. Inizia gratis oggi.",
       contactUs: "Contattaci",
     },
   },
@@ -469,9 +494,10 @@ const messages: Resources["common"] = {
   dishVariantForm: {
     variantName: "Nome variante",
     variantDescription: "Descrizione variante",
-    priceInPLN: "Prezzo (EUR)",
+    priceInPLN: "Prezzo (MAD)",
     variantNamePlaceholder: "Combo box",
-    variantDescriptionPlaceholder: "Il combo box include patatine e una bevanda.",
+    variantDescriptionPlaceholder:
+      "Il combo box include patatine e una bevanda.",
   },
   addDishVariantButton: {
     edit: "Modifica",
@@ -558,13 +584,29 @@ const messages: Resources["common"] = {
   },
   billing: {
     heading: "Fatturazione",
-    description: "Gestisci le tue informazioni di fatturazione e il piano di abbonamento.",
+    description:
+      "Gestisci le tue informazioni di fatturazione e il piano di abbonamento.",
     cancel: "Annulla",
     areYouSureYouWantToCancelSubscription:
       "Sei sicuro di voler annullare il tuo abbonamento?",
     sadToSeeYouGo:
       "Ci dispiace vederti andare :(, se hai feedback che può aiutarci a migliorare, scrivici a: support@feastqr.com",
     continue: "Continua",
+    plan: "Piano",
+    trialDaysRemaining: "Prova di {{days}} giorni",
+    currentPeriod: "Periodo Attuale",
+    nextBillingDate: "Prossima Data di Fatturazione",
+    startedAt: "Membro Dal",
+    viewPlans: "Vedi Piani",
+    scheduleCancellation: "Programma Cancellazione",
+    confirmCancellation: "Conferma Cancellazione",
+    scheduling: "Programmazione...",
+    cancellationNote:
+      "Il tuo abbonamento rimarrà attivo fino alla fine del periodo di fatturazione corrente.",
+    cancellationScheduled: "Cancellazione Programmata",
+    cancellationScheduledTitle: "Cancellazione Programmata",
+    cancellationScheduledMessage:
+      "Il tuo abbonamento è programmato per essere cancellato il {{date}}",
     subscriptionPlan: "Piano abbonamento",
     subscriptionDescription:
       "Menu online e codice QR per i tuoi clienti da scansionare.",
@@ -591,6 +633,20 @@ const messages: Resources["common"] = {
     description: "Gestisci il tuo sistema di affiliazione",
     comingSoon: "Presto disponibile!",
   },
+  transactions: {
+    heading: "Transazioni",
+    description: "Visualizza la cronologia pagamenti e le fatture.",
+    paymentHistory: "Cronologia Pagamenti",
+    historyDescription: "Tutti i tuoi pagamenti e fatture da Paddle.",
+    date: "Data",
+    invoice: "Fattura",
+    product: "Prodotto",
+    status: "Stato",
+    amount: "Importo",
+    noTransactions: "Nessuna transazione ancora",
+    noTransactionsDescription:
+      "La tua cronologia pagamenti apparirà qui dopo il primo acquisto.",
+  },
   notifications: {
     menuNotFound: "Menu non trovato",
     subscriptionCancelled: "Abbonamento annullato",
@@ -600,7 +656,8 @@ const messages: Resources["common"] = {
     tryAgainLater: "Riprova più tardi.",
   },
   footer: {
-    description: "Crea bellissimi menu digitali e codici QR per il tuo ristorante. Il modo moderno per presentare le tue offerte.",
+    description:
+      "Crea bellissimi menu digitali e codici QR per il tuo ristorante. Il modo moderno per presentare le tue offerte.",
     product: "Prodotto",
     aboutUs: "Chi siamo",
     whatWeDo: "Cosa facciamo",
@@ -613,6 +670,12 @@ const messages: Resources["common"] = {
     discordCommunity: "Comunità Discord",
     twitterPage: "Pagina Twitter",
     ventures: "Miłosz Jankiewicz ventures.",
+  },
+  paymentSuccess: {
+    title: "Pagamento riuscito",
+    message: "Successo! Il tuo pagamento è completo e sei pronto.",
+    goToDashboard: "Vai alla dashboard",
+    poweredBy: "Powered by",
   },
 };
 

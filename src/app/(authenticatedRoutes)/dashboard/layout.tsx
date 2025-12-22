@@ -10,9 +10,14 @@ const sidebarNavItems = [
     icon: "menu",
   },
   {
-    title: "Billing",
+    title: <TranslatedText id="dashboardSidenav.billing" />,
     href: "/dashboard/billing",
     icon: "billing",
+  },
+  {
+    title: <TranslatedText id="dashboardSidenav.transactions" />,
+    href: "/dashboard/transactions",
+    icon: "receipt",
   },
   // {
   //   title: <TranslatedText id="dashboardSidenav.affiliates" />,

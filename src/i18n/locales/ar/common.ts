@@ -34,8 +34,7 @@ const messages: Resources["common"] = {
     passwordConfirmLabel: "تأكيد كلمة المرور",
     backButton: "رجوع",
     noTranslation: "لا توجد ترجمة",
-    passwordSpecialCharacterValidation:
-      "يجب أن تحتوي كلمة المرور على حرف خاص",
+    passwordSpecialCharacterValidation: "يجب أن تحتوي كلمة المرور على حرف خاص",
     passwordLengthValidation: "يجب أن تحتوي كلمة المرور على 8 أحرف على الأقل",
     passwordUppercaseValidation: "يجب أن تحتوي كلمة المرور على حرف كبير",
     passwordLowercaseValidation: "يجب أن تحتوي كلمة المرور على حرف صغير",
@@ -48,6 +47,12 @@ const messages: Resources["common"] = {
     createMenu: "إنشاء مطعم",
     noMenusCreated: "لم يتم إنشاء مطاعم",
     noMenusCreatedDescription: "لم تقم بإنشاء أي مطاعم بعد",
+    restaurantsUsed: "مطاعم",
+    upgradePlan: "ترقية الخطة",
+    subscribeToPlan: "اشترك في خطة",
+    limitReached:
+      "لقد وصلت إلى الحد الأقصى لمطاعم خطتك. قم بالترقية لإنشاء المزيد.",
+    noSubscription: "تحتاج إلى اشتراك نشط لإنشاء مطاعم. يرجى الاشتراك في خطة.",
   },
   menuCard: {
     published: "منشور",
@@ -56,6 +61,7 @@ const messages: Resources["common"] = {
   dashboardSidenav: {
     menus: "المطاعم",
     billing: "الفواتير",
+    transactions: "المعاملات",
     affiliates: "الشركاء",
     settings: "الإعدادات",
   },
@@ -73,8 +79,7 @@ const messages: Resources["common"] = {
   menuOperations: {
     editMenu: "تحرير القائمة",
     deleteMenu: "حذف القائمة",
-    areYouSureYouWantToDeleteThisMenu:
-      "هل أنت متأكد من حذف هذه القائمة؟",
+    areYouSureYouWantToDeleteThisMenu: "هل أنت متأكد من حذف هذه القائمة؟",
     itCannotBeUndone: "لا يمكن التراجع عن هذه العملية",
     cancel: "إلغاء",
     delete: "حذف",
@@ -98,22 +103,20 @@ const messages: Resources["common"] = {
   deleteDishButton: {
     delete: "حذف",
     deleteDish: "حذف الطبق",
-    areYouSureYouWantToDeleteThisDish:
-      "هل أنت متأكد من حذف هذا الطبق؟",
+    areYouSureYouWantToDeleteThisDish: "هل أنت متأكد من حذف هذا الطبق؟",
     cancel: "إلغاء",
   },
   deleteVariantButton: {
     delete: "حذف",
     deleteVariant: "حذف الخيار",
-    areYouSureYouWantToDeleteThisVariant:
-      "هل أنت متأكد من حذف هذا الخيار؟",
+    areYouSureYouWantToDeleteThisVariant: "هل أنت متأكد من حذف هذا الخيار؟",
     cancel: "إلغاء",
   },
   dishForm: {
     descriptionPlaceholder: "فطائر روسية مع بصل مقلي ولحم مقدد.",
     dishName: "اسم الطبق",
     dishDescription: "وصف الطبق",
-    priceInPLN: "السعر (PLN)",
+    priceInPLN: "السعر (MAD)",
     dishPhoto: "صورة الطبق",
     categoryLabel: "الفئة",
     macronutrientsButton: "العناصر الغذائية الكبرى",
@@ -122,8 +125,7 @@ const messages: Resources["common"] = {
     carbs: "الكربوهيدرات (غ)",
     fat: "الدهون (غ)",
     weight: "الوزن (غ)",
-    macronutrientsDescription:
-      "هذه الحقول اختيارية. سيقدرها عملاؤك!",
+    macronutrientsDescription: "هذه الحقول اختيارية. سيقدرها عملاؤك!",
     tagsLabel: "الوسوم",
   },
   menuForm: {
@@ -152,8 +154,7 @@ const messages: Resources["common"] = {
   menuCreator: {
     changeLanguage: "تغيير اللغة",
     noDishes: "لا توجد أطباق",
-    noDishesDescription:
-      "لم تقم بإنشاء أي أطباق لهذه الفئة بعد.",
+    noDishesDescription: "لم تقم بإنشاء أي أطباق لهذه الفئة بعد.",
     AddDishesToCategory: "إضافة أطباق إلى الفئة",
     noCategory: "لا توجد فئة",
     dishesList: "قائمة الأطباق",
@@ -236,8 +237,7 @@ const messages: Resources["common"] = {
       showcaseAlt: "صورة العرض",
       featuresTitle: "ميزاتنا القوية...",
       restaurantSuccess: "نجاح مطعمك!",
-      discoverWhy:
-        "اكتشف لماذا مشروعنا هو الحل الأمثل لمطعمك",
+      discoverWhy: "اكتشف لماذا مشروعنا هو الحل الأمثل لمطعمك",
       createCustomize: "إنشاء وتخصيص",
       onlineMenus: "القوائم الإلكترونية",
       onlineMenusDescription:
@@ -275,15 +275,15 @@ const messages: Resources["common"] = {
         name: "قياسي",
         description: "ابتكر تجربة تناول الطعام الخاصة بك بقوائم إلكترونية.",
         feature1: "إنشاء قائمة لمطعمك",
-        feature2: "عرض العناصر الغذائية الكبرى والمواد المسببة للحساسية والمزيد",
+        feature2:
+          "عرض العناصر الغذائية الكبرى والمواد المسببة للحساسية والمزيد",
         feature3: "ترجمات القائمة",
       },
       enterprise: {
         name: "المؤسسات",
         price: "اتصل بنا",
         yearlyPrice: "اتصل بنا",
-        description:
-          "أدر جميع المطاعم بميزاتنا القوية وتكاملاتنا.",
+        description: "أدر جميع المطاعم بميزاتنا القوية وتكاملاتنا.",
         feature1: "نطاق مخصص",
         feature2: "علامة تجارية مخصصة",
         feature3: "دعم على مدار الساعة",
@@ -294,7 +294,8 @@ const messages: Resources["common"] = {
     hero: {
       title: "قوائم QR عصرية",
       titleHighlight: "للمطاعم",
-      subtitle: "دعم متعدد اللغات. صفر تكاليف طباعة. تحديثات فورية. أنشئ قائمة يمسحها عملاؤك، يقرؤونها بلغتهم، ويحبونها.",
+      subtitle:
+        "دعم متعدد اللغات. صفر تكاليف طباعة. تحديثات فورية. أنشئ قائمة يمسحها عملاؤك، يقرؤونها بلغتهم، ويحبونها.",
       saveMoney: "وفر المال",
       noPrintingCosts: "لا مزيد من تكاليف الطباعة",
       updateInstantly: "تحديث فوري",
@@ -317,23 +318,27 @@ const messages: Resources["common"] = {
       multiLanguage: {
         title: "قوائم",
         titleSuffix: "متعددة اللغات",
-        description: "قدم قائمتك بالعربية والإنجليزية والفرنسية والإسبانية وأكثر من 15 لغة أخرى. السياح والمحليون يمكنهم قراءة قائمتك بلغتهم.",
+        description:
+          "قدم قائمتك بالعربية والإنجليزية والفرنسية والإسبانية وأكثر من 15 لغة أخرى. السياح والمحليون يمكنهم قراءة قائمتك بلغتهم.",
       },
       zeroPrinting: {
         title: "صفر",
         titleSuffix: "تكاليف طباعة",
-        description: "توقف عن إعادة طباعة القوائم كلما تغيرت الأسعار. حدّث قائمتك الرقمية مرة واحدة ويرى كل عميل النسخة الأحدث فوراً.",
+        description:
+          "توقف عن إعادة طباعة القوائم كلما تغيرت الأسعار. حدّث قائمتك الرقمية مرة واحدة ويرى كل عميل النسخة الأحدث فوراً.",
       },
       instantUpdates: {
         title: "تحديثات",
         titleSuffix: "فورية للقائمة",
-        description: "غيّر طبقاً، حدّث سعراً، أو أضف صورة — يستغرق ثوانٍ. العملاء الذين يمسحون رمز QR يرون دائماً أحدث قائمة.",
+        description:
+          "غيّر طبقاً، حدّث سعراً، أو أضف صورة — يستغرق ثوانٍ. العملاء الذين يمسحون رمز QR يرون دائماً أحدث قائمة.",
       },
     },
     showcase: {
       tagline: "لأصحاب المطاعم",
       title: "أدر مطعمك بذكاء أكبر",
-      description: "توقف عن إهدار المال على القوائم المطبوعة التي تصبح قديمة. مع FeastQR، تحدّث قائمتك مرة واحدة ويرى كل عميل النسخة الأحدث — بدون إعادة طباعة.",
+      description:
+        "توقف عن إهدار المال على القوائم المطبوعة التي تصبح قديمة. مع FeastQR، تحدّث قائمتك مرة واحدة ويرى كل عميل النسخة الأحدث — بدون إعادة طباعة.",
       feature1: "حدّث الأسعار والأصناف فوراً",
       feature2: "تخلص من تكاليف الطباعة للأبد",
       feature3: "اخدم العملاء الدوليين بسهولة",
@@ -341,7 +346,8 @@ const messages: Resources["common"] = {
     mobileShowcase: {
       tagline: "لعملائك",
       title: "تجربة طعام أفضل",
-      description: "يمسح العملاء رمز QR ويرون قائمتك بلغتهم فوراً — بدون تحميل تطبيقات، بدون انتظار. سريع وسلس ويعمل على أي هاتف.",
+      description:
+        "يمسح العملاء رمز QR ويرون قائمتك بلغتهم فوراً — بدون تحميل تطبيقات، بدون انتظار. سريع وسلس ويعمل على أي هاتف.",
       worksOnAnyPhone: "يعمل على أي هاتف",
       languages15Plus: "15+ لغة",
       noAppNeeded: "لا حاجة لتطبيق",
@@ -350,10 +356,12 @@ const messages: Resources["common"] = {
       tagline: "خطط الأسعار",
       title: "بسيطة، شفافة",
       titleHighlight: "الأسعار",
-      subtitle: "اختر الخطة التي تناسب مطعمك. جميع الخطط تشمل الفوترة السنوية بدون رسوم مخفية.",
+      subtitle:
+        "اختر الخطة التي تناسب مطعمك. جميع الخطط تشمل الفوترة السنوية بدون رسوم مخفية.",
       discount: "-30%",
       mostPopular: "الأكثر شعبية",
-      paymentNote: "الدفع عبر التحويل البنكي. احصل على وصول فوري لحسابك مع شروط دفع مرنة لمدة 24 ساعة.",
+      paymentNote:
+        "الدفع عبر التحويل البنكي. احصل على وصول فوري لحسابك مع شروط دفع مرنة لمدة 24 ساعة.",
       starter: {
         name: "المبتدئ",
         subtitle: "مطعم واحد",
@@ -368,7 +376,7 @@ const messages: Resources["common"] = {
         feature5: "معلومات غذائية وعلامات الحمية",
         feature6: "إنشاء رموز QR ورابط قائمة فريد",
         feature7: "نشر/إلغاء نشر القوائم في أي وقت",
-        buttonText: "ابدأ",
+        buttonText: "ابدأ تجربة 7 أيام مجانية",
       },
       pro: {
         name: "احترافي",
@@ -409,32 +417,39 @@ const messages: Resources["common"] = {
       subtitle: "كل ما تحتاج معرفته عن FeastQR والقوائم الرقمية",
       q1: {
         question: "كيف يوفر لي FeastQR المال؟",
-        answer: "مع FeastQR، لن تحتاج أبداً لإعادة طباعة القوائم. كلما غيرت سعراً، أضفت طبقاً، أو حدثت عروضك، تتحدث قائمتك الرقمية فوراً — بدون تكلفة إضافية. اطبع مرة واحدة (فقط رمز QR) وانتهيت للأبد.",
+        answer:
+          "مع FeastQR، لن تحتاج أبداً لإعادة طباعة القوائم. كلما غيرت سعراً، أضفت طبقاً، أو حدثت عروضك، تتحدث قائمتك الرقمية فوراً — بدون تكلفة إضافية. اطبع مرة واحدة (فقط رمز QR) وانتهيت للأبد.",
       },
       q2: {
         question: "ما اللغات التي يدعمها FeastQR؟",
-        answer: "يدعم FeastQR أكثر من 15 لغة بما في ذلك العربية، الإنجليزية، الفرنسية، الإسبانية، الألمانية، الإيطالية، البرتغالية، الصينية والمزيد. عملاؤك ببساطة ينقرون للتبديل بين اللغات — مثالي للمناطق السياحية.",
+        answer:
+          "يدعم FeastQR أكثر من 15 لغة بما في ذلك العربية، الإنجليزية، الفرنسية، الإسبانية، الألمانية، الإيطالية، البرتغالية، الصينية والمزيد. عملاؤك ببساطة ينقرون للتبديل بين اللغات — مثالي للمناطق السياحية.",
       },
       q3: {
         question: "ما مدى سرعة تحديث قائمتي؟",
-        answer: "فوراً. غيّر سعراً، علّم صنفاً كنفذ، أو أضف طبقاً جديداً — يستغرق ثوانٍ فقط. بمجرد الحفظ، يرى كل عميل يمسح رمز QR القائمة المحدثة فوراً.",
+        answer:
+          "فوراً. غيّر سعراً، علّم صنفاً كنفذ، أو أضف طبقاً جديداً — يستغرق ثوانٍ فقط. بمجرد الحفظ، يرى كل عميل يمسح رمز QR القائمة المحدثة فوراً.",
       },
       q4: {
         question: "هل يحتاج عملائي لتحميل تطبيق؟",
-        answer: "لا. العملاء ببساطة يمسحون رمز QR بكاميرا هاتفهم، وتفتح قائمتك مباشرة في المتصفح. بدون تحميلات، بدون تسجيل — فقط تجربة فورية وسلسة.",
+        answer:
+          "لا. العملاء ببساطة يمسحون رمز QR بكاميرا هاتفهم، وتفتح قائمتك مباشرة في المتصفح. بدون تحميلات، بدون تسجيل — فقط تجربة فورية وسلسة.",
       },
       q5: {
         question: "هل هناك خطة مجانية للبدء؟",
-        answer: "نعم! خطة المبتدئ المجانية تتيح لك إنشاء قائمة أساسية بحد أقصى 10 أصناف ورمز QR واحد. إنها الطريقة المثالية لتجربة FeastQR قبل الترقية.",
+        answer:
+          "نعم! خطة المبتدئ المجانية تتيح لك إنشاء قائمة أساسية بحد أقصى 10 أصناف ورمز QR واحد. إنها الطريقة المثالية لتجربة FeastQR قبل الترقية.",
       },
       q6: {
         question: "هل يمكنني إضافة صور لأصناف القائمة؟",
-        answer: "بالتأكيد. ارفع صوراً لأي صنف في القائمة لجعل أطباقك تبدو شهية. الصور عالية الجودة تساعد العملاء على اتخاذ قرارات أسرع.",
+        answer:
+          "بالتأكيد. ارفع صوراً لأي صنف في القائمة لجعل أطباقك تبدو شهية. الصور عالية الجودة تساعد العملاء على اتخاذ قرارات أسرع.",
       },
     },
     cta: {
       title: "توقف عن الطباعة. ابدأ بالتوفير.",
-      subtitle: "أنشئ قائمتك الرقمية في دقائق. حدّثها في أي وقت. دع العملاء يعرضونها بأي لغة. ابدأ مجاناً اليوم.",
+      subtitle:
+        "أنشئ قائمتك الرقمية في دقائق. حدّثها في أي وقت. دع العملاء يعرضونها بأي لغة. ابدأ مجاناً اليوم.",
       contactUs: "اتصل بنا",
     },
   },
@@ -469,7 +484,7 @@ const messages: Resources["common"] = {
   dishVariantForm: {
     variantName: "اسم الخيار",
     variantDescription: "وصف الخيار",
-    priceInPLN: "السعر (PLN)",
+    priceInPLN: "السعر (MAD)",
     variantNamePlaceholder: "وجبة كومبو",
     variantDescriptionPlaceholder: "تتضمن وجبة الكومبو بطاطس مقلية ومشروب.",
   },
@@ -482,8 +497,7 @@ const messages: Resources["common"] = {
     title: "قائمة إلكترونية لمطعمك",
     description:
       "أنشئ وخصص القوائم الإلكترونية وأنشئ رموز QR الخاصة بك لتوفير الراحة والطلب السريع للعملاء.",
-    keywords:
-      "قائمة، مطعم، إلكتروني، QR، طلبات، طعام، مطاعم، تناول الطعام",
+    keywords: "قائمة، مطعم، إلكتروني، QR، طلبات، طعام، مطاعم، تناول الطعام",
     category: "مطعم",
     openGraph: {
       title: "قائمة إلكترونية لمطعمك",
@@ -535,8 +549,7 @@ const messages: Resources["common"] = {
     description:
       "أضف روابط إلى وسائل التواصل الاجتماعي الخاصة بك لزيادة وصول مطعمك.",
     updatedToastTitle: "تم تحديث روابط وسائل التواصل الاجتماعي",
-    updatedToastDescription:
-      "تم تحديث روابط وسائل التواصل الاجتماعي بنجاح",
+    updatedToastDescription: "تم تحديث روابط وسائل التواصل الاجتماعي بنجاح",
   },
   toastCommon: {
     errorTitle: "خطأ",
@@ -560,14 +573,25 @@ const messages: Resources["common"] = {
     heading: "الفواتير",
     description: "إدارة معلومات الفواتير وخطة الاشتراك الخاصة بك.",
     cancel: "إلغاء",
-    areYouSureYouWantToCancelSubscription:
-      "هل أنت متأكد من إلغاء اشتراكك؟",
+    areYouSureYouWantToCancelSubscription: "هل أنت متأكد من إلغاء اشتراكك؟",
     sadToSeeYouGo:
       "نحن حزينون على رحيلك :(، إذا كان لديك أي ملاحظات يمكن أن تساعدنا على التحسين، يرجى الكتابة إلينا على: support@feastqr.com",
     continue: "متابعة",
+    plan: "الخطة",
+    trialDaysRemaining: "فترة تجريبية {{days}} يوم",
+    currentPeriod: "الفترة الحالية",
+    nextBillingDate: "تاريخ الفاتورة التالية",
+    startedAt: "عضو منذ",
+    viewPlans: "عرض الخطط",
+    scheduleCancellation: "جدولة الإلغاء",
+    confirmCancellation: "تأكيد الإلغاء",
+    scheduling: "جاري الجدولة...",
+    cancellationNote: "سيظل اشتراكك نشطًا حتى نهاية فترة الفوترة الحالية.",
+    cancellationScheduled: "تم جدولة الإلغاء",
+    cancellationScheduledTitle: "تم جدولة الإلغاء",
+    cancellationScheduledMessage: "سيتم إلغاء اشتراكك في {{date}}",
     subscriptionPlan: "خطة الاشتراك",
-    subscriptionDescription:
-      "قائمة إلكترونية ورمز QR لعملائك لمسحه ضوئيًا.",
+    subscriptionDescription: "قائمة إلكترونية ورمز QR لعملائك لمسحه ضوئيًا.",
     youAreCurrentlyOn: {
       firstPart: "خطتك: ",
       premium: "مميزة",
@@ -591,6 +615,19 @@ const messages: Resources["common"] = {
     description: "إدارة نظام الشراكة الخاص بك",
     comingSoon: "قريبًا!",
   },
+  transactions: {
+    heading: "المعاملات",
+    description: "عرض سجل المدفوعات والفواتير.",
+    paymentHistory: "سجل المدفوعات",
+    historyDescription: "جميع مدفوعاتك وفواتيرك من Paddle.",
+    date: "التاريخ",
+    invoice: "الفاتورة",
+    product: "المنتج",
+    status: "الحالة",
+    amount: "المبلغ",
+    noTransactions: "لا توجد معاملات بعد",
+    noTransactionsDescription: "سيظهر سجل المدفوعات هنا بعد إجراء عملية شراء.",
+  },
   notifications: {
     menuNotFound: "لم يتم العثور على القائمة",
     subscriptionCancelled: "تم إلغاء الاشتراك",
@@ -600,7 +637,8 @@ const messages: Resources["common"] = {
     tryAgainLater: "حاول مرة أخرى لاحقًا.",
   },
   footer: {
-    description: "أنشئ قوائم رقمية جميلة ورموز QR لمطعمك. الطريقة العصرية لعرض عروضك.",
+    description:
+      "أنشئ قوائم رقمية جميلة ورموز QR لمطعمك. الطريقة العصرية لعرض عروضك.",
     product: "المنتج",
     aboutUs: "من نحن",
     whatWeDo: "ما نفعله",
@@ -613,6 +651,12 @@ const messages: Resources["common"] = {
     discordCommunity: "مجتمع Discord",
     twitterPage: "صفحة Twitter",
     ventures: "Miłosz Jankiewicz ventures.",
+  },
+  paymentSuccess: {
+    title: "تمت عملية الدفع بنجاح",
+    message: "تهانينا! تمت عملية الدفع بنجاح وأصبح كل شيء جاهزاً.",
+    goToDashboard: "الذهاب إلى لوحة التحكم",
+    poweredBy: "مدعوم من",
   },
 };
 

@@ -53,6 +53,7 @@ import {
   QrCode,
   ExternalLink,
   Wifi,
+  Receipt,
 } from "lucide-react";
 
 export type Icon = LucideIcon;
@@ -108,6 +109,7 @@ export const Icons = {
   youtube: Youtube,
   lock: Lock,
   flag: Flag,
+  receipt: Receipt,
   gitHub: ({ ...props }) => (
     <svg
       aria-hidden="true"

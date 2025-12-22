@@ -74,7 +74,7 @@ function PricingButton({
         priceId: getPaddlePriceId(packageType),
         userId: user?.id || "",
         userEmail: user?.email || undefined,
-        successUrl: `${window.location.origin}/dashboard`,
+        successUrl: `${window.location.origin}/payment-success`,
       });
     } catch (error) {
       console.error("Checkout error:", error);

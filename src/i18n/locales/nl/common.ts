@@ -34,7 +34,8 @@ const messages: Resources["common"] = {
     passwordConfirmLabel: "Wachtwoord bevestigen",
     backButton: "Terug",
     noTranslation: "Geen vertaling",
-    passwordSpecialCharacterValidation: "Wachtwoord moet een speciaal teken bevatten",
+    passwordSpecialCharacterValidation:
+      "Wachtwoord moet een speciaal teken bevatten",
     passwordLengthValidation: "Wachtwoord moet minimaal 8 tekens lang zijn",
     passwordUppercaseValidation: "Wachtwoord moet een hoofdletter bevatten",
     passwordLowercaseValidation: "Wachtwoord moet een kleine letter bevatten",
@@ -47,6 +48,13 @@ const messages: Resources["common"] = {
     createMenu: "Restaurant Maken",
     noMenusCreated: "Geen Restaurants Gemaakt",
     noMenusCreatedDescription: "U heeft nog geen restaurants gemaakt",
+    restaurantsUsed: "restaurants",
+    upgradePlan: "Plan Upgraden",
+    subscribeToPlan: "Abonneer op een Plan",
+    limitReached:
+      "U heeft de restaurantlimiet van uw plan bereikt. Upgrade om meer te maken.",
+    noSubscription:
+      "U heeft een actief abonnement nodig om restaurants te maken. Abonneer u op een plan.",
   },
   menuCard: {
     published: "Gepubliceerd",
@@ -55,6 +63,7 @@ const messages: Resources["common"] = {
   dashboardSidenav: {
     menus: "Restaurants",
     billing: "Facturering",
+    transactions: "Transacties",
     affiliates: "Partners",
     settings: "Instellingen",
   },
@@ -72,7 +81,8 @@ const messages: Resources["common"] = {
   menuOperations: {
     editMenu: "Menu Bewerken",
     deleteMenu: "Menu Verwijderen",
-    areYouSureYouWantToDeleteThisMenu: "Weet u zeker dat u dit menu wilt verwijderen?",
+    areYouSureYouWantToDeleteThisMenu:
+      "Weet u zeker dat u dit menu wilt verwijderen?",
     itCannotBeUndone: "Deze actie kan niet ongedaan worden gemaakt",
     cancel: "Annuleren",
     delete: "Verwijderen",
@@ -96,20 +106,22 @@ const messages: Resources["common"] = {
   deleteDishButton: {
     delete: "Verwijderen",
     deleteDish: "Gerecht Verwijderen",
-    areYouSureYouWantToDeleteThisDish: "Weet u zeker dat u dit gerecht wilt verwijderen?",
+    areYouSureYouWantToDeleteThisDish:
+      "Weet u zeker dat u dit gerecht wilt verwijderen?",
     cancel: "Annuleren",
   },
   deleteVariantButton: {
     delete: "Verwijderen",
     deleteVariant: "Variant Verwijderen",
-    areYouSureYouWantToDeleteThisVariant: "Weet u zeker dat u deze variant wilt verwijderen?",
+    areYouSureYouWantToDeleteThisVariant:
+      "Weet u zeker dat u deze variant wilt verwijderen?",
     cancel: "Annuleren",
   },
   dishForm: {
     descriptionPlaceholder: "Pasta met tomatensaus en mozzarella.",
     dishName: "Gerechtnaam",
     dishDescription: "Gerechtbeschrijving",
-    priceInPLN: "Prijs (EUR)",
+    priceInPLN: "Prijs (MAD)",
     dishPhoto: "Gerechtfoto",
     categoryLabel: "Categorie",
     macronutrientsButton: "Macronutriënten",
@@ -118,7 +130,8 @@ const messages: Resources["common"] = {
     carbs: "Koolhydraten (g)",
     fat: "Vet (g)",
     weight: "Gewicht (g)",
-    macronutrientsDescription: "Deze velden zijn optioneel. Uw klanten zullen het waarderen!",
+    macronutrientsDescription:
+      "Deze velden zijn optioneel. Uw klanten zullen het waarderen!",
     tagsLabel: "Tags",
   },
   menuForm: {
@@ -147,12 +160,14 @@ const messages: Resources["common"] = {
   menuCreator: {
     changeLanguage: "Taal Wijzigen",
     noDishes: "Geen Gerechten",
-    noDishesDescription: "U heeft nog geen gerechten gemaakt voor deze categorie.",
+    noDishesDescription:
+      "U heeft nog geen gerechten gemaakt voor deze categorie.",
     AddDishesToCategory: "Gerechten Toevoegen aan Categorie",
     noCategory: "Geen Categorie",
     dishesList: "Gerechtenlijst",
     categoryNotTranslated: "Categorie niet vertaald",
-    dishNotTranslated: "Gerecht niet vertaald. Voeg vertalingen toe voor alle talen voordat u het menu publiceert.",
+    dishNotTranslated:
+      "Gerecht niet vertaald. Voeg vertalingen toe voor alle talen voordat u het menu publiceert.",
     variantsNotTranslated: "Een van de varianten is niet vertaald",
     variantNotTranslated: "Variant is niet vertaald",
     variants: "Varianten",
@@ -187,9 +202,11 @@ const messages: Resources["common"] = {
     defaultLanguage: "Standaard menutaal",
     upgradeAccount: "Abonneer op een plan om uw menu te activeren",
     menuUnpublishedNotification: "Menu is gedepubliceerd",
-    menuUnpublishedNotificationDescription: "Uw menu is gedepubliceerd. Gebruikers kunnen uw menu niet zien.",
+    menuUnpublishedNotificationDescription:
+      "Uw menu is gedepubliceerd. Gebruikers kunnen uw menu niet zien.",
     menuPublishedNotification: "Menu is gepubliceerd",
-    menuPublishedNotificationDescription: "Uw menu is gepubliceerd. Gebruikers kunnen uw menu zien.",
+    menuPublishedNotificationDescription:
+      "Uw menu is gepubliceerd. Gebruikers kunnen uw menu zien.",
   },
   languageToggle: {
     toggleLanguage: "Taal Wisselen",
@@ -213,7 +230,8 @@ const messages: Resources["common"] = {
       header: "Innovatief Online",
       headerHighlight: "Menu",
       headerSuffix: "voor uw Restaurant",
-      description: "Maak en pas online menu's aan en krijg uw eigen QR-codes om klanten gemak en snelle bestelling te bieden",
+      description:
+        "Maak en pas online menu's aan en krijg uw eigen QR-codes om klanten gemak en snelle bestelling te bieden",
       getStarted: "Aan de Slag",
       learnMore: "Meer Informatie",
       featuredOn: "Uitgelicht op",
@@ -225,21 +243,27 @@ const messages: Resources["common"] = {
       showcaseAlt: "Showcase afbeelding",
       featuresTitle: "Onze Krachtige Functies...",
       restaurantSuccess: "Uw Restaurant Succes!",
-      discoverWhy: "Ontdek waarom ons project de perfecte oplossing is voor uw restaurant",
+      discoverWhy:
+        "Ontdek waarom ons project de perfecte oplossing is voor uw restaurant",
       createCustomize: "Maak en pas aan",
       onlineMenus: "online menu's",
-      onlineMenusDescription: "Maak aantrekkelijke online menu's in een paar eenvoudige stappen. Pas ze aan uw stijl en seizoensgebonden menuwijzigingen aan.",
+      onlineMenusDescription:
+        "Maak aantrekkelijke online menu's in een paar eenvoudige stappen. Pas ze aan uw stijl en seizoensgebonden menuwijzigingen aan.",
       generateQR: "Genereer",
       qrCodes: "QR-codes",
       streamlinedOrders: "voor gestroomlijnde bestellingen",
-      qrCodesDescription: "Genereer unieke QR-codes waarmee uw klanten het menu kunnen scannen en contactloze bestellingen kunnen plaatsen.",
+      qrCodesDescription:
+        "Genereer unieke QR-codes waarmee uw klanten het menu kunnen scannen en contactloze bestellingen kunnen plaatsen.",
       easyMenu: "Eenvoudig menu",
       priceManagement: "en prijsbeheer",
-      menuPriceManagementDescription: "Beheer uw menu en prijzen vanaf overal. Update ze in realtime.",
+      menuPriceManagementDescription:
+        "Beheer uw menu en prijzen vanaf overal. Update ze in realtime.",
       manageOnlineOrders: "Beheer online bestellingen",
-      manageOnlineOrdersDescription: "Door gegevens over bestellingen en klantvoorkeuren te verzamelen, kunt u menu's aanpassen aan hun behoeften.",
+      manageOnlineOrdersDescription:
+        "Door gegevens over bestellingen en klantvoorkeuren te verzamelen, kunt u menu's aanpassen aan hun behoeften.",
       enhanceCustomerService: "Verbeter klantenservice",
-      enhanceCustomerServiceDescription: "Verbeter de servicekwaliteit met een eenvoudiger en intuïtiever online menu.",
+      enhanceCustomerServiceDescription:
+        "Verbeter de servicekwaliteit met een eenvoudiger en intuïtiever online menu.",
       showcaseMobileAlt: "Mobiele showcase afbeelding",
     },
     section3: {
@@ -275,7 +299,8 @@ const messages: Resources["common"] = {
     hero: {
       title: "Moderne Restaurant",
       titleHighlight: "QR Menu's",
-      subtitle: "Ondersteuning voor meerdere talen. Nul afdrukkosten. Directe updates. Maak een menu dat uw klanten scannen, in hun taal lezen en geweldig vinden.",
+      subtitle:
+        "Ondersteuning voor meerdere talen. Nul afdrukkosten. Directe updates. Maak een menu dat uw klanten scannen, in hun taal lezen en geweldig vinden.",
       saveMoney: "Bespaar Geld",
       noPrintingCosts: "Geen afdrukkosten meer",
       updateInstantly: "Direct Bijwerken",
@@ -294,27 +319,32 @@ const messages: Resources["common"] = {
       tagline: "Waarom FeastQR",
       title: "Bespaar Tijd, Bespaar Geld,",
       titleHighlight: "Bereik Iedereen",
-      subtitle: "Drie krachtige functies die restaurants helpen slimmer te groeien.",
+      subtitle:
+        "Drie krachtige functies die restaurants helpen slimmer te groeien.",
       multiLanguage: {
         title: "Meertalige",
         titleSuffix: "Menu's",
-        description: "Bied uw menu aan in Arabisch, Engels, Frans, Spaans en 15+ andere talen. Toeristen en locals kunnen uw menu in hun eigen taal lezen.",
+        description:
+          "Bied uw menu aan in Arabisch, Engels, Frans, Spaans en 15+ andere talen. Toeristen en locals kunnen uw menu in hun eigen taal lezen.",
       },
       zeroPrinting: {
         title: "Nul",
         titleSuffix: "Afdrukkosten",
-        description: "Stop met het herdrukken van menu's elke keer dat prijzen veranderen. Update uw digitale menu één keer en elke klant ziet direct de nieuwste versie.",
+        description:
+          "Stop met het herdrukken van menu's elke keer dat prijzen veranderen. Update uw digitale menu één keer en elke klant ziet direct de nieuwste versie.",
       },
       instantUpdates: {
         title: "Directe",
         titleSuffix: "Menu Updates",
-        description: "Wijzig een gerecht, update een prijs of voeg een foto toe — het duurt seconden. Klanten die uw QR-code scannen zien altijd het nieuwste menu.",
+        description:
+          "Wijzig een gerecht, update een prijs of voeg een foto toe — het duurt seconden. Klanten die uw QR-code scannen zien altijd het nieuwste menu.",
       },
     },
     showcase: {
       tagline: "Voor Restauranteigenaren",
       title: "Beheer Uw Restaurant Slimmer",
-      description: "Stop met geld verspillen aan gedrukte menu's die verouderd raken. Met FeastQR update u uw menu één keer en elke klant ziet de nieuwste versie — geen herdruk nodig.",
+      description:
+        "Stop met geld verspillen aan gedrukte menu's die verouderd raken. Met FeastQR update u uw menu één keer en elke klant ziet de nieuwste versie — geen herdruk nodig.",
       feature1: "Update prijzen en items direct",
       feature2: "Elimineer afdrukkosten voor altijd",
       feature3: "Bedien internationale klanten gemakkelijk",
@@ -322,7 +352,8 @@ const messages: Resources["common"] = {
     mobileShowcase: {
       tagline: "Voor Uw Klanten",
       title: "Een Betere Eetervaring",
-      description: "Klanten scannen uw QR-code en zien direct uw menu in hun taal — geen app downloads, geen wachten. Het is snel, soepel en werkt op elke telefoon.",
+      description:
+        "Klanten scannen uw QR-code en zien direct uw menu in hun taal — geen app downloads, geen wachten. Het is snel, soepel en werkt op elke telefoon.",
       worksOnAnyPhone: "Werkt op Elke Telefoon",
       languages15Plus: "15+ Talen",
       noAppNeeded: "Geen App Nodig",
@@ -331,10 +362,12 @@ const messages: Resources["common"] = {
       tagline: "Prijsplannen",
       title: "Eenvoudig, Transparant",
       titleHighlight: "Prijzen",
-      subtitle: "Kies het plan dat bij uw restaurant past. Alle plannen bevatten jaarlijkse facturering zonder verborgen kosten.",
+      subtitle:
+        "Kies het plan dat bij uw restaurant past. Alle plannen bevatten jaarlijkse facturering zonder verborgen kosten.",
       discount: "-30%",
       mostPopular: "Meest Populair",
-      paymentNote: "Betaling via bankoverschrijving. Krijg direct toegang tot uw account met flexibele 24-uurs betalingsvoorwaarden.",
+      paymentNote:
+        "Betaling via bankoverschrijving. Krijg direct toegang tot uw account met flexibele 24-uurs betalingsvoorwaarden.",
       starter: {
         name: "Starter",
         subtitle: "1 Restaurant",
@@ -349,7 +382,7 @@ const messages: Resources["common"] = {
         feature5: "Voedingsinfo & dieet tags",
         feature6: "Genereer QR-codes & unieke menu URL",
         feature7: "Publiceer/depubliceer menu's wanneer u wilt",
-        buttonText: "Aan de Slag",
+        buttonText: "7 Dagen Gratis Proberen",
       },
       pro: {
         name: "Pro",
@@ -390,32 +423,39 @@ const messages: Resources["common"] = {
       subtitle: "Alles wat u moet weten over FeastQR en digitale menu's",
       q1: {
         question: "Hoe bespaart FeastQR mij geld?",
-        answer: "Met FeastQR hoeft u nooit meer menu's te herdrukken. Elke keer dat u een prijs wijzigt, een gerecht toevoegt of uw aanbod bijwerkt, wordt uw digitale menu direct bijgewerkt — zonder extra kosten. Druk één keer af (alleen uw QR-code) en u bent voor altijd klaar.",
+        answer:
+          "Met FeastQR hoeft u nooit meer menu's te herdrukken. Elke keer dat u een prijs wijzigt, een gerecht toevoegt of uw aanbod bijwerkt, wordt uw digitale menu direct bijgewerkt — zonder extra kosten. Druk één keer af (alleen uw QR-code) en u bent voor altijd klaar.",
       },
       q2: {
         question: "Welke talen ondersteunt FeastQR?",
-        answer: "FeastQR ondersteunt 15+ talen waaronder Arabisch, Engels, Frans, Spaans, Duits, Italiaans, Portugees, Chinees en meer. Uw klanten tikken simpelweg om van taal te wisselen — perfect voor toeristische gebieden.",
+        answer:
+          "FeastQR ondersteunt 15+ talen waaronder Arabisch, Engels, Frans, Spaans, Duits, Italiaans, Portugees, Chinees en meer. Uw klanten tikken simpelweg om van taal te wisselen — perfect voor toeristische gebieden.",
       },
       q3: {
         question: "Hoe snel kan ik mijn menu bijwerken?",
-        answer: "Direct. Wijzig een prijs, markeer een item als uitverkocht of voeg een nieuw gerecht toe — het duurt slechts seconden. Zodra u opslaat, ziet elke klant die uw QR-code scant direct het bijgewerkte menu.",
+        answer:
+          "Direct. Wijzig een prijs, markeer een item als uitverkocht of voeg een nieuw gerecht toe — het duurt slechts seconden. Zodra u opslaat, ziet elke klant die uw QR-code scant direct het bijgewerkte menu.",
       },
       q4: {
         question: "Moeten mijn klanten een app downloaden?",
-        answer: "Nee. Klanten scannen simpelweg uw QR-code met de camera van hun telefoon en uw menu opent direct in hun browser. Geen downloads, geen aanmeldingen — gewoon een directe, soepele ervaring.",
+        answer:
+          "Nee. Klanten scannen simpelweg uw QR-code met de camera van hun telefoon en uw menu opent direct in hun browser. Geen downloads, geen aanmeldingen — gewoon een directe, soepele ervaring.",
       },
       q5: {
         question: "Is er een gratis plan om mee te beginnen?",
-        answer: "Ja! Ons gratis Starter plan laat u een basismenu maken met tot 10 items en één QR-code. Het is de perfecte manier om FeastQR te proberen voordat u upgrade.",
+        answer:
+          "Ja! Ons gratis Starter plan laat u een basismenu maken met tot 10 items en één QR-code. Het is de perfecte manier om FeastQR te proberen voordat u upgrade.",
       },
       q6: {
         question: "Kan ik foto's toevoegen aan mijn menu-items?",
-        answer: "Absoluut. Upload foto's voor elk menu-item om uw gerechten onweerstaanbaar te laten lijken. Foto's van hoge kwaliteit helpen klanten sneller beslissen.",
+        answer:
+          "Absoluut. Upload foto's voor elk menu-item om uw gerechten onweerstaanbaar te laten lijken. Foto's van hoge kwaliteit helpen klanten sneller beslissen.",
       },
     },
     cta: {
       title: "Stop met Afdrukken. Begin met Besparen.",
-      subtitle: "Maak uw digitale menu in minuten. Update het wanneer u wilt. Laat klanten het in elke taal bekijken. Begin vandaag gratis.",
+      subtitle:
+        "Maak uw digitale menu in minuten. Update het wanneer u wilt. Laat klanten het in elke taal bekijken. Begin vandaag gratis.",
       contactUs: "Neem Contact Op",
     },
   },
@@ -430,7 +470,8 @@ const messages: Resources["common"] = {
   },
   errorPage: {
     title: "Er is een Fout Opgetreden",
-    description: "Onze excuses! Als het probleem aanhoudt, neem contact met ons op via",
+    description:
+      "Onze excuses! Als het probleem aanhoudt, neem contact met ons op via",
     tryAgain: "Probeer Opnieuw",
     goBack: "Ga terug naar de hoofdpagina",
   },
@@ -450,7 +491,7 @@ const messages: Resources["common"] = {
   dishVariantForm: {
     variantName: "Variantnaam",
     variantDescription: "Variantbeschrijving",
-    priceInPLN: "Prijs (EUR)",
+    priceInPLN: "Prijs (MAD)",
     variantNamePlaceholder: "Combodoos",
     variantDescriptionPlaceholder: "Combodoos bevat friet en een drankje.",
   },
@@ -461,12 +502,14 @@ const messages: Resources["common"] = {
   },
   globalMetadata: {
     title: "Online Menu voor uw Restaurant",
-    description: "Maak en pas online menu's aan en genereer uw eigen QR-codes voor gemak en snelle bestelling.",
+    description:
+      "Maak en pas online menu's aan en genereer uw eigen QR-codes voor gemak en snelle bestelling.",
     keywords: "menu, restaurant, online, QR, bestellingen, eten",
     category: "Restaurant",
     openGraph: {
       title: "Online Menu voor uw Restaurant",
-      description: "Maak en pas online menu's aan en genereer uw eigen QR-codes.",
+      description:
+        "Maak en pas online menu's aan en genereer uw eigen QR-codes.",
       type: "website",
       url: "https://www.feastqr.com/",
       image: "https://www.feastqr.com/og-image.png",
@@ -475,13 +518,15 @@ const messages: Resources["common"] = {
     },
     twitter: {
       title: "Online Menu voor uw Restaurant",
-      description: "Maak en pas online menu's aan en genereer uw eigen QR-codes.",
+      description:
+        "Maak en pas online menu's aan en genereer uw eigen QR-codes.",
     },
   },
   googleReviewGuideModal: {
     title: "Hoe voeg ik een Google review link toe aan mijn menu?",
     step: "Stap {step}",
-    description: "Maak een Google review link voor uw restaurant en voeg deze toe aan uw menu.",
+    description:
+      "Maak een Google review link voor uw restaurant en voeg deze toe aan uw menu.",
     googleMaps: {
       name: "Google Maps",
       step1: "1. Vind uw restaurant op Google Maps",
@@ -491,7 +536,8 @@ const messages: Resources["common"] = {
     googleDashboard: {
       name: "Google Mijn Bedrijf Dashboard",
       step1: "Ga naar het Google Mijn Bedrijf dashboard",
-      step2: "Als u meerdere locaties heeft, selecteer de locatie waarvoor u een review link wilt toevoegen.",
+      step2:
+        "Als u meerdere locaties heeft, selecteer de locatie waarvoor u een review link wilt toevoegen.",
       step3: "Klik op 'Home' in het linkermenu",
       step4: "Klik op 'Meer reviews krijgen'",
       step5: "Kopieer de link uit de adresbalk.",
@@ -505,7 +551,8 @@ const messages: Resources["common"] = {
     instagramPlaceholder: "Instagram Link",
     googlePlaceholder: "Google Review Link",
     save: "Opslaan",
-    description: "Voeg links naar uw social media toe om het bereik van uw restaurant te vergroten.",
+    description:
+      "Voeg links naar uw social media toe om het bereik van uw restaurant te vergroten.",
     updatedToastTitle: "Social media links bijgewerkt",
     updatedToastDescription: "Uw social media links zijn succesvol bijgewerkt",
   },
@@ -516,11 +563,13 @@ const messages: Resources["common"] = {
   menuPrintCreator: {
     title: "QR-code Kaart Maker",
     socialMediaLabel: "Social Media",
-    socialMediaDescription: "Voeg uw social media handles toe aan uw menu om uw volgers te vergroten.",
+    socialMediaDescription:
+      "Voeg uw social media handles toe aan uw menu om uw volgers te vergroten.",
     instagramHandlePlaceholder: "Instagram Handle",
     facebookHandlePlaceholder: "Facebook Handle",
     wifiPasswordLabel: "Wifi Wachtwoord",
-    wifiPasswordDescription: "Als u een wifi wachtwoord heeft, voeg het toe aan uw menu om het voor klanten gemakkelijker te maken om te verbinden.",
+    wifiPasswordDescription:
+      "Als u een wifi wachtwoord heeft, voeg het toe aan uw menu om het voor klanten gemakkelijker te maken om te verbinden.",
     wifiPasswordPlaceholder: "Uw wifi wachtwoord",
     restaurantNameLabel: "Restaurantnaam Toevoegen",
     qrCodeEnabledLabel: "Logo in QR-code Opnemen",
@@ -529,11 +578,29 @@ const messages: Resources["common"] = {
     heading: "Facturering",
     description: "Beheer uw factureringsinformatie en abonnementsplan.",
     cancel: "Annuleren",
-    areYouSureYouWantToCancelSubscription: "Weet u zeker dat u uw abonnement wilt annuleren?",
-    sadToSeeYouGo: "We vinden het jammer dat u weggaat :(, als u feedback heeft die ons kan helpen verbeteren, schrijf ons: support@feastqr.com",
+    areYouSureYouWantToCancelSubscription:
+      "Weet u zeker dat u uw abonnement wilt annuleren?",
+    sadToSeeYouGo:
+      "We vinden het jammer dat u weggaat :(, als u feedback heeft die ons kan helpen verbeteren, schrijf ons: support@feastqr.com",
     continue: "Doorgaan",
+    plan: "Plan",
+    trialDaysRemaining: "{{days}}-dagen proefperiode",
+    currentPeriod: "Huidige Periode",
+    nextBillingDate: "Volgende Factuurdatum",
+    startedAt: "Lid Sinds",
+    viewPlans: "Bekijk Plannen",
+    scheduleCancellation: "Plan Annulering",
+    confirmCancellation: "Bevestig Annulering",
+    scheduling: "Plannen...",
+    cancellationNote:
+      "Uw abonnement blijft actief tot het einde van de huidige factureringsperiode.",
+    cancellationScheduled: "Annulering Gepland",
+    cancellationScheduledTitle: "Annulering Gepland",
+    cancellationScheduledMessage:
+      "Uw abonnement staat gepland voor annulering op {{date}}",
     subscriptionPlan: "Abonnementsplan",
-    subscriptionDescription: "Online menu en QR-code voor uw klanten om te scannen.",
+    subscriptionDescription:
+      "Online menu en QR-code voor uw klanten om te scannen.",
     youAreCurrentlyOn: {
       firstPart: "Uw plan: ",
       premium: "premium",
@@ -541,13 +608,16 @@ const messages: Resources["common"] = {
     },
     customerPortal: {
       goTo: "Ga naar uw klantenportaal om uw abonnement te beheren.",
-      description: "Bekijk betalingsgeschiedenis, download facturen en beheer abonnementen en betaalmethoden.",
+      description:
+        "Bekijk betalingsgeschiedenis, download facturen en beheer abonnementen en betaalmethoden.",
       title: "Klantenportaal",
     },
   },
   contactUsCard: {
-    title: "Geef ons uw huidige menu en wij regelen alles—van ontwerp en integratie tot setup.",
-    subtitle: "Ons team staat klaar om u te helpen. Vertrouw op onze Menu QR Creator service.",
+    title:
+      "Geef ons uw huidige menu en wij regelen alles—van ontwerp en integratie tot setup.",
+    subtitle:
+      "Ons team staat klaar om u te helpen. Vertrouw op onze Menu QR Creator service.",
     contactUs: "Neem contact met ons op:",
   },
   affiliates: {
@@ -555,15 +625,31 @@ const messages: Resources["common"] = {
     description: "Beheer uw partnersysteem",
     comingSoon: "Binnenkort beschikbaar!",
   },
+  transactions: {
+    heading: "Transacties",
+    description: "Bekijk uw betalingsgeschiedenis en facturen.",
+    paymentHistory: "Betalingsgeschiedenis",
+    historyDescription: "Al uw betalingen en facturen van Paddle.",
+    date: "Datum",
+    invoice: "Factuur",
+    product: "Product",
+    status: "Status",
+    amount: "Bedrag",
+    noTransactions: "Nog geen transacties",
+    noTransactionsDescription:
+      "Uw betalingsgeschiedenis verschijnt hier na uw eerste aankoop.",
+  },
   notifications: {
     menuNotFound: "Menu niet gevonden",
     subscriptionCancelled: "Abonnement geannuleerd",
-    subscriptionCancelledDescription: "Voel u vrij om ons feedback te geven! support@feastqr.com",
+    subscriptionCancelledDescription:
+      "Voel u vrij om ons feedback te geven! support@feastqr.com",
     somethingWentWrong: "Er is iets misgegaan.",
     tryAgainLater: "Probeer het later opnieuw.",
   },
   footer: {
-    description: "Maak mooie digitale menu's en QR-codes voor uw restaurant. De moderne manier om uw aanbod te presenteren.",
+    description:
+      "Maak mooie digitale menu's en QR-codes voor uw restaurant. De moderne manier om uw aanbod te presenteren.",
     product: "Product",
     aboutUs: "Over ons",
     whatWeDo: "Wat we doen",
@@ -576,6 +662,12 @@ const messages: Resources["common"] = {
     discordCommunity: "Discord community",
     twitterPage: "Twitter pagina",
     ventures: "Miłosz Jankiewicz ventures.",
+  },
+  paymentSuccess: {
+    title: "Betaling geslaagd",
+    message: "Gelukt! Je betaling is voltooid en alles is klaar.",
+    goToDashboard: "Ga naar dashboard",
+    poweredBy: "Powered by",
   },
 };
 

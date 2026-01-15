@@ -24,6 +24,8 @@ export const env = createEnv({
     PADDLE_WEBHOOK_SECRET: z.string().min(1),
     PADDLE_STARTER_PRICE_ID: z.string().default("pri_01kcpkfg5fptwk99e0ee5svacv"),
     PADDLE_PRO_PRICE_ID: z.string().default("pri_01kcpkh2s2es6p919x8s0fbbbs"),
+    PADDLE_STARTER_MONTHLY_PRICE_ID: z.string().optional(),
+    PADDLE_PRO_MONTHLY_PRICE_ID: z.string().optional(),
   },
 
   /**
@@ -41,6 +43,8 @@ export const env = createEnv({
     NEXT_PUBLIC_PADDLE_ENV: z.enum(["sandbox", "production"]).default("sandbox"),
     NEXT_PUBLIC_PADDLE_STARTER_PRICE_ID: z.string().min(1),
     NEXT_PUBLIC_PADDLE_PRO_PRICE_ID: z.string().min(1),
+    NEXT_PUBLIC_PADDLE_STARTER_MONTHLY_PRICE_ID: z.string().optional(),
+    NEXT_PUBLIC_PADDLE_PRO_MONTHLY_PRICE_ID: z.string().optional(),
   },
 
   /**
@@ -61,11 +65,15 @@ export const env = createEnv({
     PADDLE_WEBHOOK_SECRET: process.env.PADDLE_WEBHOOK_SECRET,
     PADDLE_STARTER_PRICE_ID: process.env.PADDLE_STARTER_PRICE_ID,
     PADDLE_PRO_PRICE_ID: process.env.PADDLE_PRO_PRICE_ID,
+    PADDLE_STARTER_MONTHLY_PRICE_ID: process.env.PADDLE_STARTER_MONTHLY_PRICE_ID,
+    PADDLE_PRO_MONTHLY_PRICE_ID: process.env.PADDLE_PRO_MONTHLY_PRICE_ID,
     // Paddle.js (client)
     NEXT_PUBLIC_PADDLE_CLIENT_TOKEN: process.env.NEXT_PUBLIC_PADDLE_CLIENT_TOKEN,
     NEXT_PUBLIC_PADDLE_ENV: process.env.NEXT_PUBLIC_PADDLE_ENV,
     NEXT_PUBLIC_PADDLE_STARTER_PRICE_ID: process.env.NEXT_PUBLIC_PADDLE_STARTER_PRICE_ID,
     NEXT_PUBLIC_PADDLE_PRO_PRICE_ID: process.env.NEXT_PUBLIC_PADDLE_PRO_PRICE_ID,
+    NEXT_PUBLIC_PADDLE_STARTER_MONTHLY_PRICE_ID: process.env.NEXT_PUBLIC_PADDLE_STARTER_MONTHLY_PRICE_ID,
+    NEXT_PUBLIC_PADDLE_PRO_MONTHLY_PRICE_ID: process.env.NEXT_PUBLIC_PADDLE_PRO_MONTHLY_PRICE_ID,
   },
   /**
    * Run `build` or `dev` with `SKIP_ENV_VALIDATION` to skip env validation. This is especially

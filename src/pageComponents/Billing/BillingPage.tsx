@@ -61,11 +61,15 @@ function getStatusBadgeVariant(
 function getPackageName(priceId: string | undefined): string {
   if (!priceId) return "Unknown";
 
-  const starterPriceId = process.env.NEXT_PUBLIC_PADDLE_STARTER_PRICE_ID;
+  const starterYearlyPriceId = process.env.NEXT_PUBLIC_PADDLE_STARTER_PRICE_ID;
   const proPriceId = process.env.NEXT_PUBLIC_PADDLE_PRO_PRICE_ID;
+  const starterMonthlyPriceId =
+    process.env.NEXT_PUBLIC_PADDLE_STARTER_MONTHLY_PRICE_ID;
+  const proMonthlyPriceId = process.env.NEXT_PUBLIC_PADDLE_PRO_MONTHLY_PRICE_ID;
 
-  if (priceId === starterPriceId) return "Starter";
-  if (priceId === proPriceId) return "Pro";
+  if (priceId === starterYearlyPriceId || priceId === starterMonthlyPriceId)
+    return "Starter";
+  if (priceId === proPriceId || priceId === proMonthlyPriceId) return "Pro";
 
   return "Unknown";
 }

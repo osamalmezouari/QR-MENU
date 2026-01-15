@@ -37,21 +37,21 @@ model CategoriesTranslation {
 
 /// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
 model Dishes {
-  id                String              @id @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
-  price             Int
-  pictureUrl        String?             @map("picture_url")
-  menuId            String              @map("menu_id") @db.Uuid
-  categoryId        String?             @map("category_id") @db.Uuid
-  carbohydrates     Int?
-  fats              Int?
-  protein           Int?
-  weight            Int?
-  calories          Int?
-  createdAt         DateTime            @default(now()) @map("created_at") @db.Timestamptz(6)
-  isVisible         Boolean             @default(true) @map("is_visible")
-  dishVariants      DishVariants[]
+  id            String   @id @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  price         Int
+  pictureUrl    String?  @map("picture_url")
+  menuId        String   @map("menu_id") @db.Uuid
+  categoryId    String?  @map("category_id") @db.Uuid
+  carbohydrates Int?
+  fats          Int?
+  protein       Int?
+  weight        Int?
+  calories      Int?
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  isVisible     Boolean  @default(true) @map("is_visible")
+
   menus             Menus               @relation(fields: [menuId], references: [id], onDelete: Cascade, onUpdate: NoAction)
-  dishesTag         DishesTag[]
+  dishIngredients   DishIngredient[]
   dishesTranslation DishesTranslation[]
 
   @@map("dishes")
@@ -59,13 +59,13 @@ model Dishes {
 }
 
 /// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
-model DishesTag {
-  tagName TagType @map("tag_name")
-  dishId  String  @map("dish_id") @db.Uuid
-  dishes  Dishes  @relation(fields: [dishId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+model DishIngredient {
+  ingredientName String @map("ingredient_name")
+  dishId         String @map("dish_id") @db.Uuid
+  dishes         Dishes @relation(fields: [dishId], references: [id], onDelete: Cascade, onUpdate: NoAction)
 
-  @@id([tagName, dishId])
-  @@map("dishes_tag")
+  @@id([ingredientName, dishId])
+  @@map("dish_ingredients")
   @@schema("public")
 }
 
@@ -92,7 +92,6 @@ model Languages {
   categoriesTranslation CategoriesTranslation[]
   dishesTranslation     DishesTranslation[]
   menuLanguages         MenuLanguages[]
-  variantTranslations   VariantTranslations[]
 
   @@map("languages")
   @@schema("public")
@@ -127,15 +126,33 @@ model Menus {
   googleReviewUrl    String?         @map("google_review_url") @db.VarChar
   instagramUrl       String?         @map("instagram_url") @db.VarChar
   logoImageUrl       String?         @map("logo_image_url") @db.VarChar
+  deliveryPrice      Int?            @map("delivery_price")
   createdAt          DateTime?       @default(now()) @map("created_at") @db.Timestamptz(6)
   updatedAt          DateTime?       @default(now()) @map("updated_at") @db.Timestamptz(6)
   categories         Categories[]
   dishes             Dishes[]
   menuLanguages      MenuLanguages[]
+  businessHours      BusinessHours[]
   profiles           Profiles        @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
 
   @@index([slug], map: "idx_menus_slug")
   @@map("menus")
+  @@schema("public")
+}
+
+/// Business hours for each day of the week per restaurant
+model BusinessHours {
+  id        String  @id @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  menuId    String  @map("menu_id") @db.Uuid
+  dayOfWeek Int     @map("day_of_week") // 0=Sunday, 1=Monday, ..., 6=Saturday
+  openTime  String? @map("open_time") @db.VarChar // "09:00" format
+  closeTime String? @map("close_time") @db.VarChar // "22:00" format
+  isClosed  Boolean @default(false) @map("is_closed")
+
+  menus Menus @relation(fields: [menuId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@unique([menuId, dayOfWeek])
+  @@map("business_hours")
   @@schema("public")
 }
 
@@ -151,33 +168,6 @@ model Profiles {
   menus      Menus[]
 
   @@map("profiles")
-  @@schema("public")
-}
-
-/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
-model DishVariants {
-  id                  String                @id @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
-  price               Int?
-  dishId              String                @map("dish_id") @db.Uuid
-  createdAt           DateTime?             @default(now()) @map("created_at") @db.Timestamptz(6)
-  dishes              Dishes                @relation(fields: [dishId], references: [id], onDelete: Cascade, onUpdate: NoAction)
-  variantTranslations VariantTranslations[]
-
-  @@map("dish_variants")
-  @@schema("public")
-}
-
-/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
-model VariantTranslations {
-  languageId    String       @map("language_id") @db.Uuid
-  dishVariantId String       @map("dish_variant_id") @db.Uuid
-  name          String       @db.VarChar
-  description   String?
-  dishVariants  DishVariants @relation(fields: [dishVariantId], references: [id], onDelete: Cascade, onUpdate: NoAction)
-  languages     Languages    @relation(fields: [languageId], references: [id], onDelete: Cascade, onUpdate: NoAction)
-
-  @@id([languageId, dishVariantId])
-  @@map("variant_translations")
   @@schema("public")
 }
 

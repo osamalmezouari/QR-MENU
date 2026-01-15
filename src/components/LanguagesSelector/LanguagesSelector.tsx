@@ -28,20 +28,17 @@ export const MenuLanguagesSelector = ({
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="outline">
-          <div className="flex flex-row items-center gap-2">
-            {selectedMenuLanguage && (
-              <Image
-                alt={selectedMenuLanguage?.languages.isoCode}
-                width={16}
-                height={16}
-                src={selectedMenuLanguage?.languages.flagUrl}
-              />
-            )}
-            {selectedMenuLanguage?.languages.name ||
-              t("menuCreator.changeLanguage")}
-          </div>
-        </Button>
+        <button className="flex h-10 w-10 items-center justify-center rounded-full border border-gray-200 bg-white transition-colors hover:bg-gray-50">
+          {selectedMenuLanguage && (
+            <Image
+              alt={selectedMenuLanguage?.languages.isoCode}
+              width={20}
+              height={20}
+              src={selectedMenuLanguage?.languages.flagUrl}
+              className="rounded-sm"
+            />
+          )}
+        </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent>
         {menuLanguages.map(({ languageId, languages }) => {

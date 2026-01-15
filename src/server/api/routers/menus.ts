@@ -4,7 +4,7 @@ import { z } from "zod";
 import { menuValidationSchema } from "~/components/MenuForm/MenuForm.schema";
 import { addCategoryValidationSchema } from "~/pageComponents/MenuCreator/molecules/CategoryForm/CategoryForm.schema";
 import { addDishValidationSchema } from "~/pageComponents/MenuCreator/molecules/DishForm/DishForm.schema";
-import { dishVariantValidationSchema } from "~/pageComponents/MenuCreator/molecules/VariantForm/VariantForm.schema";
+
 import { socialMediaValidationSchema } from "~/pageComponents/RestaurantDashboard/molecules/SocialMediaHandles/SocialMediaHandles.schema";
 import {
   createTRPCRouter,
@@ -42,19 +42,25 @@ export const POLISH_LANGUAGE_NAME = "Polish";
 
 /**
  * Get the maximum number of restaurants allowed for a subscription price ID
- * Starter: 1 restaurant
- * Pro: 3 restaurants
+ * Starter (monthly or yearly): 1 restaurant
+ * Pro (monthly or yearly): 3 restaurants
  * Business/Custom: Unlimited (999)
  * No subscription: 0 (must subscribe)
  */
 const getMaxMenusForPriceId = (priceId: string | null): number => {
   if (!priceId) return 0; // No subscription = no restaurants
 
-  const starterPriceId = env.PADDLE_STARTER_PRICE_ID;
-  const proPriceId = env.PADDLE_PRO_PRICE_ID;
+  const starterYearlyPriceId = env.PADDLE_STARTER_PRICE_ID;
+  const proYearlyPriceId = env.PADDLE_PRO_PRICE_ID;
+  const starterMonthlyPriceId = env.PADDLE_STARTER_MONTHLY_PRICE_ID;
+  const proMonthlyPriceId = env.PADDLE_PRO_MONTHLY_PRICE_ID;
 
-  if (priceId === starterPriceId) return 1;
-  if (priceId === proPriceId) return 3;
+  // Starter plans (monthly or yearly) = 1 restaurant
+  if (priceId === starterYearlyPriceId || priceId === starterMonthlyPriceId)
+    return 1;
+
+  // Pro plans (monthly or yearly) = 3 restaurants
+  if (priceId === proYearlyPriceId || priceId === proMonthlyPriceId) return 3;
 
   // Any other price ID is considered Business/Custom (unlimited)
   return 999;
@@ -128,6 +134,18 @@ const getFullMenu = async (slug: string, db: PrismaClient) =>
       facebookUrl: true,
       googleReviewUrl: true,
       instagramUrl: true,
+      deliveryPrice: true,
+      businessHours: {
+        select: {
+          dayOfWeek: true,
+          openTime: true,
+          closeTime: true,
+          isClosed: true,
+        },
+        orderBy: {
+          dayOfWeek: "asc",
+        },
+      },
       dishes: {
         select: {
           id: true,
@@ -146,24 +164,12 @@ const getFullMenu = async (slug: string, db: PrismaClient) =>
           protein: true,
           calories: true,
           isVisible: true,
-          dishesTag: {
+          dishIngredients: {
             select: {
-              tagName: true,
+              ingredientName: true,
             },
           },
-          dishVariants: {
-            select: {
-              id: true,
-              price: true,
-              variantTranslations: {
-                select: {
-                  name: true,
-                  description: true,
-                  languageId: true,
-                },
-              },
-            },
-          },
+
           pictureUrl: true,
         },
       },
@@ -395,6 +401,77 @@ export const menusRouter = createTRPCRouter({
         },
       });
     }),
+  upsertBusinessHours: privateProcedure
+    .input(
+      z.object({
+        menuId: z.string(),
+        hours: z.array(
+          z.object({
+            dayOfWeek: z.number().min(0).max(6),
+            openTime: z.string().nullable(),
+            closeTime: z.string().nullable(),
+            isClosed: z.boolean(),
+          }),
+        ),
+      }),
+    )
+    .mutation(async ({ ctx, input }) => {
+      // Verify user owns this menu
+      const menu = await ctx.db.menus.findFirst({
+        where: { id: input.menuId, userId: ctx.user.id },
+      });
+
+      if (!menu) {
+        throw new TRPCError({
+          code: "NOT_FOUND",
+          message: "Menu not found",
+        });
+      }
+
+      // Upsert each day's hours
+      const upsertPromises = input.hours.map((hour) =>
+        ctx.db.businessHours.upsert({
+          where: {
+            menuId_dayOfWeek: {
+              menuId: input.menuId,
+              dayOfWeek: hour.dayOfWeek,
+            },
+          },
+          create: {
+            menuId: input.menuId,
+            dayOfWeek: hour.dayOfWeek,
+            openTime: hour.openTime,
+            closeTime: hour.closeTime,
+            isClosed: hour.isClosed,
+          },
+          update: {
+            openTime: hour.openTime,
+            closeTime: hour.closeTime,
+            isClosed: hour.isClosed,
+          },
+        }),
+      );
+
+      return Promise.all(upsertPromises);
+    }),
+  updateDeliveryPrice: privateProcedure
+    .input(
+      z.object({
+        menuId: z.string(),
+        deliveryPrice: z.number().nullable(),
+      }),
+    )
+    .mutation(({ ctx, input }) => {
+      return ctx.db.menus.update({
+        where: {
+          id: input.menuId,
+          userId: ctx.user.id,
+        },
+        data: {
+          deliveryPrice: input.deliveryPrice,
+        },
+      });
+    }),
   updateMenuBackgroundImg: privateProcedure
     .input(
       z.object({
@@ -518,7 +595,7 @@ export const menusRouter = createTRPCRouter({
           },
         },
         create: {
-          price: input.price * 100,
+          price: input.price,
           menuId: input.menuId,
           categoryId: input.categoryId || null,
           isVisible: input.isVisible,
@@ -535,29 +612,29 @@ export const menusRouter = createTRPCRouter({
           fats: input.fats ?? null,
           protein: input.proteins ?? null,
           calories: input.calories ?? null,
-          dishesTag: {
+          dishIngredients: {
             createMany: {
-              data: input.tags.map((tag) => ({
-                tagName: tag,
+              data: input.ingredients.map((ingredient) => ({
+                ingredientName: ingredient,
               })),
             },
           },
         },
         update: {
           categoryId: input.categoryId || null,
-          price: input.price * 100,
+          price: input.price,
           isVisible: input.isVisible,
           carbohydrates: input.carbohydrates ?? null,
           fats: input.fats ?? null,
           protein: input.proteins ?? null,
           calories: input.calories ?? null,
-          dishesTag: {
+          dishIngredients: {
             deleteMany: {
               dishId: input.id,
             },
             createMany: {
-              data: input.tags.map((tag) => ({
-                tagName: tag,
+              data: input.ingredients.map((ingredient) => ({
+                ingredientName: ingredient,
               })),
             },
           },
@@ -621,48 +698,7 @@ export const menusRouter = createTRPCRouter({
         },
       });
     }),
-  upsertDishVariant: privateProcedure
-    .input(dishVariantValidationSchema.extend({ dishId: z.string() }))
-    .mutation(({ ctx, input }) => {
-      return ctx.db.dishVariants.upsert({
-        where: {
-          id: input.id || "00000000-0000-0000-0000-000000000000",
-          dishes: {
-            menus: {
-              userId: ctx.user.id,
-            },
-          },
-        },
-        create: {
-          price: input.price ? input.price * 100 : null,
-          variantTranslations: {
-            createMany: {
-              data: input.translatedVariant.map((translation) => ({
-                languageId: translation.languageId,
-                name: translation.name,
-                description: translation.description,
-              })),
-            },
-          },
-          dishId: input.dishId,
-        },
-        update: {
-          price: input.price ? input.price * 100 : null,
-          variantTranslations: {
-            deleteMany: {
-              dishVariantId: input.id,
-            },
-            createMany: {
-              data: input.translatedVariant.map((translation) => ({
-                languageId: translation.languageId,
-                name: translation.name,
-                description: translation.description,
-              })),
-            },
-          },
-        },
-      });
-    }),
+
   upsertCategory: privateProcedure
     .input(addCategoryValidationSchema.extend({ menuId: z.string() }))
     .mutation(({ ctx, input }) => {
@@ -745,20 +781,7 @@ export const menusRouter = createTRPCRouter({
         },
       });
     }),
-  deleteVariant: privateProcedure
-    .input(z.object({ variantId: z.string() }))
-    .mutation(({ ctx, input }) => {
-      return ctx.db.dishVariants.delete({
-        where: {
-          id: input.variantId,
-          dishes: {
-            menus: {
-              userId: ctx.user.id,
-            },
-          },
-        },
-      });
-    }),
+
   deleteMenu: privateProcedure
     .input(z.object({ menuId: z.string() }))
     .mutation(({ ctx, input }) => {

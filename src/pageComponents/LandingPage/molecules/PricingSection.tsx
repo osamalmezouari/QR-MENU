@@ -39,12 +39,14 @@ function useIsAuthenticated() {
 // Pricing button component that handles checkout
 function PricingButton({
   packageType,
+  billingPeriod,
   isAuthenticated,
   buttonText,
   buttonStyle,
   isBusiness,
 }: {
   packageType: "starter" | "pro";
+  billingPeriod: "monthly" | "yearly";
   isAuthenticated: boolean | null;
   buttonText: string;
   buttonStyle: string;
@@ -63,6 +65,7 @@ function PricingButton({
     if (!isAuthenticated) {
       // Store the desired package in sessionStorage for after login
       sessionStorage.setItem("pendingCheckout", packageType);
+      sessionStorage.setItem("pendingBillingPeriod", billingPeriod);
       router.push("/login");
       return;
     }
@@ -71,7 +74,7 @@ function PricingButton({
     try {
       // Open Paddle.js overlay checkout
       openPaddleCheckout({
-        priceId: getPaddlePriceId(packageType),
+        priceId: getPaddlePriceId(packageType, billingPeriod),
         userId: user?.id || "",
         userEmail: user?.email || undefined,
         successUrl: `${window.location.origin}/payment-success`,
@@ -137,17 +140,71 @@ function PricingButton({
   );
 }
 
+// Billing period toggle component
+function BillingToggle({
+  isYearly,
+  setIsYearly,
+}: {
+  isYearly: boolean;
+  setIsYearly: (value: boolean) => void;
+}) {
+  const { t } = useTranslation();
+
+  return (
+    <div className="mb-12 flex items-center justify-center gap-4">
+      <span
+        className={`text-sm font-semibold transition-colors ${
+          !isYearly ? "text-[#1C1C1C]" : "text-[#696969]"
+        }`}
+      >
+        {t("landingPage.newPricing.monthly")}
+      </span>
+      <button
+        onClick={() => setIsYearly(!isYearly)}
+        className={`relative h-8 w-14 rounded-full transition-colors ${
+          isYearly ? "bg-[#FF811A]" : "bg-gray-300"
+        }`}
+      >
+        <span
+          className={`absolute top-1 h-6 w-6 rounded-full bg-white shadow-md transition-transform ${
+            isYearly ? "left-7" : "left-1"
+          }`}
+        />
+      </button>
+      <span
+        className={`text-sm font-semibold transition-colors ${
+          isYearly ? "text-[#1C1C1C]" : "text-[#696969]"
+        }`}
+      >
+        {t("landingPage.newPricing.yearly")}
+      </span>
+      {isYearly && (
+        <span className="rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-700">
+          {t("landingPage.newPricing.savePercent")}
+        </span>
+      )}
+    </div>
+  );
+}
+
 export function PricingSection() {
   const { t } = useTranslation();
   const isAuthenticated = useIsAuthenticated();
+  const [isYearly, setIsYearly] = useState(true);
 
-  const pricingOptions = [
+  const getPricingOptions = (yearly: boolean) => [
     {
       name: t("landingPage.newPricing.starter.name"),
       subtitle: t("landingPage.newPricing.starter.subtitle"),
-      originalPrice: t("landingPage.newPricing.starter.originalPrice"),
-      price: t("landingPage.newPricing.starter.price"),
-      period: t("landingPage.newPricing.starter.period"),
+      originalPrice: yearly
+        ? t("landingPage.newPricing.starter.originalPrice")
+        : "",
+      price: yearly
+        ? t("landingPage.newPricing.starter.price")
+        : t("landingPage.newPricing.starter.monthlyPrice"),
+      period: yearly
+        ? t("landingPage.newPricing.starter.period")
+        : t("landingPage.newPricing.perMonth"),
       description: t("landingPage.newPricing.starter.description"),
       features: [
         t("landingPage.newPricing.starter.feature1"),
@@ -161,16 +218,22 @@ export function PricingSection() {
       featured: false,
       buttonText: t("landingPage.newPricing.starter.buttonText"),
       buttonStyle: "outline",
-      discount: "30%",
+      discount: yearly ? "30%" : "",
       packageType: "starter" as const,
       isBusiness: false,
     },
     {
       name: t("landingPage.newPricing.pro.name"),
       subtitle: t("landingPage.newPricing.pro.subtitle"),
-      originalPrice: t("landingPage.newPricing.pro.originalPrice"),
-      price: t("landingPage.newPricing.pro.price"),
-      period: t("landingPage.newPricing.pro.period"),
+      originalPrice: yearly
+        ? t("landingPage.newPricing.pro.originalPrice")
+        : "",
+      price: yearly
+        ? t("landingPage.newPricing.pro.price")
+        : t("landingPage.newPricing.pro.monthlyPrice"),
+      period: yearly
+        ? t("landingPage.newPricing.pro.period")
+        : t("landingPage.newPricing.perMonth"),
       description: t("landingPage.newPricing.pro.description"),
       features: [
         t("landingPage.newPricing.pro.feature1"),
@@ -184,7 +247,7 @@ export function PricingSection() {
       featured: true,
       buttonText: t("landingPage.newPricing.pro.buttonText"),
       buttonStyle: "primary",
-      discount: "30%",
+      discount: yearly ? "30%" : "",
       packageType: "pro" as const,
       isBusiness: false,
     },
@@ -213,6 +276,8 @@ export function PricingSection() {
     },
   ];
 
+  const pricingOptions = getPricingOptions(isYearly);
+
   return (
     <section
       id="pricing"
@@ -240,6 +305,11 @@ export function PricingSection() {
             </p>
           </ScrollAnimate>
         </div>
+
+        {/* Billing Toggle */}
+        <ScrollAnimate variant="fade-up" delay={250}>
+          <BillingToggle isYearly={isYearly} setIsYearly={setIsYearly} />
+        </ScrollAnimate>
 
         {/* Pricing Cards */}
         <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-3">
@@ -274,9 +344,11 @@ export function PricingSection() {
                   {/* Price */}
                   <div className="mt-6">
                     <div className="flex items-baseline gap-2">
-                      <span className="text-lg text-[#696969] line-through">
-                        {option.originalPrice}
-                      </span>
+                      {option.originalPrice && (
+                        <span className="text-lg text-[#696969] line-through">
+                          {option.originalPrice}
+                        </span>
+                      )}
                       <span className="font-fraunces text-5xl text-[#1C1C1C]">
                         {option.price}
                       </span>
@@ -309,6 +381,7 @@ export function PricingSection() {
                   {/* CTA Button */}
                   <PricingButton
                     packageType={option.packageType}
+                    billingPeriod={isYearly ? "yearly" : "monthly"}
                     isAuthenticated={isAuthenticated}
                     buttonText={option.buttonText}
                     buttonStyle={option.buttonStyle}

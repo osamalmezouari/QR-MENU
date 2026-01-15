@@ -21,11 +21,6 @@ import { useRef, useState } from "react";
 import { getDefaultLanguage } from "~/utils/getDefaultLanguage";
 import { MenuLanguagesSelector } from "~/components/LanguagesSelector/LanguagesSelector";
 import { useTranslation } from "react-i18next";
-import { type TagType } from "@prisma/client";
-import {
-  AddVariantButton,
-  EditVariantButton,
-} from "./molecules/VariantsCreatorButton/VariantsCreatorButton";
 import {
   Accordion,
   AccordionContent,
@@ -33,7 +28,6 @@ import {
   AccordionTrigger,
 } from "~/components/ui/accordion";
 import { Switch } from "~/components/ui/switch";
-import { DeleteVariantButton } from "./molecules/DeleteVariantButton/DeleteVariantButton";
 import { type AddDishFormValues } from "./molecules/DishForm/DishForm.schema";
 import { useHandleFetchError } from "~/shared/hooks/useHandleFetchError";
 import { redirect } from "next/navigation";
@@ -184,15 +178,16 @@ export const MenuCreatorPage = ({
                 <DishItem
                   key={dish.id}
                   {...dish}
-                  categoryId={dish.categories?.id}
-                  tags={dish.dishesTag.map((val) => val.tagName)}
+                  categoryId={dish.categoryId ?? undefined}
+                  ingredients={dish.dishIngredients.map(
+                    (val) => val.ingredientName,
+                  )}
                   translatedDishData={dish.dishesTranslation.map(
                     ({ description: dishDescription, ...rest }) => ({
                       ...rest,
                       description: dishDescription || "",
                     }),
                   )}
-                  variants={dish.translatedDishVariants}
                   menuLanguages={data.menuLanguages.map((val) => ({
                     languageId: val.languageId,
                     name: val.languages.name,
@@ -219,12 +214,11 @@ const DishItem = ({
   pictureUrl,
   categoryId,
   translatedDishData,
-  tags,
+  ingredients,
   calories,
   carbohydrates,
   fats,
   protein,
-  variants,
   menuLanguages,
   currencySymbol,
   isVisible,
@@ -236,22 +230,11 @@ const DishItem = ({
   pictureUrl: string | null;
   categoryId?: string;
   translatedDishData: AddDishFormValues["translatedDishData"];
-  tags: TagType[];
+  ingredients: string[];
   calories: number | null;
   carbohydrates: number | null;
   fats: number | null;
   protein: number | null;
-  variants: {
-    variantTranslations: {
-      name: string;
-      description: string | null;
-      languageId: string;
-    }[];
-    id: string;
-    name: string;
-    description: string | null;
-    price: number | null;
-  }[];
   menuLanguages: {
     languageId: string;
     name: string;
@@ -285,7 +268,7 @@ const DishItem = ({
                 <p className="text-xl font-medium">{name}</p>
               </div>
               <p className="text-sm ">
-                {price / 100} {currencySymbol}
+                {price} {currencySymbol}
               </p>
 
               <p className="text-xs text-muted-foreground">{description}</p>
@@ -299,21 +282,14 @@ const DishItem = ({
           <div className="flex flex-col gap-4 ">
             <div className="flex flex-row items-center gap-3">
               <DishVisibilitySwitch dishId={id} isVisible={isVisible} />
-              <AddVariantButton
-                buttonProps={{
-                  variant: "outline",
-                  className: "whitespace-nowrap",
-                }}
-                dishId={id}
-              />
               <EditDishButton
                 defaultValues={{
-                  price: price / 100,
+                  price: price,
                   id,
                   categoryId,
                   translatedDishData,
                   imageUrl: pictureUrl,
-                  tags: tags,
+                  ingredients: ingredients,
                   calories: calories ?? undefined,
                   carbohydrates: carbohydrates ?? undefined,
                   fats: fats ?? undefined,
@@ -325,69 +301,6 @@ const DishItem = ({
             </div>
           </div>
         </div>
-        {variants.length > 0 && (
-          <AccordionItem value="item-1" className="border-b-0">
-            <AccordionTrigger>
-              <p className="whitespace-nowrap text-center">
-                {t("menuCreator.variants")}
-                {variants.some(
-                  (val) =>
-                    menuLanguages.length !== val.variantTranslations.length,
-                ) && (
-                  <span className="ml-2 text-center text-xs text-red-500">
-                    {t("menuCreator.variantsNotTranslated")}
-                  </span>
-                )}
-              </p>
-            </AccordionTrigger>
-            <AccordionContent className="border-b-0">
-              {variants.map((variant) => (
-                <div
-                  className="flex w-full flex-row items-center gap-4 "
-                  key={variant.id}
-                >
-                  <div className="flex w-full flex-col py-2">
-                    <div className="flex flex-row items-center gap-2">
-                      <p className="text-lg font-medium">{variant.name}</p>
-                      {variant.price && (
-                        <p className=" text-sm">
-                          {variant.price / 100} {currencySymbol}
-                        </p>
-                      )}
-                    </div>
-
-                    <p className="text-xs text-muted-foreground">
-                      {variant.description}
-                    </p>
-                    {menuLanguages.length !==
-                      variant.variantTranslations.length && (
-                      <p className="text-xs text-red-500">
-                        {t("menuCreator.variantNotTranslated")}
-                      </p>
-                    )}
-                  </div>
-                  <EditVariantButton
-                    defaultValues={{
-                      id: variant.id,
-                      price: variant.price ? variant.price / 100 : undefined,
-                      translatedVariant: variant.variantTranslations.map(
-                        (val) => ({
-                          ...val,
-                          description: val.description ?? "",
-                        }),
-                      ),
-                    }}
-                    dishId={id}
-                  />
-                  <DeleteVariantButton
-                    variantName={variant.name}
-                    id={variant.id}
-                  />
-                </div>
-              ))}
-            </AccordionContent>
-          </AccordionItem>
-        )}
       </Accordion>
     </>
   );
@@ -401,9 +314,25 @@ const CategoryVisibilitySwitch = ({
   isVisible: boolean;
 }) => {
   const utils = api.useContext();
+  const { toast } = useToast();
+  const { t } = useTranslation();
   const { mutate } = api.menus.toggleCategoryVisibility.useMutation({
-    onSuccess: () => {
+    onSuccess: (_, variables) => {
       void utils.menus.getMenuBySlug.invalidate();
+      toast({
+        title: variables.isVisible
+          ? t("menuCreator.categoryShown", "Category is now visible")
+          : t("menuCreator.categoryHidden", "Category is now hidden"),
+        description: variables.isVisible
+          ? t(
+              "menuCreator.categoryShownDesc",
+              "Customers can see this category and its dishes.",
+            )
+          : t(
+              "menuCreator.categoryHiddenDesc",
+              "This category and its dishes are hidden from customers.",
+            ),
+      });
     },
   });
 
@@ -425,9 +354,25 @@ const DishVisibilitySwitch = ({
   isVisible: boolean;
 }) => {
   const utils = api.useContext();
+  const { toast } = useToast();
+  const { t } = useTranslation();
   const { mutate } = api.menus.toggleDishVisibility.useMutation({
-    onSuccess: () => {
+    onSuccess: (_, variables) => {
       void utils.menus.getMenuBySlug.invalidate();
+      toast({
+        title: variables.isVisible
+          ? t("menuCreator.dishShown", "Dish is now visible")
+          : t("menuCreator.dishHidden", "Dish is now hidden"),
+        description: variables.isVisible
+          ? t(
+              "menuCreator.dishShownDesc",
+              "Customers can see this dish on the menu.",
+            )
+          : t(
+              "menuCreator.dishHiddenDesc",
+              "This dish is hidden from customers.",
+            ),
+      });
     },
   });
 

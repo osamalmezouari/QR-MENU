@@ -133,7 +133,9 @@ const messages: Resources["common"] = {
     weight: "Gewicht (g)",
     macronutrientsDescription:
       "Deze velden zijn optioneel. Uw klanten zullen het waarderen!",
-    tagsLabel: "Tags",
+    ingredientsLabel: "Ingrediënten",
+    ingredientsPlaceholder: "Typ om ingrediënten toe te voegen...",
+    addIngredient: "Toevoegen",
     isVisible: "Visible on menu",
   },
   menuForm: {
@@ -189,6 +191,7 @@ const messages: Resources["common"] = {
     restaurant: "Restaurant",
     QRMenu: "QR Menu",
     edit: "Bewerken",
+    restaurantMenu: "Restaurant Menu",
   },
   restaurantDashboard: {
     menuNotFound: "Menu Niet Gevonden",
@@ -671,6 +674,11 @@ const messages: Resources["common"] = {
     message: "Gelukt! Je betaling is voltooid en alles is klaar.",
     goToDashboard: "Ga naar dashboard",
     poweredBy: "Powered by",
+  },
+  restaurantProfile: {
+    allCategories: "Alle Categorieën",
+    noDishes: "Geen gerechten beschikbaar in deze categorie.",
+    welcomeMessage: "Welkom in ons restaurant! Ontdek ons heerlijke menu.",
   },
 };
 

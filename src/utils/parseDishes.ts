@@ -79,44 +79,5 @@ export const parseDishes = <T extends FullMenuOutput>(
     };
   });
 
-  const dishesWithTranslatedVariants = selectedLanguageDishes.map(
-    (category) => {
-      const dishes = category.dishes.map((dish) => {
-        const dishVariants = dish.dishVariants.map((variant) => {
-          const selectedVariantTranslation = variant.variantTranslations.find(
-            (translation) => translation.languageId === selectedLanguage,
-          );
-
-          const backupTranslation = variant.variantTranslations?.[0] ?? {
-            name: "-",
-            description: null,
-          };
-
-          if (!selectedVariantTranslation)
-            return {
-              ...variant,
-              name: backupTranslation.name,
-              description: backupTranslation.description,
-            };
-
-          return {
-            ...variant,
-            ...selectedVariantTranslation,
-          };
-        });
-
-        return {
-          ...dish,
-          translatedDishVariants: dishVariants,
-        };
-      });
-
-      return {
-        category: category.category,
-        dishes,
-      };
-    },
-  );
-
-  return dishesWithTranslatedVariants;
+  return selectedLanguageDishes;
 };

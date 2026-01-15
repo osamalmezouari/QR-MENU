@@ -127,7 +127,9 @@ const messages = {
     carbs: "Węglowodany (g)",
     fat: "Tłuszcze (g)",
     weight: "Waga (g)",
-    tagsLabel: "Tagi",
+    ingredientsLabel: "Składniki",
+    ingredientsPlaceholder: "Wpisz, aby dodać składniki...",
+    addIngredient: "Dodaj",
     macronutrientsDescription: `Pola opcjonalne. Wypełnij je, jeśli chcesz, aby dane o kaloriach i makroskładnikach były widoczne dla klientów.`,
     isVisible: "Widoczne na menu",
   },
@@ -184,6 +186,7 @@ const messages = {
     restaurant: "Restauracja",
     QRMenu: "QR Menu",
     edit: "Edytuj",
+    restaurantMenu: "Menu Restauracji",
   },
   restaurantDashboard: {
     menuNotFound: "Nie znaleziono menu",
@@ -195,8 +198,8 @@ const messages = {
     availableLanguages: "Dostępne języki menu:",
     yourQRCode: "Twój kod QR",
     menuPreview: "Podgląd menu",
-    menuPublished: "opublikowana",
-    menuNotPublished: "nie opublikowana",
+    menuPublished: "Opublikowana",
+    menuNotPublished: "Nie opublikowana",
     defaultLanguage: "Domyślny język menu",
     upgradeAccount: "Zasubskrybuj aby aktywować menu",
     menuUnpublishedNotification: "Menu zostało dezaktywowane",
@@ -205,6 +208,17 @@ const messages = {
     menuPublishedNotification: "Menu zostało opublikowane",
     menuPublishedNotificationDescription:
       "Twoje menu zostało opublikowane. Użytkownicy będą mogli zobaczyć Twoje menu.",
+    // New keys
+    viewQRCode: "Zobacz kod QR",
+    scanQRCode: "Zeskanuj ten kod QR, aby zobaczyć menu",
+    linkCopied: "Link skopiowany!",
+    linkCopiedDesc: "URL menu skopiowany do schowka",
+    copyLink: "Kopiuj link",
+    qrDownloaded: "QR pobrany!",
+    qrDownloadedDesc: "Kod QR zapisany jako PNG",
+    downloadQR: "Pobierz kod QR",
+    viewLiveMenu: "Zobacz swoje menu na żywo",
+    editDishes: "Edytuj dania i kategorie",
   },
   languageToggle: {
     toggleLanguage: "Zmień język",
@@ -369,11 +383,16 @@ const messages = {
       mostPopular: "Najpopularniejszy",
       paymentNote:
         "Płatność przelewem bankowym. Uzyskaj natychmiastowy dostęp do konta z elastycznymi 24-godzinnymi warunkami płatności.",
+      monthly: "Miesięcznie",
+      yearly: "Rocznie",
+      perMonth: "/mies.",
+      savePercent: "Oszczędź 30%",
       starter: {
         name: "Starter",
         subtitle: "1 Restauracja",
         originalPrice: "396 zł",
         price: "276 zł",
+        monthlyPrice: "33 zł",
         period: "/rok",
         description: "Idealny dla restauracji jednolokalowych",
         feature1: "Zarządzaj 1 restauracją",
@@ -390,6 +409,7 @@ const messages = {
         subtitle: "Do 3 Restauracji",
         originalPrice: "1084 zł",
         price: "760 zł",
+        monthlyPrice: "90 zł",
         period: "/rok",
         description: "Najlepszy dla rozwijających się grup restauracyjnych",
         feature1: "Zarządzaj do 3 restauracji",
@@ -673,6 +693,12 @@ const messages = {
       "Sukces! Twoja płatność została zakończona i wszystko jest gotowe.",
     goToDashboard: "Przejdź do panelu",
     poweredBy: "Zasilane przez",
+  },
+  restaurantProfile: {
+    allCategories: "Wszystkie Kategorie",
+    noDishes: "Brak dań w tej kategorii.",
+    welcomeMessage:
+      "Witamy w naszej restauracji! Zapraszamy do zapoznania się z naszym menu.",
   },
 };
 

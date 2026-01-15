@@ -1,4 +1,3 @@
-import { TagType } from "@prisma/client";
 import { z } from "zod";
 import { type ZodReturnType } from "~/utils";
 import { SUPPORTED_IMAGE_FORMATS } from "~/utils/images";
@@ -21,13 +20,7 @@ export const addDishValidationSchema = z.object({
   fats: z.coerce.number().optional(),
   carbohydrates: z.coerce.number().optional(),
   isVisible: z.boolean().default(true),
-  tags: z.array(
-    z
-      .string()
-      .refine((val): val is TagType =>
-        Object.values(TagType).includes(val as TagType),
-      ),
-  ),
+  ingredients: z.array(z.string()),
 });
 
 export const addDishValidationSchemaWithImage = addDishValidationSchema.extend({

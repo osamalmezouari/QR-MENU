@@ -127,7 +127,9 @@ const messages: Resources["common"] = {
     fat: "الدهون (غ)",
     weight: "الوزن (غ)",
     macronutrientsDescription: "هذه الحقول اختيارية. سيقدرها عملاؤك!",
-    tagsLabel: "الوسوم",
+    ingredientsLabel: "المكونات",
+    ingredientsPlaceholder: "اكتب لإضافة المكونات...",
+    addIngredient: "إضافة",
     isVisible: "Visible on menu",
   },
   menuForm: {
@@ -182,6 +184,7 @@ const messages: Resources["common"] = {
     restaurant: "المطعم",
     QRMenu: "قائمة QR",
     edit: "تحرير",
+    restaurantMenu: "قائمة المطعم",
   },
   restaurantDashboard: {
     menuNotFound: "لم يتم العثور على القائمة",
@@ -204,6 +207,16 @@ const messages: Resources["common"] = {
     menuPublishedNotification: "تم نشر القائمة",
     menuPublishedNotificationDescription:
       "تم نشر قائمتك. سيتمكن المستخدمون من رؤية قائمتك.",
+    viewQRCode: "عرض رمز QR",
+    scanQRCode: "امسح رمز QR لعرض القائمة",
+    linkCopied: "تم نسخ الرابط!",
+    linkCopiedDesc: "تم نسخ رابط القائمة إلى الحافظة",
+    copyLink: "نسخ الرابط",
+    qrDownloaded: "تم تحميل QR!",
+    qrDownloadedDesc: "تم حفظ رمز QR كصورة PNG",
+    downloadQR: "تحميل رمز QR",
+    viewLiveMenu: "عرض القائمة المباشرة",
+    editDishes: "تعديل الأطباق والفئات",
   },
   languageToggle: {
     toggleLanguage: "تغيير اللغة",
@@ -660,6 +673,11 @@ const messages: Resources["common"] = {
     message: "تهانينا! تمت عملية الدفع بنجاح وأصبح كل شيء جاهزاً.",
     goToDashboard: "الذهاب إلى لوحة التحكم",
     poweredBy: "مدعوم من",
+  },
+  restaurantProfile: {
+    allCategories: "جميع الفئات",
+    noDishes: "لا توجد أطباق في هذه الفئة.",
+    welcomeMessage: "مرحباً بكم في مطعمنا! استكشفوا قائمتنا الشهية.",
   },
 };
 

@@ -134,7 +134,9 @@ const messages: Resources["common"] = {
     weight: "Βάρος (g)",
     macronutrientsDescription:
       "Αυτά τα πεδία είναι προαιρετικά. Οι πελάτες σας θα το εκτιμήσουν!",
-    tagsLabel: "Ετικέτες",
+    ingredientsLabel: "Συστατικά",
+    ingredientsPlaceholder: "Πληκτρολογήστε για να προσθέσετε συστατικά...",
+    addIngredient: "Προσθήκη",
     isVisible: "Visible on menu",
   },
   menuForm: {
@@ -190,6 +192,7 @@ const messages: Resources["common"] = {
     restaurant: "Εστιατόριο",
     QRMenu: "QR Μενού",
     edit: "Επεξεργασία",
+    restaurantMenu: "Μενού Εστιατορίου",
   },
   restaurantDashboard: {
     menuNotFound: "Το μενού δεν βρέθηκε",
@@ -680,6 +683,12 @@ const messages: Resources["common"] = {
     message: "Επιτυχία! Η πληρωμή σας ολοκληρώθηκε και είστε έτοιμοι.",
     goToDashboard: "Μετάβαση στο πίνακα ελέγχου",
     poweredBy: "Με την υποστήριξη",
+  },
+  restaurantProfile: {
+    allCategories: "Όλες οι Κατηγορίες",
+    noDishes: "Δεν υπάρχουν διαθέσιμα πιάτα σε αυτή την κατηγορία.",
+    welcomeMessage:
+      "Καλώς ήρθατε στο εστιατόριό μας! Εξερευνήστε το νόστιμο μενού μας.",
   },
 };
 

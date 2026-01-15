@@ -92,8 +92,19 @@ export function openPaddleCheckout(options: {
   });
 }
 
-// Get price ID for package type
-export function getPaddlePriceId(packageType: "starter" | "pro"): string {
+// Get price ID for package type and billing period
+export function getPaddlePriceId(
+  packageType: "starter" | "pro",
+  billingPeriod: "monthly" | "yearly" = "yearly",
+): string {
+  if (billingPeriod === "monthly") {
+    if (packageType === "starter") {
+      return process.env.NEXT_PUBLIC_PADDLE_STARTER_MONTHLY_PRICE_ID || "";
+    }
+    return process.env.NEXT_PUBLIC_PADDLE_PRO_MONTHLY_PRICE_ID || "";
+  }
+
+  // Yearly (default)
   if (packageType === "starter") {
     return process.env.NEXT_PUBLIC_PADDLE_STARTER_PRICE_ID || "";
   }

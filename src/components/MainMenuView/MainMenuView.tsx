@@ -6,14 +6,10 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { getDefaultLanguage } from "~/utils/getDefaultLanguage";
 import { type FullMenuOutput, parseDishes } from "~/utils/parseDishes";
 import { useTranslation } from "react-i18next";
-import {
-  getCategoryTranslations,
-  getDishVariantsTranslated,
-} from "~/utils/categoriesUtils";
+import { getCategoryTranslations } from "~/utils/categoriesUtils";
 import { useInView } from "react-intersection-observer";
 import { cn } from "~/utils/cn";
 import { Badge } from "../ui/badge";
-import { tagsTranslations } from "~/utils/tags";
 import { notEmpty } from "~/utils/utils";
 import { assert } from "~/utils/assert";
 
@@ -48,13 +44,21 @@ export const MainMenuView = ({ menu }: { menu: FullMenuOutput }) => {
             />
           )}
         </div>
-        <div className="flex w-full flex-row items-center justify-between px-4">
-          <div>
-            <h1 className="text-2xl font-bold md:text-4xl">{menu.name}</h1>
-            <p className="md:text-regular text-sm text-slate-400">
-              {menu?.address}, {menu.city}
-            </p>
-          </div>
+        <div className="flex w-full flex-col items-center justify-center px-4 text-center">
+          {menu.logoImageUrl && (
+            <div className="relative mx-auto mb-2 h-20 w-20 overflow-hidden rounded-full shadow-md">
+              <Image
+                src={menu.logoImageUrl}
+                fill
+                alt="Restaurant logo"
+                className="object-cover"
+              />
+            </div>
+          )}
+          <h1 className="text-2xl font-bold md:text-4xl">{menu.name}</h1>
+          <p className="text-sm text-slate-400">
+            {menu?.address}, {menu.city}
+          </p>
         </div>
         <div className="sticky top-0 flex w-full flex-row items-center justify-between ">
           <CategoriesNavigation
@@ -111,9 +115,9 @@ export const MainMenuView = ({ menu }: { menu: FullMenuOutput }) => {
                               <p className="pt-1 text-sm text-slate-500">
                                 {dish.description}
                               </p>
-                              <Tags
-                                tags={dish.dishesTag.map(({ tagName }) =>
-                                  t(tagsTranslations[tagName]),
+                              <Ingredients
+                                ingredients={dish.dishIngredients.map(
+                                  ({ ingredientName }) => ingredientName,
                                 )}
                               />
                             </div>
@@ -128,24 +132,6 @@ export const MainMenuView = ({ menu }: { menu: FullMenuOutput }) => {
                             )}
                           </div>
                           <div className="w-full">
-                            <div className="relative flex w-full flex-col gap-3">
-                              {getDishVariantsTranslated({
-                                dishVariants: dish.dishVariants,
-                                languageId:
-                                  selectedLanguage ||
-                                  defaultLanguage.languageId,
-                              }).map((variant) => {
-                                return (
-                                  <VariantCard
-                                    key={variant.id}
-                                    name={variant.name || ""}
-                                    price={variant.price}
-                                    description={variant.description || ""}
-                                    currencySymbol={menu.currencySymbol}
-                                  />
-                                );
-                              })}
-                            </div>
                             <hr className="w-full" />
                           </div>
                         </li>
@@ -162,12 +148,12 @@ export const MainMenuView = ({ menu }: { menu: FullMenuOutput }) => {
   );
 };
 
-const Tags = ({ tags }: { tags: string[] }) => {
+const Ingredients = ({ ingredients }: { ingredients: string[] }) => {
   return (
     <div className="flex flex-row flex-wrap gap-2 py-1">
-      {tags.map((tag, index) => (
+      {ingredients.map((ingredient, index) => (
         <Badge variant="secondary" key={index}>
-          {tag}
+          {ingredient}
         </Badge>
       ))}
     </div>
@@ -183,7 +169,7 @@ const PriceCard = ({
 }) => {
   return (
     <div className="flex gap-1">
-      <div className="text-sm">{price / 100}</div>
+      <div className="text-sm">{price}</div>
       <span className="text-[9px]">{currencySymbol}</span>
     </div>
   );
@@ -298,28 +284,6 @@ const CategoriesNavigation = ({
           category={category}
         />
       ))}
-    </div>
-  );
-};
-
-const VariantCard = ({
-  description,
-  name,
-  price,
-  currencySymbol,
-}: {
-  name: string;
-  price: number | null;
-  description: string | null;
-  currencySymbol: string;
-}) => {
-  return (
-    <div className="flex w-full flex-col pl-4 last:pb-2">
-      <div className="align flex w-full justify-between">
-        <h4 className="text-sm font-medium ">{name}</h4>
-        {price && <PriceCard price={price} currencySymbol={currencySymbol} />}
-      </div>
-      <p className="text-xs text-slate-500">{description}</p>
     </div>
   );
 };

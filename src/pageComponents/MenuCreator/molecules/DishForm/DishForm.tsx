@@ -12,6 +12,7 @@ import { useUser } from "~/providers/AuthProvider/AuthProvider";
 import { assert } from "~/utils/assert";
 import { uploadFileToStorage } from "~/utils/uploadFile";
 import Select from "react-select";
+import CreatableSelect from "react-select/creatable";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "~/components/ui/tabs";
 import Image from "next/image";
 import { cn } from "~/utils/cn";
@@ -25,8 +26,6 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "~/components/ui/accordion";
-import { TagType } from "@prisma/client";
-import { tagsTranslations } from "~/utils/tags";
 import { api } from "~/trpc/react";
 import {
   addDishValidationSchemaWithImage,
@@ -51,7 +50,11 @@ export const useUpsertDish = () => {
       assert(!!menuData, "Menu should be fetched.");
       const { dishImageToUpload, ...dish } = values;
 
-      const newDish = await mutateAsync({ ...dish, menuId: menuData.id });
+      // Save price directly as entered - no conversion
+      const newDish = await mutateAsync({
+        ...dish,
+        menuId: menuData.id,
+      });
       let imageUrl: string | undefined | null;
 
       if (dishImageToUpload) {
@@ -95,7 +98,7 @@ export const DishForm = ({
   const form = useForm<AddDishFormValuesWithImage>({
     defaultValues: {
       translatedDishData: [],
-      tags: [],
+      ingredients: [],
       price: 0,
       categoryId: "",
       isVisible: true,
@@ -136,9 +139,11 @@ export const DishForm = ({
     { value: "", label: t("menuCreator.noCategory") },
     ...mappedCategories,
   ];
-  const tagsSelectOptions = Object.values(TagType).map((value) => ({
-    value,
-    label: t(tagsTranslations[value]),
+  // Convert existing ingredients to options for the select
+  const existingIngredients = form.watch("ingredients") || [];
+  const ingredientOptions = existingIngredients.map((ingredient) => ({
+    value: ingredient,
+    label: ingredient,
   }));
 
   return (
@@ -264,19 +269,27 @@ export const DishForm = ({
           />
           <FormField
             control={form.control}
-            name="tags"
+            name="ingredients"
             render={({ field }) => (
-              <FormInput label={t("dishForm.tagsLabel")}>
-                <Select
-                  options={tagsSelectOptions}
-                  value={tagsSelectOptions?.filter((option) =>
-                    field.value.includes(option.value),
-                  )}
+              <FormInput label={t("dishForm.ingredientsLabel")}>
+                <CreatableSelect
+                  value={field.value.map((ingredient) => ({
+                    value: ingredient,
+                    label: ingredient,
+                  }))}
                   onChange={(newValue) =>
                     field.onChange(newValue.map((val) => val.value))
                   }
+                  onCreateOption={(inputValue) => {
+                    field.onChange([...field.value, inputValue]);
+                  }}
+                  placeholder={t("dishForm.ingredientsPlaceholder")}
                   isSearchable
                   isMulti
+                  isClearable
+                  formatCreateLabel={(inputValue) =>
+                    `${t("dishForm.addIngredient")}: ${inputValue}`
+                  }
                 />
               </FormInput>
             )}

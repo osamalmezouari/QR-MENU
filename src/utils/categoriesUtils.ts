@@ -1,5 +1,3 @@
-import assert from "assert";
-
 export const getCategoryTranslations = <
   T extends {
     categoriesTranslation: {
@@ -23,38 +21,4 @@ export const getCategoryTranslations = <
   };
 
   return foundTranslation?.name ?? backupTranslation.name;
-};
-
-type DishVariant = {
-  variantTranslations: {
-    languageId: string;
-    name: string;
-    description: string | null;
-  }[];
-  id: string;
-  price: number | null;
-};
-
-export const getDishVariantsTranslated = ({
-  dishVariants,
-  languageId,
-}: {
-  dishVariants: DishVariant[];
-  languageId: string;
-}) => {
-  const translatedDishVariants = dishVariants.map((variant) => {
-    const foundTranslation = variant.variantTranslations.find(
-      (translation) => translation.languageId === languageId,
-    );
-
-    // eslint-disable-next-line unused-imports/no-unused-vars
-    const { variantTranslations, ...rest } = variant;
-
-    return { ...foundTranslation, ...rest };
-  });
-
-  assert(translatedDishVariants.length === dishVariants.length),
-    "Translated dish variants length is not equal to dish variants length";
-
-  return translatedDishVariants;
 };

@@ -1,6 +1,8 @@
 import { notFound } from "next/navigation";
 import React from "react";
-import { MainMenuView } from "~/components/MainMenuView/MainMenuView";
+import { RestaurantProfileView } from "~/components/RestaurantProfileView";
+import { Navbar } from "~/components/Navbar/Navbar";
+import { Footer } from "~/pageComponents/LandingPage/molecules/Footer";
 import { api } from "~/trpc/server";
 
 export const MenuPage = async ({
@@ -17,8 +19,12 @@ export const MenuPage = async ({
   }
 
   return (
-    <main className="mx-auto min-h-screen w-full max-w-3xl">
-      <MainMenuView menu={data} />
-    </main>
+    <>
+      <Navbar />
+      <main className="min-h-screen w-full pt-20">
+        <RestaurantProfileView menu={data} />
+      </main>
+      <Footer />
+    </>
   );
 };

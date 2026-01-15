@@ -133,7 +133,9 @@ const messages: Resources["common"] = {
     weight: "Weight (g)",
     macronutrientsDescription:
       "These fields are optional. Users would appreciate it!",
-    tagsLabel: "Tags",
+    ingredientsLabel: "Ingredients",
+    ingredientsPlaceholder: "Type to add ingredients...",
+    addIngredient: "Add",
     isVisible: "Visible on menu",
   },
   menuForm: {
@@ -189,6 +191,7 @@ const messages: Resources["common"] = {
     restaurant: "Restaurant",
     QRMenu: "QR Menu",
     edit: "Edit",
+    restaurantMenu: "Restaurant Menu",
   },
   restaurantDashboard: {
     menuNotFound: "Menu Not Found",
@@ -200,9 +203,8 @@ const messages: Resources["common"] = {
     availableLanguages: "Available Menu Languages:",
     yourQRCode: "Your QR Code",
     menuPreview: "Menu Preview",
-
-    menuPublished: "published",
-    menuNotPublished: "not published",
+    menuPublished: "Published",
+    menuNotPublished: "Not Published",
     defaultLanguage: "Default menu language",
     upgradeAccount: "Subscribe to a plan to activate your menu",
     menuUnpublishedNotification: "Menu has been unpublished",
@@ -211,6 +213,17 @@ const messages: Resources["common"] = {
     menuPublishedNotification: "Menu has been published",
     menuPublishedNotificationDescription:
       "Your menu has been published. Users will be able to see your menu.",
+    // New keys
+    viewQRCode: "View QR Code",
+    scanQRCode: "Scan this QR code to view your menu",
+    linkCopied: "Link copied!",
+    linkCopiedDesc: "Menu URL copied to clipboard",
+    copyLink: "Copy Link",
+    qrDownloaded: "QR Downloaded!",
+    qrDownloadedDesc: "QR code saved as PNG",
+    downloadQR: "Download QR Code",
+    viewLiveMenu: "View your live menu",
+    editDishes: "Edit dishes & categories",
   },
   languageToggle: {
     toggleLanguage: "Toggle Language",
@@ -373,11 +386,16 @@ const messages: Resources["common"] = {
       mostPopular: "Most Popular",
       paymentNote:
         "Payment via bank transfer. Get instant access to your account with flexible 24-hour payment terms.",
+      monthly: "Monthly",
+      yearly: "Yearly",
+      perMonth: "/month",
+      savePercent: "Save 30%",
       starter: {
         name: "Starter",
         subtitle: "1 Restaurant",
         originalPrice: "$99",
         price: "$69",
+        monthlyPrice: "$9",
         period: "/year",
         description: "Perfect for single-location restaurants",
         feature1: "Manage 1 restaurant",
@@ -394,6 +412,7 @@ const messages: Resources["common"] = {
         subtitle: "Up to 3 Restaurants",
         originalPrice: "$271",
         price: "$190",
+        monthlyPrice: "$24",
         period: "/year",
         description: "Best for growing restaurant groups",
         feature1: "Manage up to 3 restaurants",
@@ -675,6 +694,11 @@ const messages: Resources["common"] = {
     message: "Success! Your payment is complete, and you're all set.",
     goToDashboard: "Go to Dashboard",
     poweredBy: "Powered by",
+  },
+  restaurantProfile: {
+    allCategories: "All Categories",
+    noDishes: "No dishes available in this category.",
+    welcomeMessage: "Welcome to our restaurant! Explore our delicious menu.",
   },
 };
 

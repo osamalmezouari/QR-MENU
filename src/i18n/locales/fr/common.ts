@@ -135,7 +135,9 @@ const messages: Resources["common"] = {
     weight: "Poids (g)",
     macronutrientsDescription:
       "Ces champs sont optionnels. Vos clients l'apprécieraient !",
-    tagsLabel: "Étiquettes",
+    ingredientsLabel: "Ingrédients",
+    ingredientsPlaceholder: "Tapez pour ajouter des ingrédients...",
+    addIngredient: "Ajouter",
     isVisible: "Visible on menu",
   },
   menuForm: {
@@ -191,6 +193,7 @@ const messages: Resources["common"] = {
     restaurant: "Restaurant",
     QRMenu: "Menu QR",
     edit: "Modifier",
+    restaurantMenu: "Menu du Restaurant",
   },
   restaurantDashboard: {
     menuNotFound: "Menu non trouvé",
@@ -213,6 +216,16 @@ const messages: Resources["common"] = {
     menuPublishedNotification: "Le menu a été publié",
     menuPublishedNotificationDescription:
       "Votre menu a été publié. Les utilisateurs pourront voir votre menu.",
+    viewQRCode: "Voir le code QR",
+    scanQRCode: "Scannez ce code QR pour voir votre menu",
+    linkCopied: "Lien copié !",
+    linkCopiedDesc: "URL du menu copié dans le presse-papiers",
+    copyLink: "Copier le lien",
+    qrDownloaded: "QR téléchargé !",
+    qrDownloadedDesc: "Code QR enregistré en PNG",
+    downloadQR: "Télécharger le code QR",
+    viewLiveMenu: "Voir votre menu en direct",
+    editDishes: "Modifier plats et catégories",
   },
   languageToggle: {
     toggleLanguage: "Changer de langue",
@@ -683,6 +696,12 @@ const messages: Resources["common"] = {
     message: "Succès ! Votre paiement est terminé et tout est prêt.",
     goToDashboard: "Aller au tableau de bord",
     poweredBy: "Propulsé par",
+  },
+  restaurantProfile: {
+    allCategories: "Toutes les Catégories",
+    noDishes: "Aucun plat disponible dans cette catégorie.",
+    welcomeMessage:
+      "Bienvenue dans notre restaurant ! Découvrez notre délicieux menu.",
   },
 };
 

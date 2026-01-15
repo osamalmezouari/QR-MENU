@@ -135,7 +135,9 @@ const messages: Resources["common"] = {
     weight: "Peso (g)",
     macronutrientsDescription:
       "Questi campi sono opzionali. I tuoi clienti lo apprezzeranno!",
-    tagsLabel: "Etichette",
+    ingredientsLabel: "Ingredienti",
+    ingredientsPlaceholder: "Digita per aggiungere ingredienti...",
+    addIngredient: "Aggiungi",
     isVisible: "Visible on menu",
   },
   menuForm: {
@@ -190,6 +192,7 @@ const messages: Resources["common"] = {
     restaurant: "Ristorante",
     QRMenu: "Menu QR",
     edit: "Modifica",
+    restaurantMenu: "Menu del Ristorante",
   },
   restaurantDashboard: {
     menuNotFound: "Menu non trovato",
@@ -679,6 +682,12 @@ const messages: Resources["common"] = {
     message: "Successo! Il tuo pagamento è completo e sei pronto.",
     goToDashboard: "Vai alla dashboard",
     poweredBy: "Powered by",
+  },
+  restaurantProfile: {
+    allCategories: "Tutte le Categorie",
+    noDishes: "Nessun piatto disponibile in questa categoria.",
+    welcomeMessage:
+      "Benvenuto nel nostro ristorante! Scopri il nostro delizioso menu.",
   },
 };
 

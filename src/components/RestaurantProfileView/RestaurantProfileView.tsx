@@ -11,11 +11,24 @@ import { DishCard } from "./DishCard";
 import { SocialLinksRow } from "./SocialLinksRow";
 import { CategoryTabs } from "./CategoryTabs";
 import { ShareDialog } from "./ShareDialog";
+import { EditableImage } from "../EditableImage/EditableImage";
 
-export const RestaurantProfileView = ({ menu }: { menu: FullMenuOutput }) => {
+export const RestaurantProfileView = ({
+  menu,
+  onBackgroundUpdate,
+  onLogoUpdate,
+  isEditing = false,
+}: {
+  menu: FullMenuOutput;
+  onBackgroundUpdate?: (file: Blob) => Promise<void>;
+  onLogoUpdate?: (file: Blob) => Promise<void>;
+  isEditing?: boolean;
+}) => {
   const { t, i18n } = useTranslation();
   const defaultLanguage = getDefaultLanguage(menu.menuLanguages);
   const [isShareDialogOpen, setIsShareDialogOpen] = useState(false);
+  const [loadingBg, setLoadingBg] = useState(false);
+  const [loadingLogo, setLoadingLogo] = useState(false);
 
   // Try to match website language with menu languages
   const getInitialLanguage = () => {
@@ -95,23 +108,52 @@ export const RestaurantProfileView = ({ menu }: { menu: FullMenuOutput }) => {
     setIsShareDialogOpen(true);
   };
 
+  const handleBackgroundUpdate = async (file: Blob) => {
+    if (onBackgroundUpdate) {
+      setLoadingBg(true);
+      try {
+        await onBackgroundUpdate(file);
+      } finally {
+        setLoadingBg(false);
+      }
+    }
+  };
+
+  const handleLogoUpdate = async (file: Blob) => {
+    if (onLogoUpdate) {
+      setLoadingLogo(true);
+      try {
+        await onLogoUpdate(file);
+      } finally {
+        setLoadingLogo(false);
+      }
+    }
+  };
+
   return (
     <div className="relative min-h-screen w-full bg-white">
       {/* Morning Haze Background */}
 
       {/* Cover Image Section */}
       <div className="relative h-[200px] w-full md:h-[280px]">
-        {menu.backgroundImageUrl ? (
-          <Image
-            src={menu.backgroundImageUrl}
-            fill
-            alt="Restaurant cover"
-            className="object-cover"
-            priority
-          />
-        ) : (
-          <div className="h-full w-full bg-gradient-to-r from-slate-700 to-slate-800" />
-        )}
+        <EditableImage
+          onImageSelected={handleBackgroundUpdate}
+          aspectRatio={2.5}
+          isEditing={isEditing && !!onBackgroundUpdate}
+          loading={loadingBg}
+        >
+          {menu.backgroundImageUrl ? (
+            <Image
+              src={menu.backgroundImageUrl}
+              fill
+              alt="Restaurant cover"
+              className="object-cover"
+              priority
+            />
+          ) : (
+            <div className="h-full w-full bg-gradient-to-r from-slate-700 to-slate-800" />
+          )}
+        </EditableImage>
       </div>
 
       {/* Main Content Container */}
@@ -120,20 +162,29 @@ export const RestaurantProfileView = ({ menu }: { menu: FullMenuOutput }) => {
         <div className="flex flex-col items-center text-center md:hidden">
           {/* Profile Picture - Overlapping cover */}
           <div className="relative -mt-16 h-[120px] w-[120px] overflow-hidden rounded-full border-4 border-white bg-white">
-            {menu.logoImageUrl ? (
-              <Image
-                src={menu.logoImageUrl}
-                fill
-                alt={menu.name}
-                className="object-cover"
-              />
-            ) : (
-              <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-orange-400 to-orange-600">
-                <span className="text-4xl font-bold text-white">
-                  {menu.name.charAt(0).toUpperCase()}
-                </span>
-              </div>
-            )}
+            <EditableImage
+              onImageSelected={handleLogoUpdate}
+              aspectRatio={1}
+              circleCrop
+              isEditing={isEditing && !!onLogoUpdate}
+              loading={loadingLogo}
+              className="rounded-full"
+            >
+              {menu.logoImageUrl ? (
+                <Image
+                  src={menu.logoImageUrl}
+                  fill
+                  alt={menu.name}
+                  className="object-cover"
+                />
+              ) : (
+                <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-orange-400 to-orange-600">
+                  <span className="text-4xl font-bold text-white">
+                    {menu.name.charAt(0).toUpperCase()}
+                  </span>
+                </div>
+              )}
+            </EditableImage>
           </div>
 
           {/* Restaurant Name */}
@@ -292,20 +343,29 @@ export const RestaurantProfileView = ({ menu }: { menu: FullMenuOutput }) => {
           {/* Profile Picture - Overlapping cover */}
           <div className="relative -mt-20 mb-4">
             <div className="relative h-[160px] w-[160px] overflow-hidden rounded-full border-4 border-white bg-white">
-              {menu.logoImageUrl ? (
-                <Image
-                  src={menu.logoImageUrl}
-                  fill
-                  alt={menu.name}
-                  className="object-cover"
-                />
-              ) : (
-                <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-orange-400 to-orange-600">
-                  <span className="text-5xl font-bold text-white">
-                    {menu.name.charAt(0).toUpperCase()}
-                  </span>
-                </div>
-              )}
+              <EditableImage
+                onImageSelected={handleLogoUpdate}
+                aspectRatio={1}
+                circleCrop
+                isEditing={isEditing && !!onLogoUpdate}
+                loading={loadingLogo}
+                className="rounded-full"
+              >
+                {menu.logoImageUrl ? (
+                  <Image
+                    src={menu.logoImageUrl}
+                    fill
+                    alt={menu.name}
+                    className="object-cover"
+                  />
+                ) : (
+                  <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-orange-400 to-orange-600">
+                    <span className="text-5xl font-bold text-white">
+                      {menu.name.charAt(0).toUpperCase()}
+                    </span>
+                  </div>
+                )}
+              </EditableImage>
             </div>
           </div>
 

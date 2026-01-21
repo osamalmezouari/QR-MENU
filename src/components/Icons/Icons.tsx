@@ -1,6 +1,7 @@
 import {
   AlertTriangle,
   ArrowRight,
+  ArrowLeft,
   Check,
   ChevronDown,
   ChevronLeft,
@@ -10,6 +11,7 @@ import {
   File,
   FileText,
   HelpCircle,
+  Home,
   Image,
   Laptop,
   Loader2,
@@ -55,11 +57,13 @@ import {
   ExternalLink,
   Wifi,
   Receipt,
+  Store,
 } from "lucide-react";
 
 export type Icon = LucideIcon;
 
 export const Icons = {
+  store: Store,
   wifi: Wifi,
   languages: Languages,
   logo: Command,
@@ -85,6 +89,8 @@ export const Icons = {
   external: ExternalLink,
   image: ImageIcon,
   arrowRight: ArrowRight,
+  arrowLeft: ArrowLeft,
+  home: Home,
   help: HelpCircle,
   pizza: Pizza,
   sun: SunMedium,

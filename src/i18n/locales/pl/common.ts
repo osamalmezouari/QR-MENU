@@ -187,6 +187,10 @@ const messages = {
     QRMenu: "QR Menu",
     edit: "Edytuj",
     restaurantMenu: "Menu Restauracji",
+    overview: "Przegląd",
+    menuEditor: "Edytor Menu",
+    settings: "Ustawienia",
+    backToDashboard: "Powrót do panelu",
   },
   restaurantDashboard: {
     menuNotFound: "Nie znaleziono menu",
@@ -699,6 +703,17 @@ const messages = {
     noDishes: "Brak dań w tej kategorii.",
     welcomeMessage:
       "Witamy w naszej restauracji! Zapraszamy do zapoznania się z naszym menu.",
+  },
+  dishDetails: {
+    close: "Zamknij",
+    nutritionalInfo: "Informacje żywieniowe",
+    calories: "Kalorie",
+    protein: "Białko",
+    carbs: "Węglowodany",
+    fat: "Tłuszcze",
+    weight: "Waga",
+    ingredients: "Składniki",
+    noAdditionalInfo: "Brak dodatkowych informacji",
   },
 };
 

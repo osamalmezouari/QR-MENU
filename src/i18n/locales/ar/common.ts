@@ -185,6 +185,10 @@ const messages: Resources["common"] = {
     QRMenu: "قائمة QR",
     edit: "تحرير",
     restaurantMenu: "قائمة المطعم",
+    overview: "نظرة عامة",
+    menuEditor: "محرر القائمة",
+    settings: "الإعدادات",
+    backToDashboard: "العودة للوحة التحكم",
   },
   restaurantDashboard: {
     menuNotFound: "لم يتم العثور على القائمة",

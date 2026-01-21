@@ -8,80 +8,27 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Button } from "~/components/ui/button";
 import { useToast } from "~/components/ui/use-toast";
 import { useRouter } from "next/navigation";
-import { ImageUploadInput } from "~/components/ImageUploadInput/ImageUploadInput";
+
 import { useUser } from "~/providers/AuthProvider/AuthProvider";
 import { assert } from "~/utils/assert";
-import { uploadFileToStorage } from "~/utils/uploadFile";
-import {
-  generateBackgroundImagePath,
-  generateMenuImagePath,
-} from "~/server/supabase/storagePaths";
 import { useTranslation } from "react-i18next";
 import { api } from "~/trpc/react";
 import {
   type UpsertMenuFormValues,
-  menuValidationSchemaWithImage,
-  type UpsertMenuFormWithImageValues,
+  menuValidationSchema,
 } from "./MenuForm.schema";
 
 export const useUpsertMenu = () => {
   const { user } = useUser();
   const { mutateAsync } = api.menus.upsertMenu.useMutation();
-  const { mutateAsync: updateBgImage } =
-    api.menus.updateMenuBackgroundImg.useMutation();
-  const { mutateAsync: updateLogoImage } =
-    api.menus.updateMenuLogoImg.useMutation();
   const router = useRouter();
   const { toast } = useToast();
-  const upsertMenu = async (values: UpsertMenuFormWithImageValues) => {
+  const upsertMenu = async (values: UpsertMenuFormValues) => {
     try {
       assert(!!user, "User should be logged in.");
-      const { menuLogoImageToUpload, backgroundImageToUpload, ...menu } =
-        values;
-
       const newMenu = await mutateAsync({
-        ...menu,
+        ...values,
       });
-      let menuLogoImageUrl: string | undefined | null;
-
-      if (menuLogoImageToUpload) {
-        const { url, error } = await uploadFileToStorage(
-          generateMenuImagePath({ menuId: newMenu.id, userId: user.id }),
-          menuLogoImageToUpload,
-        );
-
-        if (error) throw error;
-
-        menuLogoImageUrl = url;
-      } else if (menuLogoImageToUpload === null) {
-        menuLogoImageUrl = null;
-      }
-
-      let backgroundImageUrl: string | undefined | null;
-
-      if (backgroundImageToUpload) {
-        const { url, error } = await uploadFileToStorage(
-          generateBackgroundImagePath({ menuId: newMenu.id, userId: user.id }),
-          backgroundImageToUpload,
-        );
-
-        if (error) throw error;
-
-        backgroundImageUrl = url;
-      } else if (backgroundImageToUpload === null) {
-        backgroundImageUrl = null;
-      }
-
-      const updateLogoPromise = updateLogoImage({
-        menuId: newMenu.id,
-        logoImgUrl: menuLogoImageUrl,
-      });
-      const updateBgPromise = updateBgImage({
-        menuId: newMenu.id,
-        backgroundImgUrl: backgroundImageUrl,
-      });
-
-      await Promise.all([updateLogoPromise, updateBgPromise]);
 
       router.push(`/menu/manage/${newMenu.slug}/restaurant`);
     } catch (error) {
@@ -104,7 +51,7 @@ export const MenuForm = ({
 }) => {
   const { mutateAsync } = useUpsertMenu();
 
-  const form = useForm<UpsertMenuFormWithImageValues>({
+  const form = useForm<UpsertMenuFormValues>({
     defaultValues: {
       name: "",
       city: "",
@@ -113,10 +60,10 @@ export const MenuForm = ({
       currencySymbol: "$",
       ...defaultValues,
     },
-    resolver: zodResolver(menuValidationSchemaWithImage),
+    resolver: zodResolver(menuValidationSchema),
   });
 
-  const onSubmit = async (values: UpsertMenuFormWithImageValues) => {
+  const onSubmit = async (values: UpsertMenuFormValues) => {
     await mutateAsync(values);
   };
 
@@ -128,26 +75,7 @@ export const MenuForm = ({
         onSubmit={form.handleSubmit(onSubmit)}
         className="flex w-full flex-col gap-8 p-2"
       >
-        <FormInput label={t("menuForm.backgroundImage")}>
-          <div className="w-full  ">
-            <ImageUploadInput
-              control={form.control}
-              name="backgroundImageToUpload"
-              aspectRatio={2 / 1}
-              defaultImageUrl={defaultValues?.backgroundImgUrl}
-            />
-          </div>
-        </FormInput>
-        <FormInput label={t("menuForm.menuLogoImage")}>
-          <div className="w-full max-w-[200px]  ">
-            <ImageUploadInput
-              control={form.control}
-              name="menuLogoImageToUpload"
-              aspectRatio={1 / 1}
-              defaultImageUrl={defaultValues?.logoImgUrl}
-            />
-          </div>
-        </FormInput>
+        {/* Image uploaders removed as per request (now handled via in-place editing) */}
         <FormField
           control={form.control}
           name="name"

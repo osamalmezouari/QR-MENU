@@ -23,11 +23,7 @@ const sidebarNavItems: SidebarNavItem[] = [
     href: "/menu/manage/[slug]/menu",
     icon: "menuSquare",
   },
-  {
-    title: <TranslatedText id="sidebar.QRMenu" />,
-    href: "/menu/manage/[slug]/qr-menu",
-    icon: "qrcode",
-  },
+
   {
     title: <TranslatedText id="sidebar.edit" />,
     href: "/menu/manage/[slug]/edit",

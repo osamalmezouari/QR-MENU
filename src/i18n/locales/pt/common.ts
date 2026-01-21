@@ -191,6 +191,10 @@ const messages: Resources["common"] = {
     QRMenu: "Menu QR",
     edit: "Editar",
     restaurantMenu: "Menu do Restaurante",
+    overview: "Visão Geral",
+    menuEditor: "Editor de Menu",
+    settings: "Configurações",
+    backToDashboard: "Voltar ao Dashboard",
   },
   restaurantDashboard: {
     menuNotFound: "Menu Não Encontrado",

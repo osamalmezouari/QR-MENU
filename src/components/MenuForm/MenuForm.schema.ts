@@ -14,32 +14,4 @@ export const menuValidationSchema = z.object({
   currencySymbol: z.string().min(1).max(10).default("$"),
 });
 
-export const menuValidationSchemaWithImage = menuValidationSchema.extend({
-  menuLogoImageToUpload: z
-    .custom<Blob>((val) => val instanceof Blob)
-    .refine(
-      (files) => files?.size <= MAX_IMAGE_SIZE,
-      `The max file size allowed is 5MB.`,
-    )
-    .refine(
-      (files) => SUPPORTED_IMAGE_FORMATS.has(files?.type),
-      ".jpg, .jpeg, .png and .webp files are accepted.",
-    )
-    .optional(),
-  backgroundImageToUpload: z
-    .custom<Blob>((val) => val instanceof Blob)
-    .refine(
-      (files) => files?.size <= MAX_IMAGE_SIZE,
-      `The max file size allowed is 5MB.`,
-    )
-    .refine(
-      (files) => SUPPORTED_IMAGE_FORMATS.has(files?.type),
-      ".jpg, .jpeg, .png and .webp files are accepted.",
-    )
-    .optional(),
-});
-
 export type UpsertMenuFormValues = ZodReturnType<typeof menuValidationSchema>;
-export type UpsertMenuFormWithImageValues = ZodReturnType<
-  typeof menuValidationSchemaWithImage
->;

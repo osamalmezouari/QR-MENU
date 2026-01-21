@@ -193,6 +193,10 @@ const messages: Resources["common"] = {
     QRMenu: "QR Μενού",
     edit: "Επεξεργασία",
     restaurantMenu: "Μενού Εστιατορίου",
+    overview: "Επισκόπηση",
+    menuEditor: "Επεξεργαστής Μενού",
+    settings: "Ρυθμίσεις",
+    backToDashboard: "Επιστροφή στον Πίνακα",
   },
   restaurantDashboard: {
     menuNotFound: "Το μενού δεν βρέθηκε",

@@ -192,6 +192,10 @@ const messages: Resources["common"] = {
     QRMenu: "QR Menu",
     edit: "Edit",
     restaurantMenu: "Restaurant Menu",
+    overview: "Overview",
+    menuEditor: "Menu Editor",
+    settings: "Settings",
+    backToDashboard: "Back to Dashboard",
   },
   restaurantDashboard: {
     menuNotFound: "Menu Not Found",
@@ -699,6 +703,17 @@ const messages: Resources["common"] = {
     allCategories: "All Categories",
     noDishes: "No dishes available in this category.",
     welcomeMessage: "Welcome to our restaurant! Explore our delicious menu.",
+  },
+  dishDetails: {
+    close: "Close",
+    nutritionalInfo: "Nutritional Information",
+    calories: "Calories",
+    protein: "Protein",
+    carbs: "Carbs",
+    fat: "Fat",
+    weight: "Weight",
+    ingredients: "Ingredients",
+    noAdditionalInfo: "No additional information available",
   },
 };
 

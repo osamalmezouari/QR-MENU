@@ -12,9 +12,10 @@ import {
 import { useUser } from "~/providers/AuthProvider/AuthProvider";
 import { uploadFileToStorage } from "~/utils/uploadFile";
 import {
-  generateBackgroundImagePath,
-  generateMenuImagePath,
+  generateCoverImagePath,
+  generateLogoImagePath,
 } from "~/server/supabase/storagePaths";
+import { getImageUrl } from "~/utils/imageUrl";
 import { EditableImage } from "~/components/EditableImage/EditableImage";
 import { Icons } from "~/components/Icons";
 import { LoadingScreen } from "~/components/Loading";
@@ -87,15 +88,15 @@ export const RestaurantDashboard = ({
   const handleBackgroundUpdate = async (file: Blob) => {
     if (!data || !user) return;
     try {
-      const { url, error } = await uploadFileToStorage(
-        generateBackgroundImagePath({ menuId: data.id, userId: user.id }),
+      const { path, error } = await uploadFileToStorage(
+        generateCoverImagePath({ restaurantId: data.id }),
         file,
       );
       if (error) throw error;
 
       await updateBgImage({
         menuId: data.id,
-        backgroundImgUrl: url,
+        backgroundImgPath: path ?? null,
       });
 
       toast({
@@ -122,15 +123,15 @@ export const RestaurantDashboard = ({
   const handleLogoUpdate = async (file: Blob) => {
     if (!data || !user) return;
     try {
-      const { url, error } = await uploadFileToStorage(
-        generateMenuImagePath({ menuId: data.id, userId: user.id }),
+      const { path, error } = await uploadFileToStorage(
+        generateLogoImagePath({ restaurantId: data.id }),
         file,
       );
       if (error) throw error;
 
       await updateLogoImage({
         menuId: data.id,
-        logoImgUrl: url,
+        logoImgPath: path ?? null,
       });
 
       toast({
@@ -173,9 +174,9 @@ export const RestaurantDashboard = ({
           aspectRatio={2.5}
           className="overflow-hidden rounded-xl"
         >
-          {data.backgroundImageUrl ? (
+          {getImageUrl(data.backgroundImageUrl) ? (
             <Image
-              src={data.backgroundImageUrl}
+              src={getImageUrl(data.backgroundImageUrl)!}
               fill
               alt="Background image"
               className="object-cover"
@@ -213,9 +214,9 @@ export const RestaurantDashboard = ({
                     aspectRatio={1}
                     circleCrop
                   >
-                    {data.logoImageUrl ? (
+                    {getImageUrl(data.logoImageUrl) ? (
                       <Image
-                        src={data.logoImageUrl}
+                        src={getImageUrl(data.logoImageUrl)!}
                         fill
                         alt="Logo image"
                         className="object-cover"

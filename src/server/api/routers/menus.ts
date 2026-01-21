@@ -15,11 +15,10 @@ import {
   generateBackgroundImagePath,
   generateDishImagePath,
   generateMenuImagePath,
+  generateCoverImagePath,
+  generateLogoImagePath,
 } from "~/server/supabase/storagePaths";
-import {
-  storageBucketsNames,
-  supabase,
-} from "~/server/supabase/supabaseClient";
+import { getStorageProvider } from "~/server/storage";
 import { asOptionalField } from "~/utils/utils";
 import { paddle } from "~/lib/paddle";
 import { env } from "~/env.mjs";
@@ -476,12 +475,21 @@ export const menusRouter = createTRPCRouter({
     .input(
       z.object({
         menuId: z.string(),
-        backgroundImgUrl: asOptionalField(z.string().url()).nullable(),
+        // Accept relative path (not full URL) or null to delete
+        backgroundImgPath: z.string().nullable(),
       }),
     )
-    .mutation(({ ctx, input }) => {
-      if (input.backgroundImgUrl === null) {
-        const menusPromise = ctx.db.menus.update({
+    .mutation(async ({ ctx, input }) => {
+      if (input.backgroundImgPath === null) {
+        // Delete existing image from storage
+        const storage = getStorageProvider();
+        await storage.delete(
+          generateCoverImagePath({
+            restaurantId: input.menuId,
+          }),
+        );
+
+        return ctx.db.menus.update({
           where: {
             id: input.menuId,
             userId: ctx.user.id,
@@ -490,17 +498,6 @@ export const menusRouter = createTRPCRouter({
             backgroundImageUrl: null,
           },
         });
-
-        const imagePromise = supabase()
-          .storage.from(storageBucketsNames.menus)
-          .remove([
-            generateBackgroundImagePath({
-              menuId: input.menuId,
-              userId: ctx.user.id,
-            }),
-          ]);
-
-        return Promise.all([imagePromise, menusPromise]).then((val) => val[1]);
       }
 
       return ctx.db.menus.update({
@@ -509,7 +506,7 @@ export const menusRouter = createTRPCRouter({
           userId: ctx.user.id,
         },
         data: {
-          backgroundImageUrl: input.backgroundImgUrl,
+          backgroundImageUrl: input.backgroundImgPath,
         },
       });
     }),
@@ -517,12 +514,21 @@ export const menusRouter = createTRPCRouter({
     .input(
       z.object({
         menuId: z.string(),
-        logoImgUrl: asOptionalField(z.string().url()).nullable(),
+        // Accept relative path (not full URL) or null to delete
+        logoImgPath: z.string().nullable(),
       }),
     )
-    .mutation(({ ctx, input }) => {
-      if (input.logoImgUrl === null) {
-        const menusPromise = ctx.db.menus.update({
+    .mutation(async ({ ctx, input }) => {
+      if (input.logoImgPath === null) {
+        // Delete existing image from storage
+        const storage = getStorageProvider();
+        await storage.delete(
+          generateLogoImagePath({
+            restaurantId: input.menuId,
+          }),
+        );
+
+        return ctx.db.menus.update({
           where: {
             id: input.menuId,
             userId: ctx.user.id,
@@ -531,17 +537,6 @@ export const menusRouter = createTRPCRouter({
             logoImageUrl: null,
           },
         });
-
-        const imagePromise = supabase()
-          .storage.from(storageBucketsNames.menus)
-          .remove([
-            generateMenuImagePath({
-              menuId: input.menuId,
-              userId: ctx.user.id,
-            }),
-          ]);
-
-        return Promise.all([imagePromise, menusPromise]).then((val) => val[1]);
       }
 
       return ctx.db.menus.update({
@@ -550,7 +545,7 @@ export const menusRouter = createTRPCRouter({
           userId: ctx.user.id,
         },
         data: {
-          logoImageUrl: input.logoImgUrl,
+          logoImageUrl: input.logoImgPath,
         },
       });
     }),
@@ -657,12 +652,25 @@ export const menusRouter = createTRPCRouter({
     .input(
       z.object({
         dishId: z.string(),
-        imageUrl: asOptionalField(z.string().url()).nullable(),
+        // Accept relative path (not full URL) or null to delete
+        imagePath: z.string().nullable(),
+        menuId: z.string().optional(), // For constructing delete path
       }),
     )
-    .mutation(({ ctx, input }) => {
-      if (input.imageUrl === null) {
-        const dishesPromise = ctx.db.dishes.update({
+    .mutation(async ({ ctx, input }) => {
+      if (input.imagePath === null) {
+        // Delete existing image from storage if menuId is provided
+        if (input.menuId) {
+          const storage = getStorageProvider();
+          await storage.delete(
+            generateDishImagePath({
+              restaurantId: input.menuId,
+              dishId: input.dishId,
+            }),
+          );
+        }
+
+        return ctx.db.dishes.update({
           where: {
             id: input.dishId,
             menus: {
@@ -673,17 +681,6 @@ export const menusRouter = createTRPCRouter({
             pictureUrl: null,
           },
         });
-
-        const imagePromise = supabase()
-          .storage.from(storageBucketsNames.menus)
-          .remove([
-            generateDishImagePath({
-              dishId: input.dishId,
-              userId: ctx.user.id,
-            }),
-          ]);
-
-        return Promise.all([imagePromise, dishesPromise]).then((val) => val[1]);
       }
 
       return ctx.db.dishes.update({
@@ -694,7 +691,7 @@ export const menusRouter = createTRPCRouter({
           },
         },
         data: {
-          pictureUrl: input.imageUrl,
+          pictureUrl: input.imagePath,
         },
       });
     }),

@@ -55,25 +55,29 @@ export const useUpsertDish = () => {
         ...dish,
         menuId: menuData.id,
       });
-      let imageUrl: string | undefined | null;
+      let imagePath: string | undefined | null;
 
       if (dishImageToUpload) {
-        const { url, error } = await uploadFileToStorage(
+        const { path, error } = await uploadFileToStorage(
           generateDishImagePath({
+            restaurantId: menuData.id,
             dishId: newDish.id,
-            userId: user.id,
           }),
           dishImageToUpload,
         );
 
         if (error) throw error;
 
-        imageUrl = url;
+        imagePath = path;
       } else if (dishImageToUpload === null) {
-        imageUrl = null;
+        imagePath = null;
       }
 
-      await updateBgImage({ dishId: newDish.id, imageUrl });
+      await updateBgImage({
+        dishId: newDish.id,
+        imagePath,
+        menuId: menuData.id,
+      });
       utils.menus.invalidate();
     } catch (error) {
       toast({

@@ -12,6 +12,7 @@ import { cn } from "~/utils/cn";
 import { Badge } from "../ui/badge";
 import { notEmpty } from "~/utils/utils";
 import { assert } from "~/utils/assert";
+import { getImageUrl } from "~/utils/imageUrl";
 
 export const MainMenuView = ({ menu }: { menu: FullMenuOutput }) => {
   const defaultLanguageSet = useRef(false);
@@ -35,9 +36,9 @@ export const MainMenuView = ({ menu }: { menu: FullMenuOutput }) => {
     <div className="z-0 flex h-full w-full bg-white ">
       <div className="flex w-full flex-col gap-5 ">
         <div className="relative aspect-[2/1] w-full">
-          {menu.backgroundImageUrl && (
+          {getImageUrl(menu.backgroundImageUrl) && (
             <Image
-              src={menu.backgroundImageUrl}
+              src={getImageUrl(menu.backgroundImageUrl)!}
               fill
               alt="Background image"
               className="object-contain"
@@ -45,10 +46,10 @@ export const MainMenuView = ({ menu }: { menu: FullMenuOutput }) => {
           )}
         </div>
         <div className="flex w-full flex-col items-center justify-center px-4 text-center">
-          {menu.logoImageUrl && (
+          {getImageUrl(menu.logoImageUrl) && (
             <div className="relative mx-auto mb-2 h-20 w-20 overflow-hidden rounded-full shadow-md">
               <Image
-                src={menu.logoImageUrl}
+                src={getImageUrl(menu.logoImageUrl)!}
                 fill
                 alt="Restaurant logo"
                 className="object-cover"
@@ -121,9 +122,9 @@ export const MainMenuView = ({ menu }: { menu: FullMenuOutput }) => {
                                 )}
                               />
                             </div>
-                            {dish.pictureUrl && (
+                            {getImageUrl(dish.pictureUrl) && (
                               <Image
-                                src={dish.pictureUrl}
+                                src={getImageUrl(dish.pictureUrl)!}
                                 alt={dish.name}
                                 width={200}
                                 height={200}

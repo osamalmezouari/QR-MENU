@@ -17,7 +17,7 @@ interface DishDetailsDialogProps {
     protein: number | null;
     carbohydrates: number | null;
     fats: number | null;
-    weight: number | null;
+    weight?: number | null;
     dishIngredients?: Array<{ ingredientName: string }>;
   };
   currencySymbol: string;

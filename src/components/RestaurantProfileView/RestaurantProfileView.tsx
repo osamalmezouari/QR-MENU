@@ -12,6 +12,7 @@ import { SocialLinksRow } from "./SocialLinksRow";
 import { CategoryTabs } from "./CategoryTabs";
 import { ShareDialog } from "./ShareDialog";
 import { EditableImage } from "../EditableImage/EditableImage";
+import { getImageUrl } from "~/utils/imageUrl";
 
 export const RestaurantProfileView = ({
   menu,
@@ -142,9 +143,9 @@ export const RestaurantProfileView = ({
           isEditing={isEditing && !!onBackgroundUpdate}
           loading={loadingBg}
         >
-          {menu.backgroundImageUrl ? (
+          {getImageUrl(menu.backgroundImageUrl) ? (
             <Image
-              src={menu.backgroundImageUrl}
+              src={getImageUrl(menu.backgroundImageUrl)!}
               fill
               alt="Restaurant cover"
               className="object-cover"
@@ -170,9 +171,9 @@ export const RestaurantProfileView = ({
               loading={loadingLogo}
               className="rounded-full"
             >
-              {menu.logoImageUrl ? (
+              {getImageUrl(menu.logoImageUrl) ? (
                 <Image
-                  src={menu.logoImageUrl}
+                  src={getImageUrl(menu.logoImageUrl)!}
                   fill
                   alt={menu.name}
                   className="object-cover"
@@ -351,9 +352,9 @@ export const RestaurantProfileView = ({
                 loading={loadingLogo}
                 className="rounded-full"
               >
-                {menu.logoImageUrl ? (
+                {getImageUrl(menu.logoImageUrl) ? (
                   <Image
-                    src={menu.logoImageUrl}
+                    src={getImageUrl(menu.logoImageUrl)!}
                     fill
                     alt={menu.name}
                     className="object-cover"

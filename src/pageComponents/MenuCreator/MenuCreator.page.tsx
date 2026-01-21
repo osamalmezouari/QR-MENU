@@ -31,6 +31,7 @@ import { Switch } from "~/components/ui/switch";
 import { type AddDishFormValues } from "./molecules/DishForm/DishForm.schema";
 import { useHandleFetchError } from "~/shared/hooks/useHandleFetchError";
 import { redirect } from "next/navigation";
+import { getImageUrl } from "~/utils/imageUrl";
 
 export const MenuCreatorPage = ({
   params: { slug },
@@ -76,9 +77,9 @@ export const MenuCreatorPage = ({
         <div className="flex flex-col justify-between gap-2 md:flex-row md:gap-0">
           <div className="flex flex-row gap-4">
             <div className="relative aspect-square h-full  ">
-              {data.logoImageUrl && (
+              {getImageUrl(data.logoImageUrl) && (
                 <Image
-                  src={data.logoImageUrl}
+                  src={getImageUrl(data.logoImageUrl)!}
                   fill
                   alt="Background image"
                   className="rounded-lg object-cover shadow-md"
@@ -253,10 +254,10 @@ const DishItem = ({
       >
         <div className="flex w-full flex-col justify-between gap-4 md:flex-row">
           <div className="flex w-full flex-row items-center gap-3">
-            {pictureUrl && (
+            {getImageUrl(pictureUrl) && (
               <div className="relative aspect-square h-full ">
                 <Image
-                  src={pictureUrl}
+                  src={getImageUrl(pictureUrl)!}
                   alt="Dish Name"
                   fill
                   className="rounded-md"

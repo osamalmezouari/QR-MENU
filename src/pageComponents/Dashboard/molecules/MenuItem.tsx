@@ -6,6 +6,7 @@ import { type Menus } from "@prisma/client";
 import Image from "next/image";
 import { Icons } from "~/components/Icons";
 import { useTranslation } from "react-i18next";
+import { getImageUrl } from "~/utils/imageUrl";
 
 interface MenuItemProps {
   menu: Menus;
@@ -21,9 +22,9 @@ export function MenuItem({ menu }: MenuItemProps) {
     >
       {/* Background Image / Cover */}
       <div className="relative h-32 w-full bg-gradient-to-r from-[#FF811A]/20 via-[#FF811A]/10 to-[#FFB366]/20">
-        {menu.backgroundImageUrl ? (
+        {getImageUrl(menu.backgroundImageUrl) ? (
           <Image
-            src={menu.backgroundImageUrl}
+            src={getImageUrl(menu.backgroundImageUrl)!}
             fill
             alt="Menu background"
             className="object-cover"
@@ -38,9 +39,9 @@ export function MenuItem({ menu }: MenuItemProps) {
       {/* Avatar / Logo */}
       <div className="absolute left-1/2 top-16 -translate-x-1/2">
         <div className="relative h-24 w-24 overflow-hidden rounded-full border-4 border-white bg-white shadow-lg">
-          {menu.logoImageUrl ? (
+          {getImageUrl(menu.logoImageUrl) ? (
             <Image
-              src={menu.logoImageUrl}
+              src={getImageUrl(menu.logoImageUrl)!}
               fill
               alt={`${menu.name} logo`}
               className="object-cover"
@@ -58,7 +59,7 @@ export function MenuItem({ menu }: MenuItemProps) {
         className="absolute right-3 top-3 z-10"
         onClick={(e) => e.preventDefault()}
       >
-        <div className="rounded-full bg-white/90 p-1 backdrop-blur-sm shadow-sm">
+        <div className="rounded-full bg-white/90 p-1 shadow-sm backdrop-blur-sm">
           <MenuOperations menuId={menu.id} menuSlug={menu.slug} />
         </div>
       </div>

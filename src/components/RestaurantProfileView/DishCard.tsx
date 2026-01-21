@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import { DishDetailsDialog } from "./DishDetailsDialog";
+import { getImageUrl } from "~/utils/imageUrl";
 
 interface DishCardProps {
   dish: {
@@ -15,7 +16,7 @@ interface DishCardProps {
     protein: number | null;
     carbohydrates: number | null;
     fats: number | null;
-    weight: number | null;
+    weight?: number | null;
     dishIngredients?: Array<{ ingredientName: string }>;
     isNew?: boolean;
   };
@@ -32,9 +33,9 @@ export const DishCard = ({ dish, currencySymbol }: DishCardProps) => {
       <div className="flex w-full min-w-[180px] max-w-[300px] flex-col overflow-hidden rounded-xl bg-white">
         {/* Image Container */}
         <div className="relative h-[200px] w-full overflow-hidden rounded-xl bg-gray-100">
-          {dish.pictureUrl ? (
+          {getImageUrl(dish.pictureUrl) ? (
             <Image
-              src={dish.pictureUrl}
+              src={getImageUrl(dish.pictureUrl)!}
               fill
               alt={dish.name}
               className="object-cover transition-transform duration-300 hover:scale-105"

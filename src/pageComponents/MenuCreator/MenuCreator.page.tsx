@@ -73,32 +73,47 @@ export const MenuCreatorPage = ({
 
   return (
     <div className="my-12 flex w-full max-w-3xl flex-col gap-6 ">
-      <div className="flex flex-col gap-4">
-        <div className="flex flex-col justify-between gap-2 md:flex-row md:gap-0">
-          <div className="flex flex-row gap-4">
-            <div className="relative aspect-square h-full  ">
-              {getImageUrl(data.logoImageUrl) && (
-                <Image
-                  src={getImageUrl(data.logoImageUrl)!}
-                  fill
-                  alt="Background image"
-                  className="rounded-lg object-cover shadow-md"
-                />
-              )}
-            </div>
-            <div className="flex flex-col justify-center gap-2">
-              <h1 className="whitespace-nowrap text-3xl font-semibold">
-                {data.name}
-              </h1>
-              <div className="flex flex-row items-center gap-1">
-                <Icons.map size={16} />
-                <h3 className="whitespace-nowrap text-sm text-muted-foreground">
-                  {data.city}, {data.address}
-                </h3>
-              </div>
+      <div className="relative flex flex-col">
+        {getImageUrl(data.backgroundImageUrl) ? (
+          <div className="relative aspect-[3/1] w-full overflow-hidden rounded-lg shadow-sm md:aspect-[4/1]">
+            <Image
+              src={getImageUrl(data.backgroundImageUrl)!}
+              fill
+              alt="Restaurant banner"
+              className="object-cover"
+            />
+          </div>
+        ) : (
+          <div className="h-32 w-full rounded-lg bg-muted/30" />
+        )}
+
+        <div className="flex flex-col gap-4 px-2 md:flex-row md:items-end md:gap-6">
+          <div className="relative -mt-10 flex h-24 w-24 flex-shrink-0 items-center justify-center rounded-xl bg-background shadow-md ring-4 ring-background md:-mt-12 md:h-32 md:w-32">
+            {getImageUrl(data.logoImageUrl) ? (
+              <Image
+                src={getImageUrl(data.logoImageUrl)!}
+                fill
+                alt="Restaurant logo"
+                className="rounded-lg object-cover"
+              />
+            ) : (
+              <Icons.store className="h-10 w-10 text-muted-foreground" />
+            )}
+          </div>
+
+          <div className="flex flex-1 flex-col justify-end gap-1 pb-2">
+            <h1 className="text-3xl font-bold leading-none tracking-tight md:text-4xl">
+              {data.name}
+            </h1>
+            <div className="flex flex-row items-center gap-1.5 text-muted-foreground">
+              <Icons.map size={16} />
+              <h3 className="text-sm font-medium">
+                {data.city}, {data.address}
+              </h3>
             </div>
           </div>
-          <div className="my-auto h-full">
+
+          <div className="flex items-center pb-2">
             <MenuLanguagesSelector
               menuLanguages={data.menuLanguages}
               selectedLanguageId={
@@ -111,8 +126,10 @@ export const MenuCreatorPage = ({
       </div>
       <hr />
       <div className="flex h-full flex-col gap-6">
-        <div className="flex flex-col                                                                      justify-between gap-4 md:flex-row md:items-center">
-          <h2 className="text-3xl font-bold">{t("menuCreator.dishesList")}</h2>
+        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
+          <h2 className="text-2xl font-bold tracking-tight">
+            {t("menuCreator.dishesList")}
+          </h2>
           <div className="flex flex-row items-center gap-3">
             <AddDishButton />
             <AddCategoryButton />
@@ -128,7 +145,7 @@ export const MenuCreatorPage = ({
             <hr />
             <div className="flex w-full flex-col justify-between gap-2 md:flex-row md:items-center md:gap-0 ">
               <div className="flex flex-col gap-2">
-                <h3 className="text-2xl font-semibold">
+                <h3 className="text-xl font-semibold tracking-tight">
                   {category?.name ?? t("menuCreator.noCategory")}
                 </h3>
                 {category &&
@@ -246,64 +263,60 @@ const DishItem = ({
   const { t } = useTranslation();
 
   return (
-    <>
-      <Accordion
-        type="single"
-        collapsible
-        className="flex flex-col   border border-muted px-6 pb-4 pt-6 shadow-sm"
-      >
-        <div className="flex w-full flex-col justify-between gap-4 md:flex-row">
-          <div className="flex w-full flex-row items-center gap-3">
-            {getImageUrl(pictureUrl) && (
-              <div className="relative aspect-square h-full ">
-                <Image
-                  src={getImageUrl(pictureUrl)!}
-                  alt="Dish Name"
-                  fill
-                  className="rounded-md"
-                />
-              </div>
-            )}
-            <div className="flex w-full flex-col py-2">
-              <div className="flex w-full flex-row items-center gap-3">
-                <p className="text-xl font-medium">{name}</p>
-              </div>
-              <p className="text-sm ">
-                {price} {currencySymbol}
-              </p>
-
-              <p className="text-xs text-muted-foreground">{description}</p>
-              {menuLanguages.length !== translatedDishData.length && (
-                <p className="text-xs text-red-500">
-                  {t("menuCreator.dishNotTranslated")}
-                </p>
-              )}
-            </div>
+    <div className="flex w-full flex-col justify-between gap-4 rounded-lg border p-4 shadow-sm md:flex-row md:items-center">
+      <div className="flex w-full flex-row items-center gap-4">
+        {getImageUrl(pictureUrl) && (
+          <div className="relative aspect-square h-20 w-20 flex-shrink-0 md:h-24 md:w-24">
+            <Image
+              src={getImageUrl(pictureUrl)!}
+              alt="Dish Name"
+              fill
+              className="rounded-md object-cover"
+            />
           </div>
-          <div className="flex flex-col gap-4 ">
-            <div className="flex flex-row items-center gap-3">
-              <DishVisibilitySwitch dishId={id} isVisible={isVisible} />
-              <EditDishButton
-                defaultValues={{
-                  price: price,
-                  id,
-                  categoryId,
-                  translatedDishData,
-                  imageUrl: pictureUrl,
-                  ingredients: ingredients,
-                  calories: calories ?? undefined,
-                  carbohydrates: carbohydrates ?? undefined,
-                  fats: fats ?? undefined,
-                  proteins: protein ?? undefined,
-                  isVisible: isVisible,
-                }}
-              />
-              <DeleteDishButton id={id} dishName={name} />
-            </div>
+        )}
+        <div className="flex w-full flex-col gap-1">
+          <div className="flex w-full flex-row items-center gap-3">
+            <p className="text-xl font-medium">{name}</p>
+          </div>
+          <p className="text-sm font-semibold">
+            {price} {currencySymbol}
+          </p>
+
+          <p className="text-xs text-muted-foreground">{description}</p>
+          {menuLanguages.length !== translatedDishData.length && (
+            <p className="text-xs text-red-500">
+              {t("menuCreator.dishNotTranslated")}
+            </p>
+          )}
+
+          <div className="mt-2 flex flex-row items-center gap-3">
+            <DishVisibilitySwitch dishId={id} isVisible={isVisible} />
+            <EditDishButton
+              defaultValues={{
+                price: price,
+                id,
+                categoryId,
+                translatedDishData,
+                imageUrl: pictureUrl,
+                ingredients: ingredients,
+                calories: calories ?? undefined,
+                carbohydrates: carbohydrates ?? undefined,
+                fats: fats ?? undefined,
+                proteins: protein ?? undefined,
+                isVisible: isVisible,
+              }}
+              buttonProps={{ size: "sm", className: "h-8 px-3 text-xs" }}
+            />
+            <DeleteDishButton
+              id={id}
+              dishName={name}
+              buttonProps={{ size: "sm", className: "h-8 px-3 text-xs" }}
+            />
           </div>
         </div>
-      </Accordion>
-    </>
+      </div>
+    </div>
   );
 };
 

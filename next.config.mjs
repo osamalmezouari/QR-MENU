@@ -8,6 +8,7 @@ await import("./src/env.mjs");
 const config = {
   reactStrictMode: true,
   images: {
+    unoptimized: true,
     remotePatterns: [
       {
         hostname: "flagsapi.com",
@@ -26,6 +27,10 @@ const config = {
       },
       {
         hostname: "fybyyulpqxevonkizdsb.supabase.co",
+      },
+      {
+        // CloudFront CDN for S3 images
+        hostname: "d2hp0wvw6p2u32.cloudfront.net",
       }
     ],
   },
@@ -52,12 +57,19 @@ const config = {
         permanent: true,
       },
       {
-        source:'/return-policy',
+        source: '/return-policy',
         destination: 'https://tryhards.space/return-policy',
         permanent: true,
       }
     ]
-  }
+  },
+  webpack: (config) => {
+    config.externals.push({
+      "utf-8-validate": "commonjs utf-8-validate",
+      bufferutil: "commonjs bufferutil",
+    });
+    return config;
+  },
 };
 
 export default config;

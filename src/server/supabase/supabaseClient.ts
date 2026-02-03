@@ -7,12 +7,13 @@ import { env } from "~/env.mjs";
 /**
  * Supabase Client Configuration
  * 
- * IMPORTANT: Supabase is used ONLY for:
- * 1. Authentication (user sign up, login, password reset, OAuth, etc.)
- * 2. File Storage (menu images, dish images, logos)
+ * IMPORTANT: Supabase is used ONLY for Authentication (user sign up, login, 
+ * password reset, OAuth, etc.).
  * 
  * All application data (menus, dishes, categories, profiles, etc.) is stored
  * in the local PostgreSQL database configured via Prisma.
+ * 
+ * File storage (images) is handled by AWS S3 via S3StorageProvider.
  */
 
 
@@ -47,6 +48,3 @@ export const getUserAsAdmin = async (token: string) => {
   return data;
 };
 
-export const storageBucketsNames = {
-  menus: "menus-files",
-} as const;

@@ -14,12 +14,16 @@ import {
 import { Button } from "~/components/ui/button";
 import { api } from "~/trpc/react";
 
+import { type ButtonProps } from "~/components/ui/button";
+
 export const DeleteDishButton = ({
   dishName,
   id,
+  buttonProps,
 }: {
   dishName: string;
   id: string;
+  buttonProps?: ButtonProps;
 }) => {
   const { t } = useTranslation();
   const [modalOpen, setModalOpen] = useState(false);
@@ -34,7 +38,9 @@ export const DeleteDishButton = ({
     <>
       <AlertDialog open={modalOpen} onOpenChange={(open) => setModalOpen(open)}>
         <AlertDialogTrigger asChild>
-          <Button variant="destructive">{t("deleteDishButton.delete")}</Button>
+          <Button variant="destructive" {...buttonProps}>
+            {t("deleteDishButton.delete")}
+          </Button>
         </AlertDialogTrigger>
         <AlertDialogContent>
           <AlertDialogHeader>

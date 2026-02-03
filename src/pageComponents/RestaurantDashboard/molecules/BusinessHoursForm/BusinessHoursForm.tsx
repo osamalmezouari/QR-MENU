@@ -8,6 +8,7 @@ import { Switch } from "~/components/ui/switch";
 import { api } from "~/trpc/react";
 import { useToast } from "~/components/ui/use-toast";
 import { useTranslation } from "react-i18next";
+import { useEffect } from "react";
 
 const DAY_NAMES = [
   "Sunday",
@@ -33,9 +34,15 @@ interface BusinessHoursFormValues {
 export const BusinessHoursForm = ({
   menuId,
   defaultHours,
+  onChange,
+  value,
+  hideSubmit = false,
 }: {
-  menuId: string;
+  menuId?: string;
   defaultHours?: BusinessHour[];
+  onChange?: (hours: BusinessHour[]) => void;
+  value?: BusinessHour[];
+  hideSubmit?: boolean;
 }) => {
   const { t } = useTranslation();
   const { toast } = useToast();
@@ -53,16 +60,29 @@ export const BusinessHoursForm = ({
     );
   });
 
+  const hoursToUse = (value && value.length > 0) ? value : initialHours;
+
   const form = useForm<BusinessHoursFormValues>({
     defaultValues: {
-      hours: initialHours,
+      hours: hoursToUse,
     },
+    values: (value && value.length > 0) ? { hours: value } : undefined,
   });
 
   const { mutateAsync, isLoading } =
     api.menus.upsertBusinessHours.useMutation();
 
   const onSubmit = async (values: BusinessHoursFormValues) => {
+    // If onChange is present, delegate to parent only.
+    // If menuId is present, we might still want to allow saving? 
+    // Usually if controlled (onChange), we don't save here.
+    if (onChange) {
+        onChange(values.hours);
+        return;
+    }
+    
+    if (!menuId) return;
+
     try {
       await mutateAsync({
         menuId,
@@ -89,7 +109,26 @@ export const BusinessHoursForm = ({
     }
   };
 
+
+
   const hours = form.watch("hours");
+  
+  // Propagate changes if controlled
+  // We can use generic form change handler or just rely on submit/next in wizard. 
+  // However, for immediate feedback or state consistency, using onChange inside effects/watch is better?
+  // But doing it on every keystroke might be perf heavy. 
+  // Let's rely on the form submission (triggered via ref or just on "onSubmit" if we had a button).
+  // BUT the wizard "onNext" is outside. 
+  // So we need to sync state continuously OR trigger submit from outside.
+  // Syncing on change is easiest for "Next" button validation.
+  useEffect(() => {
+    if (onChange) {
+        const subscription = form.watch((value) => {
+           if(value.hours) onChange(value.hours as BusinessHour[]);
+        });
+        return () => subscription.unsubscribe();
+    }
+  }, [form, onChange]);
 
   return (
     <Form {...form}>
@@ -119,7 +158,7 @@ export const BusinessHoursForm = ({
                 <h3 className="font-semibold">
                   {t("businessHoursForm.title", "Business Hours")}
                 </h3>
-                {(!defaultHours || defaultHours.length === 0) && (
+                {!hideSubmit && (!defaultHours || defaultHours.length === 0) && (
                   <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-700">
                     {t("businessHoursForm.notSaved", "Not Saved")}
                   </span>
@@ -196,11 +235,13 @@ export const BusinessHoursForm = ({
             })}
           </div>
 
+           {!hideSubmit && (
           <Button type="submit" className="mt-4 w-full" disabled={isLoading}>
             {isLoading
               ? t("businessHoursForm.saving", "Saving...")
               : t("businessHoursForm.save", "Save Hours")}
           </Button>
+          )}
         </div>
       </form>
     </Form>

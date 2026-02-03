@@ -48,8 +48,10 @@ export const AddDishButton = ({
 
 export const EditDishButton = ({
   defaultValues,
+  buttonProps,
 }: {
   defaultValues: WithRequired<AddDishFormValues, "id">;
+  buttonProps?: ButtonProps;
 }) => {
   const [modalOpen, setModalOpen] = useState(false);
   const { t } = useTranslation();
@@ -57,7 +59,7 @@ export const EditDishButton = ({
   return (
     <Dialog open={modalOpen} onOpenChange={(open) => setModalOpen(open)}>
       <DialogTrigger asChild>
-        <Button>{t("addDishButton.edit")}</Button>
+        <Button {...buttonProps}>{t("addDishButton.edit")}</Button>
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>

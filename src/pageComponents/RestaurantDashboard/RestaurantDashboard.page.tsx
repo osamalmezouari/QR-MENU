@@ -10,7 +10,7 @@ import {
   useSearchParams,
 } from "next/navigation";
 import { useUser } from "~/providers/AuthProvider/AuthProvider";
-import { uploadFileToStorage } from "~/utils/uploadFile";
+import { fileToBase64 } from "~/utils/fileToBase64";
 import {
   generateCoverImagePath,
   generateLogoImagePath,
@@ -61,6 +61,7 @@ export const RestaurantDashboard = ({
     api.menus.updateMenuBackgroundImg.useMutation();
   const { mutateAsync: updateLogoImage } =
     api.menus.updateMenuLogoImg.useMutation();
+  const { mutateAsync: uploadImage } = api.menus.uploadImage.useMutation();
 
   const handleTogglePublish = async () => {
     if (!data) return;
@@ -88,11 +89,9 @@ export const RestaurantDashboard = ({
   const handleBackgroundUpdate = async (file: Blob) => {
     if (!data || !user) return;
     try {
-      const { path, error } = await uploadFileToStorage(
-        generateCoverImagePath({ restaurantId: data.id }),
-        file,
-      );
-      if (error) throw error;
+      const base64Data = await fileToBase64(file);
+      const imagePath = generateCoverImagePath({ restaurantId: data.id });
+      const { path } = await uploadImage({ base64Data, path: imagePath });
 
       await updateBgImage({
         menuId: data.id,
@@ -123,11 +122,9 @@ export const RestaurantDashboard = ({
   const handleLogoUpdate = async (file: Blob) => {
     if (!data || !user) return;
     try {
-      const { path, error } = await uploadFileToStorage(
-        generateLogoImagePath({ restaurantId: data.id }),
-        file,
-      );
-      if (error) throw error;
+      const base64Data = await fileToBase64(file);
+      const imagePath = generateLogoImagePath({ restaurantId: data.id });
+      const { path } = await uploadImage({ base64Data, path: imagePath });
 
       await updateLogoImage({
         menuId: data.id,

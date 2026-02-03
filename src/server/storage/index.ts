@@ -1,32 +1,24 @@
 import { env } from "~/env.mjs";
-import { GCSStorageProvider } from "./GCSStorageProvider";
 import type { IStorageProvider } from "./IStorageProvider";
 import { S3StorageProvider } from "./S3StorageProvider";
-import { SupabaseStorageProvider } from "./SupabaseStorageProvider";
 
 export type {
   IStorageProvider,
   StorageUploadOptions,
   StorageUploadResult,
 } from "./IStorageProvider";
-export { processImage, getImageMetadata } from "./imageProcessor";
+// NOTE: Do NOT re-export from imageProcessor here - it imports 'sharp' which
+// has native dependencies that can't be bundled for client-side code.
+// Import directly from './imageProcessor' in server-only code when needed.
 
 /**
- * Get the configured storage provider based on environment
+ * Get the configured storage provider
  *
- * - STORAGE_PROVIDER=s3 -> AWS S3 (production recommended)
- * - STORAGE_PROVIDER=gcs -> Google Cloud Storage
- * - STORAGE_PROVIDER=supabase -> Supabase Storage (development)
+ * Uses AWS S3 for all storage operations.
+ * CloudFront CDN is used for serving images.
  */
 export const getStorageProvider = (): IStorageProvider => {
-  switch (env.STORAGE_PROVIDER) {
-    case "s3":
-      return new S3StorageProvider();
-    case "gcs":
-      return new GCSStorageProvider();
-    default:
-      return new SupabaseStorageProvider();
-  }
+  return new S3StorageProvider();
 };
 
 /**

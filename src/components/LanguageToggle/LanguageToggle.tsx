@@ -24,52 +24,52 @@ const languagesMap: LanguageMap = {
   en: {
     label: "English",
     shortLabel: "EN",
-    icon: "🇬🇧",
+    icon: "https://flagsapi.com/GB/flat/64.png",
   },
   es: {
     label: "Español",
     shortLabel: "ES",
-    icon: "🇪🇸",
+    icon: "https://flagsapi.com/ES/flat/64.png",
   },
   ar: {
     label: "العربية",
     shortLabel: "AR",
-    icon: "🇸🇦",
+    icon: "https://flagsapi.com/SA/flat/64.png",
   },
   pt: {
     label: "Português",
     shortLabel: "PT",
-    icon: "🇧🇷",
+    icon: "https://flagsapi.com/BR/flat/64.png",
   },
   fr: {
     label: "Français",
     shortLabel: "FR",
-    icon: "🇫🇷",
+    icon: "https://flagsapi.com/FR/flat/64.png",
   },
   de: {
     label: "Deutsch",
     shortLabel: "DE",
-    icon: "🇩🇪",
+    icon: "https://flagsapi.com/DE/flat/64.png",
   },
   it: {
     label: "Italiano",
     shortLabel: "IT",
-    icon: "🇮🇹",
+    icon: "https://flagsapi.com/IT/flat/64.png",
   },
   pl: {
     label: "Polski",
     shortLabel: "PL",
-    icon: "🇵🇱",
+    icon: "https://flagsapi.com/PL/flat/64.png",
   },
   nl: {
     label: "Nederlands",
     shortLabel: "NL",
-    icon: "🇳🇱",
+    icon: "https://flagsapi.com/NL/flat/64.png",
   },
   el: {
     label: "Ελληνικά",
     shortLabel: "EL",
-    icon: "🇬🇷",
+    icon: "https://flagsapi.com/GR/flat/64.png",
   },
 };
 
@@ -89,7 +89,13 @@ export function LanguageToggle() {
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <button className="group flex items-center gap-2 rounded-full border border-gray-200 bg-white px-3 py-2 text-sm font-medium text-[#1C1C1C] shadow-sm transition-all hover:border-[#FF811A]/30 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-[#FF811A]/20">
-          <span className="text-base">{currentLanguage.icon}</span>
+          <span className="flex items-center justify-center">
+             <img 
+               src={currentLanguage.icon} 
+               alt={currentLanguage.label} 
+               className="h-5 w-5 object-contain"
+             />
+          </span>
           <span className="hidden sm:inline text-[#696969] group-hover:text-[#1C1C1C]">
             {currentLanguage.shortLabel}
           </span>
@@ -118,7 +124,13 @@ export function LanguageToggle() {
                 : "text-[#1C1C1C] hover:bg-gray-50"
             }`}
           >
-            <span className="text-lg">{icon}</span>
+            <span className="flex items-center justify-center">
+              <img 
+                 src={icon} 
+                 alt={label} 
+               className="h-5 w-5 object-contain"
+              />
+            </span>
             <span className="flex-1 font-medium">{label}</span>
             {currentLang === language && (
               <svg className="h-4 w-4 text-[#FF811A]" fill="currentColor" viewBox="0 0 20 20">

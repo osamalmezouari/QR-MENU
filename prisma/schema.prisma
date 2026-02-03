@@ -11,7 +11,7 @@ datasource db {
 
 /// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
 model Categories {
-  id                    String                  @id @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  id                    String                  @id @default(uuid()) @db.Uuid
   menuId                String                  @map("menu_id") @db.Uuid
   createdAt             DateTime                @default(now()) @map("created_at") @db.Timestamptz(6)
   isVisible             Boolean                 @default(true) @map("is_visible")
@@ -37,7 +37,7 @@ model CategoriesTranslation {
 
 /// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
 model Dishes {
-  id            String   @id @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  id            String   @id @default(uuid()) @db.Uuid
   price         Int
   pictureUrl    String?  @map("picture_url")
   menuId        String   @map("menu_id") @db.Uuid
@@ -85,7 +85,7 @@ model DishesTranslation {
 
 /// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
 model Languages {
-  id                    String                  @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  id                    String                  @id @default(uuid()) @db.Uuid
   name                  String                  @unique
   isoCode               String                  @map("iso_code")
   flagUrl               String                  @default("''") @map("flag_url")
@@ -112,7 +112,7 @@ model MenuLanguages {
 
 /// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
 model Menus {
-  id                 String          @id @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  id                 String          @id @default(uuid()) @db.Uuid
   name               String          @db.VarChar
   userId             String          @map("user_id") @db.Uuid
   slug               String          @unique @db.VarChar
@@ -142,7 +142,7 @@ model Menus {
 
 /// Business hours for each day of the week per restaurant
 model BusinessHours {
-  id        String  @id @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  id        String  @id @default(uuid()) @db.Uuid
   menuId    String  @map("menu_id") @db.Uuid
   dayOfWeek Int     @map("day_of_week") // 0=Sunday, 1=Monday, ..., 6=Saturday
   openTime  String? @map("open_time") @db.VarChar // "09:00" format
@@ -159,7 +159,7 @@ model BusinessHours {
 /// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
 /// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
 model Profiles {
-  id         String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  id         String    @id @default(uuid()) @db.Uuid
   email      String    @unique @db.VarChar
   username   String?   @unique @db.VarChar
   fullName   String?   @map("full_name") @db.VarChar

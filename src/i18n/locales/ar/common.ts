@@ -683,6 +683,17 @@ const messages: Resources["common"] = {
     noDishes: "لا توجد أطباق في هذه الفئة.",
     welcomeMessage: "مرحباً بكم في مطعمنا! استكشفوا قائمتنا الشهية.",
   },
+  dishDetails: {
+    close: "إغلاق",
+    nutritionalInfo: "المعلومات الغذائية",
+    calories: "سعرات حرارية",
+    protein: "بروتين",
+    carbs: "كربوهيدرات",
+    fat: "دهون",
+    weight: "وزن",
+    ingredients: "مكونات",
+    noAdditionalInfo: "لا تتوفر معلومات إضافية",
+  },
 };
 
 export default messages;

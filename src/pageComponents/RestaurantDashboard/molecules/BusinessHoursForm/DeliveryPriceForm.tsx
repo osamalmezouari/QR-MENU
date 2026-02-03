@@ -8,6 +8,7 @@ import { FormInput } from "~/components/FormInput/FormInput";
 import { api } from "~/trpc/react";
 import { useToast } from "~/components/ui/use-toast";
 import { useTranslation } from "react-i18next";
+import { useEffect } from "react";
 
 interface DeliveryPriceFormValues {
   deliveryPrice: number | null;
@@ -17,24 +18,37 @@ export const DeliveryPriceForm = ({
   menuId,
   defaultPrice,
   currencySymbol,
+  onChange,
+  value,
+  hideSubmit = false,
 }: {
-  menuId: string;
+  menuId?: string;
   defaultPrice?: number | null;
   currencySymbol: string;
+  onChange?: (price: number | null) => void;
+  value?: number | null;
+  hideSubmit?: boolean;
 }) => {
   const { t } = useTranslation();
   const { toast } = useToast();
 
   const form = useForm<DeliveryPriceFormValues>({
     defaultValues: {
-      deliveryPrice: defaultPrice ?? null,
+      deliveryPrice: value !== undefined ? value : (defaultPrice ?? null),
     },
+    values: value !== undefined ? { deliveryPrice: value } : undefined,
   });
 
   const { mutateAsync, isLoading } =
     api.menus.updateDeliveryPrice.useMutation();
 
   const onSubmit = async (values: DeliveryPriceFormValues) => {
+    if (onChange) {
+        onChange(values.deliveryPrice);
+        return;
+    }
+    if(!menuId) return;
+
     try {
       await mutateAsync({
         menuId,
@@ -55,6 +69,17 @@ export const DeliveryPriceForm = ({
       });
     }
   };
+
+  // Sync for controlled mode
+  useEffect(() => {
+    if (onChange) {
+        const sub = form.watch((val) => {
+            // Check undefined to allow null
+            if(val.deliveryPrice !== undefined) onChange(val.deliveryPrice);
+        });
+        return () => sub.unsubscribe();
+    }
+  }, [form, onChange]);
 
   return (
     <Form {...form}>
@@ -119,11 +144,13 @@ export const DeliveryPriceForm = ({
             )}
           />
 
+          {!hideSubmit && (
           <Button type="submit" className="mt-4 w-full" disabled={isLoading}>
             {isLoading
               ? t("deliveryPriceForm.saving", "Saving...")
               : t("deliveryPriceForm.save", "Save")}
           </Button>
+          )}
         </div>
       </form>
     </Form>

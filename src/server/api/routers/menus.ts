@@ -19,6 +19,8 @@ import {
   generateLogoImagePath,
 } from "~/server/supabase/storagePaths";
 import { getStorageProvider } from "~/server/storage";
+// NOTE: processImage is imported dynamically inside uploadImage mutation
+// to avoid bundling sharp at the top level (causes webpack errors)
 import { asOptionalField } from "~/utils/utils";
 import { paddle } from "~/lib/paddle";
 import { env } from "~/env.mjs";
@@ -66,50 +68,111 @@ const getMaxMenusForPriceId = (priceId: string | null): number => {
 };
 
 /**
+ * Helper to add timeout to promises
+ */
+const withTimeout = <T>(promise: Promise<T>, ms: number): Promise<T> => {
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => {
+      reject(new Error(`Operation timed out after ${ms}ms`));
+    }, ms);
+    promise
+      .then((value) => {
+        clearTimeout(timer);
+        resolve(value);
+      })
+      .catch((err) => {
+        clearTimeout(timer);
+        reject(err);
+      });
+  });
+};
+
+/**
+ * Helper to retry an async operation with exponential backoff
+ */
+const withRetry = async <T>(
+  operation: () => Promise<T>,
+  retries: number = 3,
+  baseDelayMs: number = 1000,
+): Promise<T> => {
+  let lastError: Error | null = null;
+  for (let attempt = 0; attempt < retries; attempt++) {
+    try {
+      return await operation();
+    } catch (error) {
+      lastError = error instanceof Error ? error : new Error(String(error));
+      if (attempt < retries - 1) {
+        const delay = baseDelayMs * Math.pow(2, attempt);
+        console.log(
+          `[Paddle] Retry attempt ${
+            attempt + 1
+          }/${retries} after ${delay}ms...`,
+        );
+        await new Promise((resolve) => setTimeout(resolve, delay));
+      }
+    }
+  }
+  throw lastError;
+};
+
+/**
  * Fetch the user's active subscription price ID from Paddle
  * Returns null if no active subscription
+ *
+ * Includes retry logic and timeout handling for network stability
  */
 const getUserSubscriptionPriceId = async (
   email: string,
 ): Promise<string | null> => {
   try {
-    // Find customer by email
-    const customerCollection = paddle.customers.list({ email: [email] });
-    const customers = await customerCollection.next();
+    return await withRetry(
+      async () => {
+        // Find customer by email (with 15s timeout)
+        const customerCollection = paddle.customers.list({ email: [email] });
+        const customers = await withTimeout(customerCollection.next(), 15000);
 
-    if (!customers || customers.length === 0) {
-      return null;
-    }
+        if (!customers || customers.length === 0) {
+          return null;
+        }
 
-    const customer = customers[0];
-    if (!customer) return null;
+        const customer = customers[0];
+        if (!customer) return null;
 
-    // Get subscriptions for this customer
-    const subscriptionCollection = paddle.subscriptions.list({
-      customerId: [customer.id],
-    });
-    const subscriptions = await subscriptionCollection.next();
+        // Get subscriptions for this customer (with 15s timeout)
+        const subscriptionCollection = paddle.subscriptions.list({
+          customerId: [customer.id],
+        });
+        const subscriptions = await withTimeout(
+          subscriptionCollection.next(),
+          15000,
+        );
 
-    if (!subscriptions || subscriptions.length === 0) {
-      return null;
-    }
+        if (!subscriptions || subscriptions.length === 0) {
+          return null;
+        }
 
-    // Find active subscription (including trialing)
-    const activeSubscription = subscriptions.find(
-      (sub) =>
-        sub.status === "active" ||
-        sub.status === "trialing" ||
-        sub.status === "past_due",
-    );
+        // Find active subscription (including trialing)
+        const activeSubscription = subscriptions.find(
+          (sub) =>
+            sub.status === "active" ||
+            sub.status === "trialing" ||
+            sub.status === "past_due",
+        );
 
-    if (!activeSubscription) {
-      return null;
-    }
+        if (!activeSubscription) {
+          return null;
+        }
 
-    // Return the first item's price ID
-    return activeSubscription.items[0]?.price?.id ?? null;
+        // Return the first item's price ID
+        return activeSubscription.items[0]?.price?.id ?? null;
+      },
+      3,
+      2000,
+    ); // 3 retries with 2s base delay (2s, 4s, 8s)
   } catch (error) {
-    console.error("[Menus] Error fetching subscription:", error);
+    console.error("[Menus] Error fetching subscription after retries:", error);
+    // On complete failure, return null (no subscription detected)
+    // This is safer than blocking the user entirely
     return null;
   }
 };
@@ -202,7 +265,139 @@ const getFullMenu = async (slug: string, db: PrismaClient) =>
     },
   });
 
+const fullRestaurantValidationSchema = z.object({
+  menu: menuValidationSchema,
+  socials: socialMediaValidationSchema.optional(),
+  deliveryPrice: z.number().nullable().optional(),
+  languageIds: z.array(z.string()),
+  defaultLanguageId: z.string().optional(),
+  hours: z.array(
+    z.object({
+      dayOfWeek: z.number().min(0).max(6),
+      openTime: z.string().nullable(),
+      closeTime: z.string().nullable(),
+      isClosed: z.boolean(),
+    })
+  ),
+  imagePaths: z.object({
+    logo: z.string().nullable().optional(),
+    cover: z.string().nullable().optional(),
+  }).optional(),
+});
+
+
 export const menusRouter = createTRPCRouter({
+  createFullRestaurant: privateProcedure
+    .input(fullRestaurantValidationSchema)
+    .mutation(async ({ ctx, input }) => {
+      const {
+        menu: menuData,
+        socials,
+        deliveryPrice,
+        languageIds,
+        defaultLanguageId,
+        hours,
+        imagePaths,
+      } = input;
+
+      const userEmail = ctx.user.email;
+      if (!userEmail) {
+        throw new TRPCError({
+          code: "BAD_REQUEST",
+          message: "User email is required",
+        });
+      }
+
+      // 1. Check Limits
+      const priceId = await getUserSubscriptionPriceId(userEmail);
+      const maxMenus = getMaxMenusForPriceId(priceId);
+      const currentMenuCount = await ctx.db.menus.count({
+        where: { userId: ctx.user.id },
+      });
+
+      if (currentMenuCount >= maxMenus && maxMenus !== 0) {
+        if (maxMenus === 0) {
+           throw new TRPCError({
+              code: "FORBIDDEN",
+              message: "You need an active subscription.",
+            });
+        }
+        throw new TRPCError({
+          code: "FORBIDDEN",
+          message: `Limit reached: ${maxMenus}`,
+        });
+      }
+
+      // 2. Transaction
+      return await ctx.db.$transaction(async (prisma) => {
+        // Create Menu
+        const newMenu = await prisma.menus.create({
+          data: {
+            name: menuData.name,
+            address: menuData.address,
+            city: menuData.city,
+            slug: generateMenuSlug({ name: menuData.name, city: menuData.city }),
+            userId: ctx.user.id,
+            contactNumber: menuData.contactPhoneNumber,
+            currencySymbol: menuData.currencySymbol,
+            isPublished: false,
+            deliveryPrice: deliveryPrice,
+            facebookUrl: socials?.facebookUrl || null,
+            instagramUrl: socials?.instagramUrl || null,
+            googleReviewUrl: socials?.googleReviewUrl || null,
+            logoImageUrl: imagePaths?.logo || null,
+            backgroundImageUrl: imagePaths?.cover || null,
+          }
+        });
+
+        // Add Languages
+        // Ensure default language is in the list
+        const finalLanguageIds = new Set(languageIds);
+        if (defaultLanguageId) finalLanguageIds.add(defaultLanguageId);
+
+        // If no default provided but languages exist, pick first
+        let specificDefault = defaultLanguageId;
+        if (!specificDefault && finalLanguageIds.size > 0) {
+            specificDefault = Array.from(finalLanguageIds)[0];
+        }
+
+        // If no languages at all, add Polish as default fallback (legacy behavior)
+        if (finalLanguageIds.size === 0) {
+            // We need the ID for Polish.
+            const polishLang = await prisma.languages.findUnique({ where: { name: POLISH_LANGUAGE_NAME }});
+            if (polishLang) {
+                finalLanguageIds.add(polishLang.id);
+                specificDefault = polishLang.id;
+            }
+        }
+
+        if (finalLanguageIds.size > 0) {
+             await prisma.menuLanguages.createMany({
+                data: Array.from(finalLanguageIds).map(langId => ({
+                    menuId: newMenu.id,
+                    languageId: langId,
+                    isDefault: langId === specificDefault
+                }))
+            });
+        }
+
+        // Add Hours
+        if (hours && hours.length > 0) {
+            await prisma.businessHours.createMany({
+                data: hours.map(h => ({
+                    menuId: newMenu.id,
+                    dayOfWeek: h.dayOfWeek,
+                    openTime: h.openTime,
+                    closeTime: h.closeTime,
+                    isClosed: h.isClosed
+                }))
+            });
+        }
+
+        return newMenu;
+      });
+    }),
+
   getMenus: privateProcedure.query(({ ctx }) => {
     return ctx.db.menus.findMany({
       where: {
@@ -845,5 +1040,61 @@ export const menusRouter = createTRPCRouter({
           isVisible: input.isVisible,
         },
       });
+    }),
+
+  /**
+   * Upload an image to cloud storage
+   *
+   * Client sends base64-encoded image data, server processes (resize, convert to WebP)
+   * and uploads to the configured storage provider. Returns the relative path.
+   *
+   * This keeps sharp (image processing) server-side to avoid client bundling issues.
+   */
+  uploadImage: privateProcedure
+    .input(
+      z.object({
+        /** Base64-encoded image data */
+        base64Data: z.string(),
+        /** Target path for the image (e.g., "restaurants/123/logo.webp") */
+        path: z.string(),
+      }),
+    )
+    .mutation(async ({ input }) => {
+      try {
+        // Decode base64 to buffer
+        // Handle data URL format (data:image/png;base64,xxx) or raw base64
+        const base64Content = input.base64Data.includes(",")
+          ? input.base64Data.split(",")[1]!
+          : input.base64Data;
+
+        const buffer = Buffer.from(base64Content, "base64");
+
+        // Dynamic import to avoid bundling sharp at the router top level
+        const { processImage } = await import(
+          "~/server/storage/imageProcessor"
+        );
+
+        // Process image: resize and convert to WebP
+        const processedBuffer = await processImage(buffer, {
+          maxWidth: 1600,
+          quality: 80,
+        });
+
+        // Upload to storage provider
+        const storage = getStorageProvider();
+        const result = await storage.upload(input.path, processedBuffer, {
+          contentType: "image/webp",
+          cacheControl: "public, max-age=31536000, immutable",
+        });
+
+        return { path: result.path };
+      } catch (error) {
+        console.error("Error uploading image:", error);
+        throw new TRPCError({
+          code: "INTERNAL_SERVER_ERROR",
+          message:
+            error instanceof Error ? error.message : "Failed to upload image",
+        });
+      }
     }),
 });

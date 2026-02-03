@@ -36,6 +36,8 @@ export const LayoutView = ({ children }: { children: React.ReactNode }) => {
   const restaurantName = menuData?.name || "Restaurant";
 
   const isRestaurantPage = path === `/menu/manage/${slug}/restaurant`;
+  const isMenuPage = path === `/menu/manage/${slug}/menu`;
+  const isSidebarHidden = isRestaurantPage || isMenuPage;
 
   // Get current page name for breadcrumb
   const getCurrentPageName = () => {
@@ -51,7 +53,7 @@ export const LayoutView = ({ children }: { children: React.ReactNode }) => {
 
   return (
     <div dir="ltr" className="flex w-full flex-1 flex-col gap-5">
-      {/* Breadcrumb Navigation */}
+      {/* Breadcrumb Navigation - Hide on Restaurant Overview */}
       <div className="flex items-center gap-2 border-b pb-4">
         <Link
           href="/dashboard"
@@ -62,34 +64,42 @@ export const LayoutView = ({ children }: { children: React.ReactNode }) => {
         </Link>
         <Icons.chevronRight className="h-4 w-4 text-muted-foreground" />
         <span className="text-sm font-medium">{restaurantName}</span>
-        <Icons.chevronRight className="h-4 w-4 text-muted-foreground" />
-        <span className="text-sm text-muted-foreground">
-          {getCurrentPageName()}
-        </span>
+        
+        {/* Only show current page name if Sidebar is VISIBLE */}
+        {!isSidebarHidden && (
+          <>
+            <Icons.chevronRight className="h-4 w-4 text-muted-foreground" />
+            <span className="text-sm text-muted-foreground">
+              {getCurrentPageName()}
+            </span>
+          </>
+        )}
       </div>
 
       <div className="flex flex-col gap-5 md:flex-row">
-        <aside className="flex flex-col md:sticky md:top-20 md:w-[200px] md:self-start">
-          <nav className="flex w-full grow flex-row flex-wrap gap-2 md:flex-col">
-            {/* Restaurant Navigation */}
-            <div className="w-full">
-              <Link href={`/menu/manage/${slug}/restaurant`}>
-                <span
-                  className={cn(
-                    "group flex w-full items-center whitespace-nowrap rounded-md px-3 py-2 text-sm font-medium hover:bg-accent hover:text-accent-foreground",
-                    isRestaurantPage ? "bg-accent" : "transparent",
-                  )}
-                >
-                  <Icons.store className="me-2 h-4 w-4 shrink-0" />
-                  {restaurantName}
-                </span>
-              </Link>
-            </div>
+        {!isSidebarHidden && (
+          <aside className="flex flex-col md:sticky md:top-20 md:w-[200px] md:self-start">
+            <nav className="flex w-full grow flex-row flex-wrap gap-2 md:flex-col">
+              {/* Restaurant Navigation */}
+              <div className="w-full">
+                <Link href={`/menu/manage/${slug}/restaurant`}>
+                  <span
+                    className={cn(
+                      "group flex w-full items-center whitespace-nowrap rounded-md px-3 py-2 text-sm font-medium hover:bg-accent hover:text-accent-foreground",
+                      isRestaurantPage ? "bg-accent" : "transparent",
+                    )}
+                  >
+                    <Icons.store className="me-2 h-4 w-4 shrink-0" />
+                    {restaurantName}
+                  </span>
+                </Link>
+              </div>
 
-            {/* Other nav items */}
-            <DashboardNav items={otherNavItems} />
-          </nav>
-        </aside>
+              {/* Other nav items */}
+              <DashboardNav items={otherNavItems} />
+            </nav>
+          </aside>
+        )}
         <div dir="auto" className="flex flex-1 items-center justify-center">
           {children}
         </div>

@@ -702,6 +702,17 @@ const messages: Resources["common"] = {
     welcomeMessage:
       "Willkommen in unserem Restaurant! Entdecken Sie unser köstliches Menü.",
   },
+  dishDetails: {
+    close: "Schließen",
+    nutritionalInfo: "Nährwertangaben",
+    calories: "Kalorien",
+    protein: "Protein",
+    carbs: "Kohlenhydrate",
+    fat: "Fett",
+    weight: "Gewicht",
+    ingredients: "Zutaten",
+    noAdditionalInfo: "Keine zusätzlichen Informationen verfügbar",
+  },
 };
 
 export default messages;

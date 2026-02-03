@@ -10,7 +10,7 @@ import { Input } from "~/components/ui/input";
 import { useToast } from "~/components/ui/use-toast";
 import { useUser } from "~/providers/AuthProvider/AuthProvider";
 import { assert } from "~/utils/assert";
-import { uploadFileToStorage } from "~/utils/uploadFile";
+import { fileToBase64 } from "~/utils/fileToBase64";
 import Select from "react-select";
 import CreatableSelect from "react-select/creatable";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "~/components/ui/tabs";
@@ -38,6 +38,7 @@ export const useUpsertDish = () => {
   const { mutateAsync } = api.menus.upsertDish.useMutation();
   const { mutateAsync: updateBgImage } =
     api.menus.updateDishImageUrl.useMutation();
+  const { mutateAsync: uploadImage } = api.menus.uploadImage.useMutation();
   const utils = api.useContext();
 
   const { slug } = useParams() as { slug: string };
@@ -58,17 +59,13 @@ export const useUpsertDish = () => {
       let imagePath: string | undefined | null;
 
       if (dishImageToUpload) {
-        const { path, error } = await uploadFileToStorage(
-          generateDishImagePath({
-            restaurantId: menuData.id,
-            dishId: newDish.id,
-          }),
-          dishImageToUpload,
-        );
-
-        if (error) throw error;
-
-        imagePath = path;
+        const base64Data = await fileToBase64(dishImageToUpload);
+        const path = generateDishImagePath({
+          restaurantId: menuData.id,
+          dishId: newDish.id,
+        });
+        const result = await uploadImage({ base64Data, path });
+        imagePath = result.path;
       } else if (dishImageToUpload === null) {
         imagePath = null;
       }

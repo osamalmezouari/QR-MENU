@@ -21,6 +21,8 @@ import { Icons } from "../Icons";
 import { AspectRatio } from "../ui/aspect-ratio";
 import { CropImageModal } from "../CropImageModal/CropImageModal";
 import { useTranslation } from "react-i18next";
+import { useToast } from "../ui/use-toast";
+import { getImageUrl } from "~/utils/imageUrl";
 
 export type ImageUploadProps<
   TFieldValues extends FieldValues = FieldValues,
@@ -36,6 +38,7 @@ export type ImageUploadProps<
   className?: string;
   helperText?: string;
   restoreButton?: boolean;
+  maxFileSizeMB?: number;
 };
 
 export const ImageUploadInput = <
@@ -51,14 +54,16 @@ export const ImageUploadInput = <
   cropImageAspectRatio = aspectRatio,
   helperText,
   restoreButton = true,
+  maxFileSizeMB = 2,
 }: ImageUploadProps<TFieldValues, TName>) => {
+  const { toast } = useToast();
   const { filesContent, errors, clear, plainFiles, openFilePicker } =
     useFilePicker({
       readAs: "DataURL",
       accept: "image/*",
       multiple: false,
       limitFilesConfig: { max: 1 },
-      maxFileSize: 0.001,
+      maxFileSize: maxFileSizeMB,
       imageSizeRestrictions: dimensionsRestrictions,
     });
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -89,11 +94,14 @@ export const ImageUploadInput = <
     clearErrors(name);
   };
 
+  // Build full URL for existing images from CDN
+  const resolvedDefaultImageUrl = getImageUrl(defaultImageUrl) ?? undefined;
+
   const objectUrl = useRef<string | null>(
     value ? URL.createObjectURL(value) : null,
   );
   const [imageSource, setImageSource] = useState(
-    objectUrl.current ?? defaultImageUrl,
+    objectUrl.current ?? resolvedDefaultImageUrl,
   );
   const previousErrors = useRef(errors);
   const fileErrorMessage =
@@ -101,10 +109,20 @@ export const ImageUploadInput = <
       ? getErrorMessagesFromFilePicker(errors[0] as FilePickerError).join("\n")
       : undefined;
 
+  // Show toast when file size or validation errors occur
   if (
     previousErrors.current !== errors &&
-    error?.message !== fileErrorMessage
+    error?.message !== fileErrorMessage &&
+    fileErrorMessage
   ) {
+    previousErrors.current = errors;
+    handleSetError(fileErrorMessage);
+    toast({
+      title: t("imageUploadInput.uploadError", "Upload Error"),
+      description: fileErrorMessage,
+      variant: "destructive",
+    });
+  } else if (previousErrors.current !== errors) {
     previousErrors.current = errors;
     handleSetError(fileErrorMessage);
   }
@@ -130,7 +148,7 @@ export const ImageUploadInput = <
 
   const handleCancel = () => {
     clear();
-    setImageSource(defaultImageUrl);
+    setImageSource(resolvedDefaultImageUrl);
     onChange(undefined);
     handleSetError(undefined);
   };
@@ -176,7 +194,7 @@ export const ImageUploadInput = <
         <div
           className=" flex h-full items-center justify-center"
           onClick={() =>
-            defaultImageUrl !== imageSource ? handleCancel() : handleSubmit()
+            resolvedDefaultImageUrl !== imageSource ? handleCancel() : handleSubmit()
           }
         >
           {imageSource ? (
@@ -214,7 +232,7 @@ export const ImageUploadInput = <
           </Button>
         </div>
 
-        {defaultImageUrl !== imageSource && (
+        {resolvedDefaultImageUrl !== imageSource && (
           <Button
             aria-label="Clear"
             size="sm"
@@ -238,7 +256,7 @@ export const ImageUploadInput = <
       <div className="mt-2 flex items-start justify-between">
         {helperText && <p>{helperText}</p>}
         <div className="ml-auto flex gap-2">
-          {restoreButton && defaultImageUrl !== imageSource && (
+          {restoreButton && resolvedDefaultImageUrl !== imageSource && (
             <Button
               size="sm"
               variant="outline"

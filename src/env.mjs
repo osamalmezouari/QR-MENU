@@ -1,3 +1,4 @@
+/// <reference types="node" />
 import { createEnv } from "@t3-oss/env-nextjs";
 import { z } from "zod";
 
@@ -26,17 +27,13 @@ export const env = createEnv({
     PADDLE_PRO_PRICE_ID: z.string().default("pri_01kcpkh2s2es6p919x8s0fbbbs"),
     PADDLE_STARTER_MONTHLY_PRICE_ID: z.string().optional(),
     PADDLE_PRO_MONTHLY_PRICE_ID: z.string().optional(),
-    // Cloud Storage Configuration
-    STORAGE_PROVIDER: z.enum(["s3", "gcs", "supabase"]).default("supabase"),
     // AWS S3 Configuration
-    AWS_ACCESS_KEY_ID: z.string().optional(),
-    AWS_SECRET_ACCESS_KEY: z.string().optional(),
-    AWS_BUCKET_NAME: z.string().optional(),
+    AWS_ACCESS_KEY_ID: z.string().min(1),
+    AWS_SECRET_ACCESS_KEY: z.string().min(1),
+    AWS_BUCKET_NAME: z.string().min(1),
     AWS_REGION: z.string().default("us-east-1"),
-    // Google Cloud Storage Configuration (legacy)
-    GCS_PROJECT_ID: z.string().optional(),
-    GCS_BUCKET_NAME: z.string().optional(),
-    GCS_KEY_FILE: z.string().optional(),
+    // AWS CloudFront (for cache invalidation)
+    AWS_CLOUDFRONT_DISTRIBUTION_ID: z.string().optional(),
   },
 
   /**
@@ -87,17 +84,12 @@ export const env = createEnv({
     NEXT_PUBLIC_PADDLE_PRO_PRICE_ID: process.env.NEXT_PUBLIC_PADDLE_PRO_PRICE_ID,
     NEXT_PUBLIC_PADDLE_STARTER_MONTHLY_PRICE_ID: process.env.NEXT_PUBLIC_PADDLE_STARTER_MONTHLY_PRICE_ID,
     NEXT_PUBLIC_PADDLE_PRO_MONTHLY_PRICE_ID: process.env.NEXT_PUBLIC_PADDLE_PRO_MONTHLY_PRICE_ID,
-    // Cloud Storage
-    STORAGE_PROVIDER: process.env.STORAGE_PROVIDER,
     // AWS S3
     AWS_ACCESS_KEY_ID: process.env.AWS_ACCESS_KEY_ID,
     AWS_SECRET_ACCESS_KEY: process.env.AWS_SECRET_ACCESS_KEY,
     AWS_BUCKET_NAME: process.env.AWS_BUCKET_NAME,
     AWS_REGION: process.env.AWS_REGION,
-    // GCS (legacy)
-    GCS_PROJECT_ID: process.env.GCS_PROJECT_ID,
-    GCS_BUCKET_NAME: process.env.GCS_BUCKET_NAME,
-    GCS_KEY_FILE: process.env.GCS_KEY_FILE,
+    AWS_CLOUDFRONT_DISTRIBUTION_ID: process.env.AWS_CLOUDFRONT_DISTRIBUTION_ID,
     NEXT_PUBLIC_IMAGE_BASE_URL: process.env.NEXT_PUBLIC_IMAGE_BASE_URL,
   },
   /**

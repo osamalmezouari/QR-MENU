@@ -9,6 +9,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { api } from "~/trpc/react";
 import { useToast } from "~/components/ui/use-toast";
 import { useTranslation } from "react-i18next";
+import { useEffect } from "react";
 import {
   type SocialMediaFormValues,
   socialMediaValidationSchema,
@@ -17,9 +18,15 @@ import {
 export const SocialMediaHandlesForm = ({
   defaultValues,
   menuId,
+  onChange,
+  value,
+  hideSubmit = false,
 }: {
   defaultValues?: SocialMediaFormValues;
-  menuId: string;
+  menuId?: string;
+  onChange?: (values: SocialMediaFormValues) => void;
+  value?: SocialMediaFormValues;
+  hideSubmit?: boolean;
 }) => {
   const { t } = useTranslation();
   const form = useForm<SocialMediaFormValues>({
@@ -28,12 +35,20 @@ export const SocialMediaHandlesForm = ({
       instagramUrl: "",
       googleReviewUrl: "",
       ...defaultValues,
+      ...value
     },
+    values: value ? value : undefined,
     resolver: zodResolver(socialMediaValidationSchema),
   });
   const { mutateAsync, isLoading } = api.menus.updateMenuSocials.useMutation();
   const { toast } = useToast();
   const onSubmit = async (values: SocialMediaFormValues) => {
+    if (onChange) {
+        onChange(values);
+        return;
+    }
+    if (!menuId) return;
+
     try {
       await mutateAsync({ ...values, menuId });
       toast({
@@ -48,6 +63,17 @@ export const SocialMediaHandlesForm = ({
       });
     }
   };
+
+  // Sync for controlled mode
+  useEffect(() => {
+    if (onChange) {
+        const sub = form.watch((val) => {
+            // Need to cast or check fields
+             onChange(val as SocialMediaFormValues);
+        });
+        return () => sub.unsubscribe();
+    }
+  }, [form, onChange]);
 
   return (
     <Form {...form}>
@@ -140,11 +166,13 @@ export const SocialMediaHandlesForm = ({
             />
           </div>
 
+          {!hideSubmit && (
           <Button type="submit" className="mt-4 w-full" disabled={isLoading}>
             {isLoading
               ? t("socialMediaForm.saving", "Saving...")
               : t("socialMediaForm.save")}
           </Button>
+          )}
         </div>
       </form>
     </Form>

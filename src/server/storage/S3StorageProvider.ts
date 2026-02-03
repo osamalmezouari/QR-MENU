@@ -5,6 +5,10 @@ import {
   DeleteObjectsCommand,
 } from "@aws-sdk/client-s3";
 import {
+  CloudFrontClient,
+  CreateInvalidationCommand,
+} from "@aws-sdk/client-cloudfront";
+import {
   type IStorageProvider,
   type StorageUploadOptions,
   type StorageUploadResult,
@@ -16,8 +20,10 @@ import { env } from "~/env.mjs";
  * Implements IStorageProvider for AWS S3 with CloudFront CDN delivery
  */
 export class S3StorageProvider implements IStorageProvider {
-  private client: S3Client;
+  private s3Client: S3Client;
+  private cloudFrontClient: CloudFrontClient | null = null;
   private bucketName: string;
+  private distributionId: string | null;
 
   constructor() {
     if (
@@ -31,18 +37,30 @@ export class S3StorageProvider implements IStorageProvider {
     }
 
     this.bucketName = env.AWS_BUCKET_NAME;
+    this.distributionId = env.AWS_CLOUDFRONT_DISTRIBUTION_ID ?? null;
 
-    this.client = new S3Client({
+    const credentials = {
+      accessKeyId: env.AWS_ACCESS_KEY_ID,
+      secretAccessKey: env.AWS_SECRET_ACCESS_KEY,
+    };
+
+    this.s3Client = new S3Client({
       region: env.AWS_REGION ?? "us-east-1",
-      credentials: {
-        accessKeyId: env.AWS_ACCESS_KEY_ID,
-        secretAccessKey: env.AWS_SECRET_ACCESS_KEY,
-      },
+      credentials,
     });
+
+    // Only initialize CloudFront client if distribution ID is configured
+    if (this.distributionId) {
+      this.cloudFrontClient = new CloudFrontClient({
+        region: env.AWS_REGION ?? "us-east-1",
+        credentials,
+      });
+    }
   }
 
   /**
    * Upload a file to S3 with optimized cache headers for CloudFront
+   * Automatically invalidates CloudFront cache if distribution is configured
    */
   async upload(
     path: string,
@@ -59,7 +77,10 @@ export class S3StorageProvider implements IStorageProvider {
       Metadata: options?.metadata,
     });
 
-    await this.client.send(command);
+    await this.s3Client.send(command);
+
+    // Invalidate CloudFront cache for this path (if configured)
+    await this.invalidateCache([path]);
 
     // Return only the relative path - frontend will prepend NEXT_PUBLIC_IMAGE_BASE_URL
     return { path };
@@ -74,7 +95,10 @@ export class S3StorageProvider implements IStorageProvider {
       Key: path,
     });
 
-    await this.client.send(command);
+    await this.s3Client.send(command);
+
+    // Also invalidate cache for deleted file
+    await this.invalidateCache([path]);
   }
 
   /**
@@ -96,7 +120,47 @@ export class S3StorageProvider implements IStorageProvider {
         },
       });
 
-      await this.client.send(command);
+      await this.s3Client.send(command);
+    }
+
+    // Invalidate cache for all deleted paths
+    await this.invalidateCache(paths);
+  }
+
+  /**
+   * Invalidate CloudFront cache for given paths
+   * CloudFront paths must start with /
+   */
+  async invalidateCache(paths: string[]): Promise<void> {
+    if (!this.cloudFrontClient || !this.distributionId || paths.length === 0) {
+      return;
+    }
+
+    try {
+      // CloudFront paths must start with /
+      const invalidationPaths = paths.map((p) =>
+        p.startsWith("/") ? p : `/${p}`,
+      );
+
+      const command = new CreateInvalidationCommand({
+        DistributionId: this.distributionId,
+        InvalidationBatch: {
+          CallerReference: `invalidation-${Date.now()}`,
+          Paths: {
+            Quantity: invalidationPaths.length,
+            Items: invalidationPaths,
+          },
+        },
+      });
+
+      await this.cloudFrontClient.send(command);
+      console.log(
+        `[CloudFront] Invalidated ${paths.length} path(s):`,
+        invalidationPaths,
+      );
+    } catch (error) {
+      // Log but don't fail the upload if invalidation fails
+      console.error("[CloudFront] Cache invalidation failed:", error);
     }
   }
 

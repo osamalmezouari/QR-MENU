@@ -694,6 +694,17 @@ const messages: Resources["common"] = {
     welcomeMessage:
       "Καλώς ήρθατε στο εστιατόριό μας! Εξερευνήστε το νόστιμο μενού μας.",
   },
+  dishDetails: {
+    close: "Κλείσιμο",
+    nutritionalInfo: "Διατροφικές Πληροφορίες",
+    calories: "Θερμίδες",
+    protein: "Πρωτεΐνη",
+    carbs: "Υδατάνθρακες",
+    fat: "Λιπαρά",
+    weight: "Βάρος",
+    ingredients: "Συστατικά",
+    noAdditionalInfo: "Δεν υπάρχουν πρόσθετες πληροφορίες",
+  },
 };
 
 export default messages;

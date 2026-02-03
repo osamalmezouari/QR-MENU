@@ -684,6 +684,17 @@ const messages: Resources["common"] = {
     noDishes: "Geen gerechten beschikbaar in deze categorie.",
     welcomeMessage: "Welkom in ons restaurant! Ontdek ons heerlijke menu.",
   },
+  dishDetails: {
+    close: "Sluiten",
+    nutritionalInfo: "Voedingsinformatie",
+    calories: "Calorieën",
+    protein: "Eiwitten",
+    carbs: "Koolhydraten",
+    fat: "Vetten",
+    weight: "Gewicht",
+    ingredients: "Ingrediënten",
+    noAdditionalInfo: "Geen aanvullende informatie beschikbaar",
+  },
 };
 
 export default messages;

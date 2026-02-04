@@ -1,0 +1,14 @@
+{
+  "product_id": "pro_01kcpkecn7chtb6jyvzt0k3znf",
+  "name": "Pro Monthly",
+  "description": "Pro Monthly",
+  "unit_price": {
+    "amount": "2000",
+    "currency_code": "USD"
+  },
+  "billing_cycle": {
+    "interval": "month",
+    "frequency": 1
+  },
+  "tax_mode": "external"
+}

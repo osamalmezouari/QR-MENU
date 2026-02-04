@@ -7,7 +7,7 @@ import {
   HeroSection,
   FeaturesSection,
   ShowcaseSection,
-  MobileShowcaseSection,
+
   CTASection,
 } from "./molecules/AnimatedSections";
 
@@ -29,8 +29,7 @@ export const LandingPage = async () => {
         {/* Showcase Section */}
         <ShowcaseSection />
 
-        {/* Mobile Showcase Section */}
-        <MobileShowcaseSection />
+
 
         {/* Pricing Section */}
         <PricingSection />

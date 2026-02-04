@@ -126,31 +126,28 @@ export const Footer = () => {
               </h2>
               <ul className="space-y-3 text-sm text-[#696969]">
                 <li>
-                  <a
-                    href="https://tryhards.space/privacy-policy"
+                  <Link
+                    href="/legal/privacy"
                     className="hover:text-[#FF811A] transition-colors"
-                    target="_blank"
                   >
                     {t("footer.privacyPolicy")}
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a
-                    href="https://tryhards.space/terms-and-conditions"
+                  <Link
+                    href="/legal/terms"
                     className="hover:text-[#FF811A] transition-colors"
-                    target="_blank"
                   >
                     {t("footer.termsAndConditions")}
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a
-                    href="https://tryhards.space/refund-policy"
+                  <Link
+                    href="/legal/refund"
                     className="hover:text-[#FF811A] transition-colors"
-                    target="_blank"
                   >
                     {t("footer.refundPolicy")}
-                  </a>
+                  </Link>
                 </li>
               </ul>
             </div>

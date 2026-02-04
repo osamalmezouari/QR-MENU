@@ -1,0 +1,14 @@
+{
+  "product_id": "pro_01kcpkecn7chtb6jyvzt0k3znf",
+  "description": "Starter Yearly",
+  "name": "Starter Yearly",
+  "unit_price": {
+    "amount": "8500",
+    "currency_code": "USD"
+  },
+  "billing_cycle": {
+    "interval": "year",
+    "frequency": 1
+  },
+  "tax_mode": "external"
+}

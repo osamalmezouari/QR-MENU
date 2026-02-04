@@ -1,0 +1,14 @@
+{
+  "product_id": "pro_01kcpkecn7chtb6jyvzt0k3znf",
+  "name": "Pro Yearly",
+  "description": "Pro Yearly",
+  "unit_price": {
+    "amount": "17000",
+    "currency_code": "USD"
+  },
+  "billing_cycle": {
+    "interval": "year",
+    "frequency": 1
+  },
+  "tax_mode": "external"
+}

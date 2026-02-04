@@ -360,22 +360,14 @@ const messages = {
       },
     },
     showcase: {
-      tagline: "Dla Właścicieli Restauracji",
-      title: "Zarządzaj Restauracją Mądrzej",
+      tagline: "Dla Właścicieli i Klientów",
+      title: "Inteligentne Zarządzanie Restauracją",
       description:
-        "Przestań marnować pieniądze na drukowane menu, które się dezaktualizują. Z FeastQR aktualizujesz menu raz, a każdy klient widzi najnowszą wersję — bez ponownego druku.",
+        "Aktualizuj menu natychmiast i oszczędzaj na druku, zapewniając klientom bezproblemowe cyfrowe doświadczenie. Bez pobierania aplikacji — wystarczy zeskanować.",
       feature1: "Aktualizuj ceny i pozycje natychmiast",
-      feature2: "Eliminuj koszty druku na zawsze",
-      feature3: "Obsługuj międzynarodowych klientów z łatwością",
-    },
-    mobileShowcase: {
-      tagline: "Dla Twoich Klientów",
-      title: "Lepsze Doświadczenie Kulinarne",
-      description:
-        "Klienci skanują Twój kod QR i natychmiast widzą menu w swoim języku — bez pobierania aplikacji, bez czekania. Jest szybko, płynnie i działa na każdym telefonie.",
-      worksOnAnyPhone: "Działa na Każdym Telefonie",
-      languages15Plus: "15+ Języków",
-      noAppNeeded: "Bez Aplikacji",
+      feature2: "Wyeliminuj koszty druku na zawsze",
+      feature3: "15+ Języków (Tłumaczenie automatyczne)",
+      feature4: "Bez Aplikacji - Działa na każdym telefonie",
     },
     newPricing: {
       tagline: "Plany Cenowe",
@@ -390,7 +382,8 @@ const messages = {
       monthly: "Miesięcznie",
       yearly: "Rocznie",
       perMonth: "/mies.",
-      savePercent: "Oszczędź 30%",
+      savePercent: "Oszczędź 29%",
+      tax: "cena netto",
       starter: {
         name: "Starter",
         subtitle: "1 Restauracja",
@@ -407,6 +400,7 @@ const messages = {
         feature6: "Generuj kody QR i unikalny URL menu",
         feature7: "Publikuj/cofnij publikację menu w dowolnym momencie",
         buttonText: "7 Dni Bezpłatnej Próby",
+        buttonTextMonthly: "7 Dni Bezpłatnej Próby",
       },
       pro: {
         name: "Pro",
@@ -714,6 +708,13 @@ const messages = {
     weight: "Waga",
     ingredients: "Składniki",
     noAdditionalInfo: "Brak dodatkowych informacji",
+  },
+  legal: {
+    lastUpdated: "Ostatnia Aktualizacja",
+    contactEmail: "support@feastqr.com",
+    privacyEmail: "privacy@feastqr.com",
+    legalEmail: "legal@feastqr.com",
+    billingEmail: "billing@feastqr.com",
   },
 };
 

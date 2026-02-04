@@ -4,8 +4,6 @@ import Image from "next/image";
 import { Button } from "~/components/ui/button";
 import { Fraunces, Urbanist } from "next/font/google";
 import heroImage from "~/assets/hero.png";
-import showcase from "~/assets/showcase.png";
-import showcaseMobile from "~/assets/showcaseMobile.png";
 import Link from "next/link";
 import { useTranslation } from "react-i18next";
 import { ScrollAnimate } from "~/components/ScrollAnimate/ScrollAnimate";
@@ -247,11 +245,11 @@ export function ShowcaseSection() {
           <ScrollAnimate variant="fade-right" className="relative flex-1">
             <div className="absolute -inset-4 rounded-3xl bg-gradient-to-r from-[#FF811A]/10 to-transparent blur-2xl" />
             <Image
-              src={showcase}
+              src="/chef_showcase.png"
               alt={t("landingPage.section2.showcaseAlt")}
               width={600}
-              height={400}
-              className="relative rounded-2xl shadow-xl"
+              height={600}
+              className="relative h-auto w-full rounded-3xl object-cover shadow-2xl"
             />
           </ScrollAnimate>
 
@@ -300,6 +298,14 @@ export function ShowcaseSection() {
                   </span>
                   <span className="text-[#1C1C1C]">{t("landingPage.showcase.feature3")}</span>
                 </li>
+                <li className="flex items-center gap-3">
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#FF811A]">
+                    <svg className="h-3 w-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                      <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                    </svg>
+                  </span>
+                  <span className="text-[#1C1C1C]">{t("landingPage.showcase.feature4" as any)}</span>
+                </li>
               </ul>
             </ScrollAnimate>
 
@@ -317,71 +323,7 @@ export function ShowcaseSection() {
   );
 }
 
-export function MobileShowcaseSection() {
-  const { t } = useTranslation();
 
-  return (
-    <section className={`${fraunces.variable} ${urbanist.variable} ${urbanist.className} relative bg-white py-24 lg:py-32`}>
-      <div className="container px-4">
-        <div className="flex flex-col-reverse items-center gap-16 lg:flex-row lg:gap-24">
-          {/* Content */}
-          <div className="flex-1 space-y-8">
-            <ScrollAnimate variant="fade-right">
-              <span className="text-sm font-medium uppercase tracking-widest text-[#FF811A]">
-                {t("landingPage.mobileShowcase.tagline")}
-              </span>
-            </ScrollAnimate>
-            <ScrollAnimate variant="fade-right" delay={100}>
-              <h2 className="font-fraunces text-4xl text-[#1C1C1C] md:text-5xl">
-                {t("landingPage.mobileShowcase.title")}
-              </h2>
-            </ScrollAnimate>
-            <ScrollAnimate variant="fade-right" delay={200}>
-              <p className="text-lg leading-relaxed text-[#696969]">
-                {t("landingPage.mobileShowcase.description")}
-              </p>
-            </ScrollAnimate>
-            
-            <ScrollAnimate variant="fade-right" delay={300}>
-              <div className="flex flex-wrap gap-4">
-                <div className="flex items-center gap-2 rounded-full border border-gray-200 bg-white px-4 py-2 shadow-sm">
-                  <svg className="h-5 w-5 text-[#FF811A]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
-                  </svg>
-                  <span className="text-sm text-[#1C1C1C]">{t("landingPage.mobileShowcase.worksOnAnyPhone")}</span>
-                </div>
-                <div className="flex items-center gap-2 rounded-full border border-gray-200 bg-white px-4 py-2 shadow-sm">
-                  <svg className="h-5 w-5 text-[#FF811A]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
-                  </svg>
-                  <span className="text-sm text-[#1C1C1C]">{t("landingPage.mobileShowcase.languages15Plus")}</span>
-                </div>
-                <div className="flex items-center gap-2 rounded-full border border-gray-200 bg-white px-4 py-2 shadow-sm">
-                  <svg className="h-5 w-5 text-[#FF811A]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
-                  <span className="text-sm text-[#1C1C1C]">{t("landingPage.mobileShowcase.noAppNeeded")}</span>
-                </div>
-              </div>
-            </ScrollAnimate>
-          </div>
-
-          {/* Image */}
-          <ScrollAnimate variant="fade-left" className="relative flex-1 flex justify-center">
-            <div className="absolute -inset-4 rounded-3xl bg-gradient-to-l from-[#FF811A]/10 to-transparent blur-2xl" />
-            <Image
-              src={showcaseMobile}
-              alt={t("landingPage.section2.showcaseMobileAlt")}
-              height={500}
-              width={350}
-              className="relative drop-shadow-2xl"
-            />
-          </ScrollAnimate>
-        </div>
-      </div>
-    </section>
-  );
-}
 
 export function CTASection() {
   const { t } = useTranslation();

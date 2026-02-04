@@ -42,6 +42,7 @@ function PricingButton({
   billingPeriod,
   isAuthenticated,
   buttonText,
+  buttonTextMonthly,
   buttonStyle,
   isBusiness,
 }: {
@@ -49,12 +50,19 @@ function PricingButton({
   billingPeriod: "monthly" | "yearly";
   isAuthenticated: boolean | null;
   buttonText: string;
+  buttonTextMonthly?: string;
   buttonStyle: string;
   isBusiness?: boolean;
 }) {
   const router = useRouter();
   const { user } = useUser();
   const [isLoading, setIsLoading] = useState(false);
+
+  // Determine the effective button text
+  const currentButtonText =
+    billingPeriod === "monthly" && buttonTextMonthly
+      ? buttonTextMonthly
+      : buttonText;
 
   const handleClick = async () => {
     if (isBusiness) {
@@ -96,7 +104,7 @@ function PricingButton({
             : "border-2 border-[#FF811A]/30 text-[#FF811A] hover:border-[#FF811A] hover:bg-[#FF811A]/5"
         }`}
       >
-        {buttonText}
+        {currentButtonText}
         <Icons.arrowRight className="ml-2 h-4 w-4" />
       </Link>
     );
@@ -132,7 +140,7 @@ function PricingButton({
         <Icons.spinner className="h-5 w-5 animate-spin" />
       ) : (
         <>
-          {buttonText}
+          {currentButtonText}
           <Icons.arrowRight className="ml-2 h-4 w-4" />
         </>
       )}
@@ -217,6 +225,7 @@ export function PricingSection() {
       ],
       featured: false,
       buttonText: t("landingPage.newPricing.starter.buttonText"),
+      buttonTextMonthly: t("landingPage.newPricing.starter.buttonTextMonthly"),
       buttonStyle: "outline",
       discount: yearly ? "30%" : "",
       packageType: "starter" as const,
@@ -281,7 +290,7 @@ export function PricingSection() {
   return (
     <section
       id="pricing"
-      className={`${fraunces.variable} relative bg-white pb-24 pt-8 lg:pb-32 lg:pt-12`}
+      className={`${fraunces.variable} relative bg-white py-24 lg:py-32`}
     >
       <div className="container px-4">
         {/* Section Header */}
@@ -354,6 +363,11 @@ export function PricingSection() {
                       </span>
                       <span className="text-[#696969]">{option.period}</span>
                     </div>
+                    {!option.isBusiness && (
+                      <p className="mt-1 text-xs font-medium text-gray-400">
+                        {t("landingPage.newPricing.tax")}
+                      </p>
+                    )}
                   </div>
 
                   {/* Features */}
@@ -384,6 +398,11 @@ export function PricingSection() {
                     billingPeriod={isYearly ? "yearly" : "monthly"}
                     isAuthenticated={isAuthenticated}
                     buttonText={option.buttonText}
+                    buttonTextMonthly={
+                      "buttonTextMonthly" in option
+                        ? (option as any).buttonTextMonthly
+                        : undefined
+                    }
                     buttonStyle={option.buttonStyle}
                     isBusiness={option.isBusiness}
                   />

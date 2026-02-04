@@ -1,0 +1,19 @@
+{
+  "product_id": "pro_01kcpkecn7chtb6jyvzt0k3znf",
+  "description": "Starter Monthly",
+  "name": "Starter Monthly",
+  "unit_price": {
+    "amount": "1000",
+    "currency_code": "USD"
+  },
+  "billing_cycle": {
+    "interval": "month",
+    "frequency": 1
+  },
+  "trial_period": {
+    "interval": "day",
+    "frequency": 7,
+    "requires_payment_method": true
+  },
+  "tax_mode": "external"
+}

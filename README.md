@@ -1,10 +1,10 @@
-# FeastQR: Open Source SaaS Online Menu System 🌐
+# Restoria QR: Open Source SaaS Online Menu System 🌐
 
-<a href="https://www.producthunt.com/posts/feastqr?utm_source=badge-featured&utm_medium=badge&utm_souce=badge-feastqr" target="_blank"><img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=425852&theme=light" alt="FeastQR - Free Open Source Saas For Restaurants | Product Hunt" style="width: 250px; height: 54px;" width="250" height="54" /></a>
+<a href="https://www.producthunt.com/posts/restoriaqr?utm_source=badge-featured&utm_medium=badge&utm_souce=badge-restoriaqr" target="_blank"><img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=425852&theme=light" alt="Restoria QR - Free Open Source Saas For Restaurants | Product Hunt" style="width: 250px; height: 54px;" width="250" height="54" /></a>
 
 ## Overview 📖
 
-FeastQR is a cutting-edge, open-source SaaS online menu system for restaurants. Based on this [template](https://github.com/jakubczarnowski/t3-starter-supabase-i18n/blob/main/README.md?plain=1). Made by [Tryhards Inc.](https://tryhards.space/)
+Restoria QR is a cutting-edge, open-source SaaS online menu system for restaurants. Based on this [template](https://github.com/jakubczarnowski/t3-starter-supabase-i18n/blob/main/README.md?plain=1). Made by [Tryhards Inc.](https://tryhards.space/)
 
 ## Key Features 🔑
 
@@ -23,7 +23,7 @@ FeastQR is a cutting-edge, open-source SaaS online menu system for restaurants. 
 - **Analytics**: Umami
 - **Internalization**: i18next
 
-For more details, visit [FeastQR](https://feastqr.com).
+For more details, visit [Restoria QR](https://restoriaqr.com).
 
 ## What's next? How do I start this? 🚀
 
@@ -54,7 +54,7 @@ This project now supports using a local PostgreSQL database while keeping Supaba
 psql -U postgres
 
 # Create the database
-CREATE DATABASE feastqr;
+CREATE DATABASE restoriaqr;
 
 # Exit psql
 \q
@@ -64,7 +64,7 @@ CREATE DATABASE feastqr;
 
 ```bash
 # Run the initialization script
-psql -U postgres -d feastqr -f database/init.sql
+psql -U postgres -d restoriaqr -f database/init.sql
 ```
 
 Or use Prisma to push the schema:
@@ -84,8 +84,8 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=<your-anon-key>
 SUPABASE_SERVICE_KEY=<your-service-key>
 
 # Local PostgreSQL Database
-DATABASE_URL="postgresql://postgres:0000@localhost:5432/feastqr"
-DIRECT_URL="postgresql://postgres:0000@localhost:5432/feastqr"
+DATABASE_URL="postgresql://postgres:0000@localhost:5432/restoriaqr"
+DIRECT_URL="postgresql://postgres:0000@localhost:5432/restoriaqr"
 ```
 
 4. **Generate Prisma Client:**
@@ -191,4 +191,5 @@ I know, that's a rare request to have. Check out [this](https://github.com/Jaane
 - LinkedIn: [@https://www.linkedin.com/in/lukaszcybulski/](https://www.linkedin.com/in/lukaszcybulski/)
 
 👤 **Patryk Szczurowski**
+
 - Github: [@patryiku](https://github.com/patryiku)

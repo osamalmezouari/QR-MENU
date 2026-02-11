@@ -9,6 +9,7 @@ export const addDishValidationSchema = z.object({
       languageId: z.string(),
       name: z.string().min(3),
       description: z.string().min(3).optional().or(z.literal("")),
+      ingredients: z.array(z.string()).default([]),
     }),
   ),
   price: z.coerce.number().min(0.01),
@@ -20,7 +21,6 @@ export const addDishValidationSchema = z.object({
   fats: z.coerce.number().optional(),
   carbohydrates: z.coerce.number().optional(),
   isVisible: z.boolean().default(true),
-  ingredients: z.array(z.string()),
 });
 
 export const addDishValidationSchemaWithImage = addDishValidationSchema.extend({

@@ -1,6 +1,5 @@
 import { z } from "zod";
 import { type ZodReturnType } from "~/utils";
-import { MAX_IMAGE_SIZE, SUPPORTED_IMAGE_FORMATS } from "~/utils/images";
 import { asOptionalField } from "~/utils/utils";
 
 export const menuValidationSchema = z.object({

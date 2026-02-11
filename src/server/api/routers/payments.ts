@@ -2,6 +2,91 @@ import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 import { createTRPCRouter, privateProcedure } from "~/server/api/trpc";
 import { paddle } from "~/lib/paddle";
+import { env } from "~/env.mjs";
+
+// Helper function to get package name from price ID (static matching)
+function getPackageNameFromPriceId(priceId: string | undefined): string | null {
+  if (!priceId) {
+    return null;
+  }
+
+  const cleanPriceId = priceId.trim();
+
+  // Known Price IDs for Starter Plan (Yearly, Monthly, Legacy)
+  const starterIds = [
+    env.PADDLE_STARTER_PRICE_ID,
+    env.PADDLE_STARTER_MONTHLY_PRICE_ID,
+    "pri_01kcpkfg5fptwk99e0ee5svacv", // Legacy Default
+    "pri_01kgmh4q4b6wympyvypfam6ryq", // Current .env Yearly
+    "pri_01kgmh4m9ejtzhm2s86fnee1kw", // Current .env Monthly
+  ].filter(Boolean) as string[];
+
+  // Known Price IDs for Pro Plan (Yearly, Monthly, Legacy)
+  const proIds = [
+    env.PADDLE_PRO_PRICE_ID,
+    env.PADDLE_PRO_MONTHLY_PRICE_ID,
+    "pri_01kcpkh2s2es6p919x8s0fbbbs", // Legacy Default
+    "pri_01kgmh4tzm18p0t2bgt1sjc9x4", // Current .env Yearly
+    "pri_01kgmh4rp4rae2ae8eknntr0wz", // Current .env Monthly
+  ].filter(Boolean) as string[];
+
+  if (starterIds.includes(cleanPriceId)) {
+    return "Starter";
+  }
+
+  if (proIds.includes(cleanPriceId)) {
+    return "Pro";
+  }
+
+  return null; // No static match
+}
+
+// Helper function to fetch product name from Paddle API
+async function fetchProductName(priceId: string): Promise<string> {
+  try {
+    console.log(
+      "[Billing Debug] Fetching price info from Paddle for:",
+      priceId,
+    );
+    const price = await paddle.prices.get(priceId);
+
+    if (price?.productId) {
+      console.log("[Billing Debug] Found productId:", price.productId);
+
+      // Known legacy product IDs mapping
+      const legacyProductIds: Record<string, string> = {
+        pro_01kcpkecn7chtb6jyvzt0k3znf: "Starter", // Legacy qr-menu-membership product
+      };
+
+      // Check if it's a known legacy product ID
+      const legacyMatch = legacyProductIds[price.productId];
+      if (legacyMatch) {
+        console.log("[Billing Debug] Matched legacy product ID");
+        return legacyMatch;
+      }
+
+      const product = await paddle.products.get(price.productId);
+
+      if (product?.name) {
+        console.log("[Billing Debug] Found product name:", product.name);
+        // Normalize the product name (e.g., "Starter Plan" -> "Starter")
+        const name = product.name.toLowerCase();
+        if (name.includes("starter")) return "Starter";
+        if (name.includes("pro")) return "Pro";
+        if (name.includes("business")) return "Business";
+        // Handle legacy naming conventions
+        if (name.includes("membership") || name.includes("qr-menu"))
+          return "Starter";
+        if (name.includes("basic")) return "Starter";
+        if (name.includes("premium")) return "Pro";
+        return product.name; // Return original name if no match
+      }
+    }
+  } catch (error) {
+    console.error("[Billing Debug] Error fetching product info:", error);
+  }
+  return "Unknown";
+}
 
 /**
  * Payments router for Paddle subscription management
@@ -72,10 +157,31 @@ export const paymentsRouter = createTRPCRouter({
 
       console.log("[Paddle] Active subscription:", activeSubscription.id);
 
+      // Get the first item's price ID to determine plan name
+      const firstItem = activeSubscription.items[0];
+      const priceId = firstItem?.price?.id;
+
+      console.log("[Billing Debug] Price ID from Paddle:", priceId);
+
+      // Try static matching first
+      let planName = getPackageNameFromPriceId(priceId);
+
+      // If static matching fails, fetch from Paddle API
+      if (!planName && priceId) {
+        console.log(
+          "[Billing Debug] Static match failed, fetching from Paddle API...",
+        );
+        planName = await fetchProductName(priceId);
+      }
+
+      planName = planName || "Unknown";
+      console.log("[Billing Debug] Resolved plan name:", planName);
+
       // Return simplified subscription data
       return {
         id: activeSubscription.id,
         status: activeSubscription.status,
+        planName,
         customerId: customer.id,
         customerEmail: customer.email,
         currentBillingPeriod: activeSubscription.currentBillingPeriod,

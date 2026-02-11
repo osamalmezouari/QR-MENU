@@ -35,12 +35,12 @@ export async function generateMetadata() {
     description: t("globalMetadata.title"),
     keywords: (t("globalMetadata.keywords") as string).split(","),
     category: "restaurant menu builder",
-    metadataBase: new URL("https://www.feastqr.com/"),
+    metadataBase: new URL("https://www.restoriaqr.com/"),
     openGraph: {
       type: "website",
       locale: t("globalMetadata.openGraph.locale"),
       title: t("globalMetadata.openGraph.title"),
-      url: "https://www.feastqr.com/",
+      url: "https://www.restoriaqr.com/",
       description: t("globalMetadata.openGraph.description"),
       siteName: t("globalMetadata.openGraph.siteName"),
     },
@@ -52,7 +52,7 @@ export async function generateMetadata() {
       card: "summary_large_image",
       title: t("globalMetadata.twitter.title"),
       description: t("globalMetadata.twitter.description"),
-      site: "@feastqr",
+      site: "@restoriaqr",
     },
   } satisfies Metadata;
 }

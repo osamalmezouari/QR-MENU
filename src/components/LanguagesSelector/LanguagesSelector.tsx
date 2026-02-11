@@ -1,7 +1,5 @@
 import Image from "next/image";
 import React from "react";
-import { useTranslation } from "react-i18next";
-import { Button } from "~/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -20,7 +18,6 @@ export const MenuLanguagesSelector = ({
   menuLanguages,
   selectedLanguageId,
 }: Props) => {
-  const { t } = useTranslation();
   const selectedMenuLanguage = menuLanguages.find(
     (lang) => lang.languageId === selectedLanguageId,
   );

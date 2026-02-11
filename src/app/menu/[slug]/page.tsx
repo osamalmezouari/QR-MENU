@@ -21,15 +21,15 @@ export async function generateMetadata({
     openGraph: {
       title: `${data.name} Menu`,
       description: `${data.address} | ${data.city}`,
-      url: "https://feastqr.com",
-      siteName: "FeastQR",
+      url: "https://restoriaqr.com",
+      siteName: "Restoria QR",
       type: "website",
     },
     twitter: {
       card: "summary_large_image",
       title: `${data.name} Menu`,
       description: `${data.address} | ${data.city}`,
-      site: "@feastqr",
+      site: "@restoriaqr",
     },
   };
 }

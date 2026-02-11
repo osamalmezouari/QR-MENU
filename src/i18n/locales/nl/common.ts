@@ -41,6 +41,10 @@ const messages: Resources["common"] = {
     passwordLowercaseValidation: "Wachtwoord moet een kleine letter bevatten",
     passwordConfirmationValidation: "Wachtwoorden moeten overeenkomen",
     confirmYourEmail: "Bevestig uw e-mail",
+    cancel: "Cancel",
+    loading: "Loading...",
+    error: "Error",
+    somethingWentWrong: "Something went wrong",
   },
   dashboard: {
     title: "Restaurants",
@@ -69,6 +73,41 @@ const messages: Resources["common"] = {
   },
   settingsPage: {
     headerDescription: "Beheer uw accountinstellingen",
+  },
+  settings: {
+    password: {
+      title: "Password",
+      description: "Update your account password",
+    },
+    deleteAccount: {
+      title: "Danger Zone",
+      description: "Permanently delete your account and all data",
+      button: "Delete Account",
+      confirmTitle: "Delete Your Account?",
+      confirmDescription:
+        "This action will schedule your account for deletion in 90 days. After this period, all your data including:",
+      dataMenus: "All your restaurant menus",
+      dataDishes: "All dishes and categories",
+      dataImages: "All uploaded images (from cloud storage)",
+      dataSettings: "Account settings and preferences",
+      confirmWarning:
+        "This action cannot be undone after the 90-day period expires.",
+      confirmButton: "Yes, Schedule Deletion",
+      scheduledTitle: "Account Deletion Scheduled",
+      scheduledDescription:
+        "Your account will be deleted on {{date}}. You can cancel this anytime before then.",
+      pendingTitle: "Account Deletion Scheduled",
+      pendingDescription:
+        "Your account is scheduled for deletion on {{date}}. After this date, all your data will be permanently removed.",
+      cancelButton: "Cancel Account Deletion",
+      cancelConfirmTitle: "Cancel Account Deletion?",
+      cancelConfirmDescription:
+        "Are you sure you want to cancel the deletion of your account? Your account will remain active and all your data will be preserved.",
+      confirmCancelButton: "Yes, Keep My Account",
+      cancelledTitle: "Deletion Cancelled",
+      cancelledDescription:
+        "Your account deletion has been cancelled. Your account is now active.",
+    },
   },
   createMenu: {
     header: "Maken",
@@ -101,7 +140,7 @@ const messages: Resources["common"] = {
     edit: "Bewerken",
   },
   categoryForm: {
-    isVisible: "Visible on menu",
+    isVisible: "Zichtbaar op menu",
     save: "Opslaan",
   },
   deleteDishButton: {
@@ -136,7 +175,7 @@ const messages: Resources["common"] = {
     ingredientsLabel: "Ingrediënten",
     ingredientsPlaceholder: "Typ om ingrediënten toe te voegen...",
     addIngredient: "Toevoegen",
-    isVisible: "Visible on menu",
+    isVisible: "Zichtbaar op menu",
   },
   menuForm: {
     save: "Opslaan",
@@ -161,6 +200,7 @@ const messages: Resources["common"] = {
     features: "Functies",
     pricing: "Prijzen",
     faqs: "Veelgestelde vragen",
+    contact: "Contact",
   },
   menuCreator: {
     changeLanguage: "Taal Wijzigen",
@@ -217,6 +257,16 @@ const messages: Resources["common"] = {
     menuPublishedNotification: "Menu is gepubliceerd",
     menuPublishedNotificationDescription:
       "Uw menu is gepubliceerd. Gebruikers kunnen uw menu zien.",
+    viewQRCode: "Bekijk QR-code",
+    scanQRCode: "Scan deze QR-code om het menu te bekijken",
+    linkCopied: "Link gekopieerd!",
+    linkCopiedDesc: "Menu URL gekopieerd naar klembord",
+    copyLink: "Link kopiëren",
+    qrDownloaded: "QR gedownload!",
+    qrDownloadedDesc: "QR-code opgeslagen als PNG",
+    downloadQR: "Download QR-code",
+    viewLiveMenu: "Bekijk uw live menu",
+    editDishes: "Bewerk gerechten en categorieën",
   },
   languageToggle: {
     toggleLanguage: "Taal Wisselen",
@@ -326,7 +376,7 @@ const messages: Resources["common"] = {
       step4: "Klanten Scannen & Bestellen",
     },
     features: {
-      tagline: "Waarom FeastQR",
+      tagline: "Waarom Restoria QR",
       title: "Bespaar Tijd, Bespaar Geld,",
       titleHighlight: "Bereik Iedereen",
       subtitle:
@@ -335,7 +385,7 @@ const messages: Resources["common"] = {
         title: "Meertalige",
         titleSuffix: "Menu's",
         description:
-          "Bied uw menu aan in Arabisch, Engels, Frans, Spaans en 15+ andere talen. Toeristen en locals kunnen uw menu in hun eigen taal lezen.",
+          "Bied uw menu aan in 10 talen: Arabisch, Engels, Frans, Spaans, Duits, Italiaans, Portugees, Pools, Nederlands en Grieks. Toeristen en locals kunnen uw menu in hun eigen taal lezen.",
       },
       zeroPrinting: {
         title: "Nul",
@@ -354,19 +404,11 @@ const messages: Resources["common"] = {
       tagline: "Voor Restauranteigenaren",
       title: "Beheer Uw Restaurant Slimmer",
       description:
-        "Stop met geld verspillen aan gedrukte menu's die verouderd raken. Met FeastQR update u uw menu één keer en elke klant ziet de nieuwste versie — geen herdruk nodig.",
+        "Stop met geld verspillen aan gedrukte menu's die verouderd raken. Met Restoria QR update u uw menu één keer en elke klant ziet de nieuwste versie — geen herdruk nodig.",
       feature1: "Update prijzen en items direct",
       feature2: "Elimineer afdrukkosten voor altijd",
-      feature3: "Bedien internationale klanten gemakkelijk",
-    },
-    mobileShowcase: {
-      tagline: "Voor Uw Klanten",
-      title: "Een Betere Eetervaring",
-      description:
-        "Klanten scannen uw QR-code en zien direct uw menu in hun taal — geen app downloads, geen wachten. Het is snel, soepel en werkt op elke telefoon.",
-      worksOnAnyPhone: "Werkt op Elke Telefoon",
-      languages15Plus: "15+ Talen",
-      noAppNeeded: "Geen App Nodig",
+      feature3: "10 Talen",
+      feature4: "Geen App - Werkt op elke telefoon",
     },
     newPricing: {
       tagline: "Prijsplannen",
@@ -378,27 +420,35 @@ const messages: Resources["common"] = {
       mostPopular: "Meest Populair",
       paymentNote:
         "Betaling via bankoverschrijving. Krijg direct toegang tot uw account met flexibele 24-uurs betalingsvoorwaarden.",
+      monthly: "Maandelijks",
+      yearly: "Jaarlijks",
+      perMonth: "/mnd",
+      savePercent: "Bespaar 29%",
+      tax: "netto prijs",
       starter: {
         name: "Starter",
         subtitle: "1 Restaurant",
         originalPrice: "€99",
         price: "€69",
+        monthlyPrice: "€8",
         period: "/jaar",
         description: "Perfect voor restaurants met één locatie",
         feature1: "Beheer 1 restaurant",
         feature2: "Digitaal QR-menu met directe updates",
-        feature3: "Meertalige ondersteuning (AR, EN, FR, ES, PL)",
+        feature3: "Meertalige ondersteuning (10 talen)",
         feature4: "Menu categorieën & gerechtvarianten",
         feature5: "Voedingsinfo & dieet tags",
         feature6: "Genereer QR-codes & unieke menu URL",
         feature7: "Publiceer/depubliceer menu's wanneer u wilt",
         buttonText: "7 Dagen Gratis Proberen",
+        buttonTextMonthly: "7 Dagen Gratis Proberen",
       },
       pro: {
         name: "Pro",
         subtitle: "Tot 3 Restaurants",
         originalPrice: "€271",
         price: "€190",
+        monthlyPrice: "€22",
         period: "/jaar",
         description: "Het beste voor groeiende restaurantgroepen",
         feature1: "Beheer tot 3 restaurants",
@@ -430,16 +480,16 @@ const messages: Resources["common"] = {
       tagline: "Vragen?",
       title: "Veelgestelde",
       titleHighlight: "Vragen",
-      subtitle: "Alles wat u moet weten over FeastQR en digitale menu's",
+      subtitle: "Alles wat u moet weten over Restoria QR en digitale menu's",
       q1: {
-        question: "Hoe bespaart FeastQR mij geld?",
+        question: "Hoe bespaart Restoria QR mij geld?",
         answer:
-          "Met FeastQR hoeft u nooit meer menu's te herdrukken. Elke keer dat u een prijs wijzigt, een gerecht toevoegt of uw aanbod bijwerkt, wordt uw digitale menu direct bijgewerkt — zonder extra kosten. Druk één keer af (alleen uw QR-code) en u bent voor altijd klaar.",
+          "Met Restoria QR hoeft u nooit meer menu's te herdrukken. Elke keer dat u een prijs wijzigt, een gerecht toevoegt of uw aanbod bijwerkt, wordt uw digitale menu direct bijgewerkt — zonder extra kosten. Druk één keer af (alleen uw QR-code) en u bent voor altijd klaar.",
       },
       q2: {
-        question: "Welke talen ondersteunt FeastQR?",
+        question: "Welke talen ondersteunt Restoria QR?",
         answer:
-          "FeastQR ondersteunt 15+ talen waaronder Arabisch, Engels, Frans, Spaans, Duits, Italiaans, Portugees, Chinees en meer. Uw klanten tikken simpelweg om van taal te wisselen — perfect voor toeristische gebieden.",
+          "Restoria QR ondersteunt 10 talen: Arabisch, Engels, Frans, Spaans, Duits, Italiaans, Portugees, Pools, Nederlands en Grieks. Uw klanten tikken simpelweg om van taal te wisselen — perfect voor toeristische gebieden.",
       },
       q3: {
         question: "Hoe snel kan ik mijn menu bijwerken?",
@@ -454,7 +504,7 @@ const messages: Resources["common"] = {
       q5: {
         question: "Is er een gratis plan om mee te beginnen?",
         answer:
-          "Ja! Ons gratis Starter plan laat u een basismenu maken met tot 10 items en één QR-code. Het is de perfecte manier om FeastQR te proberen voordat u upgrade.",
+          "Ja! Ons gratis Starter plan laat u een basismenu maken met tot 10 items en één QR-code. Het is de perfecte manier om Restoria QR te proberen voordat u upgrade.",
       },
       q6: {
         question: "Kan ik foto's toevoegen aan mijn menu-items?",
@@ -521,9 +571,9 @@ const messages: Resources["common"] = {
       description:
         "Maak en pas online menu's aan en genereer uw eigen QR-codes.",
       type: "website",
-      url: "https://www.feastqr.com/",
-      image: "https://www.feastqr.com/og-image.png",
-      siteName: "FeastQR - maak uw online menu",
+      url: "https://www.restoriaqr.com/",
+      image: "https://www.restoriaqr.com/og-image.png",
+      siteName: "Restoria QR - maak uw online menu",
       locale: "nl_NL",
     },
     twitter: {
@@ -591,7 +641,7 @@ const messages: Resources["common"] = {
     areYouSureYouWantToCancelSubscription:
       "Weet u zeker dat u uw abonnement wilt annuleren?",
     sadToSeeYouGo:
-      "We vinden het jammer dat u weggaat :(, als u feedback heeft die ons kan helpen verbeteren, schrijf ons: support@feastqr.com",
+      "We vinden het jammer dat u weggaat :(, als u feedback heeft die ons kan helpen verbeteren, schrijf ons: support@restoriaqr.com",
     continue: "Doorgaan",
     plan: "Plan",
     trialDaysRemaining: "{{days}}-dagen proefperiode",
@@ -653,9 +703,11 @@ const messages: Resources["common"] = {
     menuNotFound: "Menu niet gevonden",
     subscriptionCancelled: "Abonnement geannuleerd",
     subscriptionCancelledDescription:
-      "Voel u vrij om ons feedback te geven! support@feastqr.com",
+      "Voel u vrij om ons feedback te geven! support@restoriaqr.com",
     somethingWentWrong: "Er is iets misgegaan.",
     tryAgainLater: "Probeer het later opnieuw.",
+    dishSaved: "Gerecht succesvol opgeslagen",
+    dishSavedDescription: "Uw gerecht is bijgewerkt",
   },
   footer: {
     description:
@@ -672,6 +724,7 @@ const messages: Resources["common"] = {
     discordCommunity: "Discord community",
     twitterPage: "Twitter pagina",
     ventures: "Miłosz Jankiewicz ventures.",
+    allRightsReserved: "© {{year}} Restoria QR. Alle rechten voorbehouden.",
   },
   paymentSuccess: {
     title: "Betaling geslaagd",
@@ -694,6 +747,123 @@ const messages: Resources["common"] = {
     weight: "Gewicht",
     ingredients: "Ingrediënten",
     noAdditionalInfo: "Geen aanvullende informatie beschikbaar",
+  },
+  legal: {
+    general: {
+      lastUpdated: "Laatst bijgewerkt: 4 februari 2026",
+      contactPhone: "Contacttelefoon",
+    },
+    privacy: {
+      title: "Privacybeleid",
+      intro: {
+        title: "1. Inleiding",
+        content:
+          "Welkom bij Restoria QR. Wij zijn toegewijd aan het beschermen van uw persoonlijke informatie.",
+      },
+      sections: {
+        infoCollect: {
+          title: "2. Informatie die We Verzamelen",
+          content:
+            "Wij verzamelen informatie die u direct aan ons verstrekt...",
+        },
+        howUse: {
+          title: "3. Hoe We Uw Informatie Gebruiken",
+          content:
+            "Wij gebruiken uw informatie om onze services te leveren en te verbeteren...",
+        },
+        payment: {
+          title: "4. Betalingsverwerking",
+          content:
+            "Alle betalingstransacties worden verwerkt door Paddle.com Market Limited...",
+        },
+        dataSharing: {
+          title: "5. Delen van Gegevens",
+          content: "Wij kunnen uw informatie delen met dienstverleners...",
+        },
+        retention: {
+          title: "6. Gegevensbewaring",
+          content:
+            "Wij bewaren uw persoonlijke informatie zo lang als nodig...",
+        },
+        rights: {
+          title: "7. Uw Rechten (AVG)",
+          content: "Als u in de EER woont, heeft u specifieke rechten...",
+        },
+        contact: {
+          title: "13. Contact",
+          content:
+            "Als u vragen heeft over dit Privacybeleid, neem contact met ons op.",
+        },
+      },
+    },
+    terms: {
+      title: "Algemene Voorwaarden",
+      intro: {
+        title: "1. Akkoord met Voorwaarden",
+        content:
+          "Door Restoria QR te bezoeken of te gebruiken, gaat u akkoord met deze Voorwaarden...",
+      },
+      sections: {
+        desc: {
+          title: "2. Beschrijving van de Service",
+          content:
+            "Restoria QR biedt een cloudgebaseerd digitaal menumanagementsysteem...",
+        },
+        account: {
+          title: "3. Accountregistratie",
+          content:
+            "Om de Service te gebruiken, moet u accurate informatie verstrekken.",
+        },
+        payment: {
+          title: "4. Abonnement en Betalingen",
+          content:
+            "Alle betalingen worden verwerkt door Paddle.com Market Limited.",
+        },
+        cancel: {
+          title: "5. Annulering en Terugbetalingen",
+          content: "U kunt uw abonnement op elk moment annuleren.",
+        },
+        content: {
+          title: "6. Gebruikersinhoud",
+          content: "U behoudt alle rechten op de inhoud die u uploadt.",
+        },
+        termination: {
+          title: "10. Beëindiging",
+          content:
+            "Wij kunnen uw account onmiddellijk opschorten als u deze Voorwaarden schendt.",
+        },
+      },
+    },
+    refund: {
+      title: "Terugbetalingsbeleid",
+      intro: {
+        title: "1. Overzicht",
+        content:
+          "Bij Restoria QR willen we dat u volledig tevreden bent. Alle betalingen worden verwerkt door Paddle.",
+      },
+      sections: {
+        trial: {
+          title: "2. Gratis Proefperiode",
+          content:
+            "We bieden een gratis proefperiode van 7 dagen voor het Starter-plan.",
+        },
+        eligibility: {
+          title: "3. Terugbetalingsvoorwaarden",
+          content:
+            "We bieden een 14-dagen geld-terug-garantie voor nieuwe abonnees.",
+        },
+        request: {
+          title: "4. Terugbetaling Aanvragen",
+          content:
+            "Neem contact op met ons supportteam via support@restoriaqr.com.",
+        },
+        processing: {
+          title: "5. Verwerking Terugbetalingen",
+          content:
+            "Terugbetalingen worden verwerkt via Paddle binnen 5-10 werkdagen.",
+        },
+      },
+    },
   },
 };
 

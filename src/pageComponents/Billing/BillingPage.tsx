@@ -57,23 +57,6 @@ function getStatusBadgeVariant(
   }
 }
 
-// Helper function to get package name from price ID
-function getPackageName(priceId: string | undefined): string {
-  if (!priceId) return "Unknown";
-
-  const starterYearlyPriceId = process.env.NEXT_PUBLIC_PADDLE_STARTER_PRICE_ID;
-  const proPriceId = process.env.NEXT_PUBLIC_PADDLE_PRO_PRICE_ID;
-  const starterMonthlyPriceId =
-    process.env.NEXT_PUBLIC_PADDLE_STARTER_MONTHLY_PRICE_ID;
-  const proMonthlyPriceId = process.env.NEXT_PUBLIC_PADDLE_PRO_MONTHLY_PRICE_ID;
-
-  if (priceId === starterYearlyPriceId || priceId === starterMonthlyPriceId)
-    return "Starter";
-  if (priceId === proPriceId || priceId === proMonthlyPriceId) return "Pro";
-
-  return "Unknown";
-}
-
 export const BillingPage = () => {
   const { t } = useTranslation();
   const { toast } = useToast();
@@ -104,10 +87,8 @@ export const BillingPage = () => {
     },
   });
 
-  // Get the package name from the first item's price ID
-  const packageName = subscription?.items?.[0]?.priceId
-    ? getPackageName(subscription.items[0].priceId)
-    : "Unknown";
+  // Get the package name from the server response
+  const packageName = subscription?.planName ?? "Unknown";
 
   // Check if cancellation is already scheduled
   const scheduledCancellation =
@@ -143,12 +124,14 @@ export const BillingPage = () => {
   const trialInfo = getTrialInfo();
 
   // Get display badge text
-  const getStatusBadgeText = () => {
+  const getStatusBadgeText = (): string => {
     if (!subscription) return "";
     if (subscription.status === "trialing" && trialInfo) {
-      return t("billing.trialDaysRemaining", "{{days}}-Day Trial", {
-        days: trialInfo.daysRemaining,
-      });
+      return String(
+        t("billing.trialDaysRemaining", "{{days}}-Day Trial", {
+          days: trialInfo.daysRemaining,
+        }),
+      );
     }
     return (
       subscription.status.charAt(0).toUpperCase() + subscription.status.slice(1)
@@ -302,7 +285,7 @@ export const BillingPage = () => {
                         <AlertDialogDescription>
                           {t(
                             "billing.sadToSeeYouGo",
-                            "We are sad to see you go :(, if you have any feedback that can help us improve, please write to us at: support@feastqr.com",
+                            "We are sad to see you go :(, if you have any feedback that can help us improve, please write to us at: support@restoriaqr.com",
                           )}
                           <br />
                           <br />

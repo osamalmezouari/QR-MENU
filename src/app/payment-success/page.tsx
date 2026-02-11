@@ -85,7 +85,7 @@ export default function PaymentSuccessPage() {
       <div className="absolute bottom-8 flex flex-col items-center gap-2 text-sm text-[#6B7280]">
         <p>
           {t("paymentSuccess.poweredBy", "Powered by")}{" "}
-          <span className="font-semibold text-[#FF811A]">FeastQR</span>
+          <span className="font-semibold text-[#FF811A]">Restoria QR</span>
         </p>
         <div className="flex items-center gap-4">
           <Link

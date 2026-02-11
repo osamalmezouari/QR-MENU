@@ -21,12 +21,6 @@ import { useRef, useState } from "react";
 import { getDefaultLanguage } from "~/utils/getDefaultLanguage";
 import { MenuLanguagesSelector } from "~/components/LanguagesSelector/LanguagesSelector";
 import { useTranslation } from "react-i18next";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "~/components/ui/accordion";
 import { Switch } from "~/components/ui/switch";
 import { type AddDishFormValues } from "./molecules/DishForm/DishForm.schema";
 import { useHandleFetchError } from "~/shared/hooks/useHandleFetchError";
@@ -197,13 +191,12 @@ export const MenuCreatorPage = ({
                   key={dish.id}
                   {...dish}
                   categoryId={dish.categoryId ?? undefined}
-                  ingredients={dish.dishIngredients.map(
-                    (val) => val.ingredientName,
-                  )}
+                  ingredients={dish.allIngredients}
                   translatedDishData={dish.dishesTranslation.map(
                     ({ description: dishDescription, ...rest }) => ({
                       ...rest,
                       description: dishDescription || "",
+                      ingredients: [],
                     }),
                   )}
                   menuLanguages={data.menuLanguages.map((val) => ({
@@ -248,7 +241,7 @@ const DishItem = ({
   pictureUrl: string | null;
   categoryId?: string;
   translatedDishData: AddDishFormValues["translatedDishData"];
-  ingredients: string[];
+  ingredients: { ingredientName: string; languageId: string }[];
   calories: number | null;
   carbohydrates: number | null;
   fats: number | null;
@@ -262,9 +255,19 @@ const DishItem = ({
 }) => {
   const { t } = useTranslation();
 
+  // Map translations to include ingredients for that language
+  const translatedDishDataWithIngredients = translatedDishData.map(
+    (translation) => ({
+      ...translation,
+      ingredients: ingredients
+        .filter((ing) => ing.languageId === translation.languageId)
+        .map((ing) => ing.ingredientName),
+    }),
+  );
+
   return (
     <div className="flex w-full flex-col justify-between gap-4 rounded-lg border p-4 shadow-sm md:flex-row md:items-center">
-      <div className="flex w-full flex-row items-center gap-4">
+      <div className="flex flex-1 flex-row items-center gap-4">
         {getImageUrl(pictureUrl) && (
           <div className="relative aspect-square h-20 w-20 flex-shrink-0 md:h-24 md:w-24">
             <Image
@@ -289,32 +292,31 @@ const DishItem = ({
               {t("menuCreator.dishNotTranslated")}
             </p>
           )}
-
-          <div className="mt-2 flex flex-row items-center gap-3">
-            <DishVisibilitySwitch dishId={id} isVisible={isVisible} />
-            <EditDishButton
-              defaultValues={{
-                price: price,
-                id,
-                categoryId,
-                translatedDishData,
-                imageUrl: pictureUrl,
-                ingredients: ingredients,
-                calories: calories ?? undefined,
-                carbohydrates: carbohydrates ?? undefined,
-                fats: fats ?? undefined,
-                proteins: protein ?? undefined,
-                isVisible: isVisible,
-              }}
-              buttonProps={{ size: "sm", className: "h-8 px-3 text-xs" }}
-            />
-            <DeleteDishButton
-              id={id}
-              dishName={name}
-              buttonProps={{ size: "sm", className: "h-8 px-3 text-xs" }}
-            />
-          </div>
         </div>
+      </div>
+
+      <div className="mt-2 flex flex-row items-center gap-3 md:mt-0">
+        <DishVisibilitySwitch dishId={id} isVisible={isVisible} />
+        <EditDishButton
+          defaultValues={{
+            price: price,
+            id,
+            categoryId,
+            translatedDishData: translatedDishDataWithIngredients,
+            imageUrl: pictureUrl,
+            calories: calories ?? undefined,
+            carbohydrates: carbohydrates ?? undefined,
+            fats: fats ?? undefined,
+            proteins: protein ?? undefined,
+            isVisible: isVisible,
+          }}
+          buttonProps={{ size: "sm", className: "h-8 px-3 text-xs" }}
+        />
+        <DeleteDishButton
+          id={id}
+          dishName={name}
+          buttonProps={{ size: "sm", className: "h-8 px-3 text-xs" }}
+        />
       </div>
     </div>
   );

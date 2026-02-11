@@ -42,6 +42,10 @@ const messages: Resources["common"] = {
     passwordLowercaseValidation: "Ο κωδικός πρέπει να περιέχει πεζό γράμμα",
     passwordConfirmationValidation: "Οι κωδικοί πρέπει να ταιριάζουν",
     confirmYourEmail: "Επιβεβαιώστε το email σας",
+    cancel: "Cancel",
+    loading: "Loading...",
+    error: "Error",
+    somethingWentWrong: "Something went wrong",
   },
   dashboard: {
     title: "Εστιατόρια",
@@ -70,6 +74,41 @@ const messages: Resources["common"] = {
   },
   settingsPage: {
     headerDescription: "Διαχειριστείτε τις ρυθμίσεις του λογαριασμού σας",
+  },
+  settings: {
+    password: {
+      title: "Password",
+      description: "Update your account password",
+    },
+    deleteAccount: {
+      title: "Danger Zone",
+      description: "Permanently delete your account and all data",
+      button: "Delete Account",
+      confirmTitle: "Delete Your Account?",
+      confirmDescription:
+        "This action will schedule your account for deletion in 90 days. After this period, all your data including:",
+      dataMenus: "All your restaurant menus",
+      dataDishes: "All dishes and categories",
+      dataImages: "All uploaded images (from cloud storage)",
+      dataSettings: "Account settings and preferences",
+      confirmWarning:
+        "This action cannot be undone after the 90-day period expires.",
+      confirmButton: "Yes, Schedule Deletion",
+      scheduledTitle: "Account Deletion Scheduled",
+      scheduledDescription:
+        "Your account will be deleted on {{date}}. You can cancel this anytime before then.",
+      pendingTitle: "Account Deletion Scheduled",
+      pendingDescription:
+        "Your account is scheduled for deletion on {{date}}. After this date, all your data will be permanently removed.",
+      cancelButton: "Cancel Account Deletion",
+      cancelConfirmTitle: "Cancel Account Deletion?",
+      cancelConfirmDescription:
+        "Are you sure you want to cancel the deletion of your account? Your account will remain active and all your data will be preserved.",
+      confirmCancelButton: "Yes, Keep My Account",
+      cancelledTitle: "Deletion Cancelled",
+      cancelledDescription:
+        "Your account deletion has been cancelled. Your account is now active.",
+    },
   },
   createMenu: {
     header: "Δημιουργία",
@@ -102,7 +141,7 @@ const messages: Resources["common"] = {
     edit: "Επεξεργασία",
   },
   categoryForm: {
-    isVisible: "Visible on menu",
+    isVisible: "Ορατό στο μενού",
     save: "Αποθήκευση",
   },
   deleteDishButton: {
@@ -137,7 +176,7 @@ const messages: Resources["common"] = {
     ingredientsLabel: "Συστατικά",
     ingredientsPlaceholder: "Πληκτρολογήστε για να προσθέσετε συστατικά...",
     addIngredient: "Προσθήκη",
-    isVisible: "Visible on menu",
+    isVisible: "Ορατό στο μενού",
   },
   menuForm: {
     save: "Αποθήκευση",
@@ -162,6 +201,7 @@ const messages: Resources["common"] = {
     features: "Χαρακτηριστικά",
     pricing: "Τιμολόγηση",
     faqs: "Συχνές Ερωτήσεις",
+    contact: "Επικοινωνία",
   },
   menuCreator: {
     changeLanguage: "Αλλαγή Γλώσσας",
@@ -219,6 +259,16 @@ const messages: Resources["common"] = {
     menuPublishedNotification: "Το μενού δημοσιεύτηκε",
     menuPublishedNotificationDescription:
       "Το μενού σας δημοσιεύτηκε. Οι χρήστες θα μπορούν να δουν το μενού σας.",
+    viewQRCode: "Προβολή QR Κωδικού",
+    scanQRCode: "Σκανάρετε αυτόν τον QR κωδικό για να δείτε το μενού σας",
+    linkCopied: "Ο σύνδεσμος αντιγράφηκε!",
+    linkCopiedDesc: "Το URL του μενού αντιγράφηκε στο πρόχειρο",
+    copyLink: "Αντιγραφή συνδέσμου",
+    qrDownloaded: "Το QR κατεβάστηκε!",
+    qrDownloadedDesc: "Ο QR κωδικός αποθηκεύτηκε ως PNG",
+    downloadQR: "Λήψη QR Κωδικού",
+    viewLiveMenu: "Δείτε το ζωντανό μενού σας",
+    editDishes: "Επεξεργασία πιάτων και κατηγοριών",
   },
   languageToggle: {
     toggleLanguage: "Αλλαγή Γλώσσας",
@@ -330,7 +380,7 @@ const messages: Resources["common"] = {
       step4: "Οι Πελάτες Σκανάρουν & Παραγγέλνουν",
     },
     features: {
-      tagline: "Γιατί FeastQR",
+      tagline: "Γιατί Restoria QR",
       title: "Εξοικονομήστε Χρόνο, Εξοικονομήστε Χρήματα,",
       titleHighlight: "Φτάστε σε Όλους",
       subtitle:
@@ -339,7 +389,7 @@ const messages: Resources["common"] = {
         title: "Πολύγλωσσα",
         titleSuffix: "Μενού",
         description:
-          "Προσφέρετε το μενού σας σε Αραβικά, Αγγλικά, Γαλλικά, Ισπανικά και 15+ άλλες γλώσσες. Τουρίστες και ντόπιοι μπορούν να διαβάσουν το μενού σας στη γλώσσα τους.",
+          "Προσφέρετε το μενού σας σε 10 γλώσσες: Αραβικά, Αγγλικά, Γαλλικά, Ισπανικά, Γερμανικά, Ιταλικά, Πορτογαλικά, Πολωνικά, Ολλανδικά και Ελληνικά. Τουρίστες και ντόπιοι μπορούν να διαβάσουν το μενού σας στη γλώσσα τους.",
       },
       zeroPrinting: {
         title: "Μηδενικά",
@@ -358,19 +408,11 @@ const messages: Resources["common"] = {
       tagline: "Για Ιδιοκτήτες Εστιατορίων",
       title: "Διαχειριστείτε το Εστιατόριό σας πιο Έξυπνα",
       description:
-        "Σταματήστε να σπαταλάτε χρήματα σε εκτυπωμένα μενού που ξεπερνιούνται. Με το FeastQR, ενημερώνετε το μενού σας μία φορά και κάθε πελάτης βλέπει την τελευταία έκδοση — χωρίς επανεκτύπωση.",
+        "Σταματήστε να σπαταλάτε χρήματα σε εκτυπωμένα μενού που ξεπερνιούνται. Με το Restoria QR, ενημερώνετε το μενού σας μία φορά και κάθε πελάτης βλέπει την τελευταία έκδοση — χωρίς επανεκτύπωση.",
       feature1: "Ενημερώστε τιμές και είδη αμέσως",
       feature2: "Εξαλείψτε τα κόστη εκτύπωσης για πάντα",
-      feature3: "Εξυπηρετήστε διεθνείς πελάτες εύκολα",
-    },
-    mobileShowcase: {
-      tagline: "Για τους Πελάτες σας",
-      title: "Καλύτερη Γαστρονομική Εμπειρία",
-      description:
-        "Οι πελάτες σκανάρουν τον QR κωδικό σας και βλέπουν αμέσως το μενού στη γλώσσα τους — χωρίς λήψεις εφαρμογών, χωρίς αναμονή. Είναι γρήγορο, ομαλό και λειτουργεί σε οποιοδήποτε τηλέφωνο.",
-      worksOnAnyPhone: "Λειτουργεί σε Κάθε Τηλέφωνο",
-      languages15Plus: "15+ Γλώσσες",
-      noAppNeeded: "Δεν Χρειάζεται Εφαρμογή",
+      feature3: "10 Γλώσσες",
+      feature4: "Χωρίς Εφαρμογή - Λειτουργεί σε κάθε τηλέφωνο",
     },
     newPricing: {
       tagline: "Πλάνα Τιμών",
@@ -382,27 +424,35 @@ const messages: Resources["common"] = {
       mostPopular: "Πιο Δημοφιλές",
       paymentNote:
         "Πληρωμή με τραπεζικό έμβασμα. Αποκτήστε άμεση πρόσβαση στον λογαριασμό σας με ευέλικτους όρους πληρωμής 24 ωρών.",
+      monthly: "Μηνιαία",
+      yearly: "Ετήσια",
+      perMonth: "/μήνα",
+      savePercent: "Εξοικονομήστε 29%",
+      tax: "καθαρή τιμή",
       starter: {
         name: "Starter",
         subtitle: "1 Εστιατόριο",
         originalPrice: "€99",
         price: "€69",
+        monthlyPrice: "€8",
         period: "/έτος",
         description: "Ιδανικό για εστιατόρια μονής τοποθεσίας",
         feature1: "Διαχείριση 1 εστιατορίου",
         feature2: "Ψηφιακό QR μενού με άμεσες ενημερώσεις",
-        feature3: "Υποστήριξη πολλαπλών γλωσσών (AR, EN, FR, ES, PL)",
+        feature3: "Υποστήριξη πολλαπλών γλωσσών (10 γλώσσες)",
         feature4: "Κατηγορίες μενού & παραλλαγές πιάτων",
         feature5: "Διατροφικές πληροφορίες & ετικέτες διατροφής",
         feature6: "Δημιουργία QR κωδικών & μοναδικό URL μενού",
         feature7: "Δημοσίευση/απόσυρση μενού οποτεδήποτε",
         buttonText: "7 Ημέρες Δωρεάν Δοκιμή",
+        buttonTextMonthly: "7 Ημέρες Δωρεάν Δοκιμή",
       },
       pro: {
         name: "Pro",
         subtitle: "Έως 3 Εστιατόρια",
         originalPrice: "€271",
         price: "€190",
+        monthlyPrice: "€22",
         period: "/έτος",
         description: "Ιδανικό για αναπτυσσόμενες ομάδες εστιατορίων",
         feature1: "Διαχείριση έως 3 εστιατορίων",
@@ -435,16 +485,16 @@ const messages: Resources["common"] = {
       title: "Συχνές",
       titleHighlight: "Ερωτήσεις",
       subtitle:
-        "Όλα όσα πρέπει να γνωρίζετε για το FeastQR και τα ψηφιακά μενού",
+        "Όλα όσα πρέπει να γνωρίζετε για το Restoria QR και τα ψηφιακά μενού",
       q1: {
-        question: "Πώς μου εξοικονομεί χρήματα το FeastQR;",
+        question: "Πώς μου εξοικονομεί χρήματα το Restoria QR;",
         answer:
-          "Με το FeastQR, δεν χρειάζεται ποτέ να ξαναεκτυπώσετε μενού. Κάθε φορά που αλλάζετε τιμή, προσθέτετε πιάτο ή ενημερώνετε τις προσφορές σας, το ψηφιακό σας μενού ενημερώνεται αμέσως — χωρίς επιπλέον κόστος. Εκτυπώστε μία φορά (μόνο τον QR κωδικό) και τελειώσατε για πάντα.",
+          "Με το Restoria QR, δεν χρειάζεται ποτέ να ξαναεκτυπώσετε μενού. Κάθε φορά που αλλάζετε τιμή, προσθέτετε πιάτο ή ενημερώνετε τις προσφορές σας, το ψηφιακό σας μενού ενημερώνεται αμέσως — χωρίς επιπλέον κόστος. Εκτυπώστε μία φορά (μόνο τον QR κωδικό) και τελειώσατε για πάντα.",
       },
       q2: {
-        question: "Ποιες γλώσσες υποστηρίζει το FeastQR;",
+        question: "Ποιες γλώσσες υποστηρίζει το Restoria QR;",
         answer:
-          "Το FeastQR υποστηρίζει 15+ γλώσσες συμπεριλαμβανομένων Αραβικά, Αγγλικά, Γαλλικά, Ισπανικά, Γερμανικά, Ιταλικά, Πορτογαλικά, Κινεζικά και άλλες. Οι πελάτες σας απλά πατούν για εναλλαγή γλώσσας — ιδανικό για τουριστικές περιοχές.",
+          "Το Restoria QR υποστηρίζει 10 γλώσσες: Αραβικά, Αγγλικά, Γαλλικά, Ισπανικά, Γερμανικά, Ιταλικά, Πορτογαλικά, Πολωνικά, Ολλανδικά και Ελληνικά. Οι πελάτες σας απλά πατούν για εναλλαγή γλώσσας — ιδανικό για τουριστικές περιοχές.",
       },
       q3: {
         question: "Πόσο γρήγορα μπορώ να ενημερώσω το μενού μου;",
@@ -459,7 +509,7 @@ const messages: Resources["common"] = {
       q5: {
         question: "Υπάρχει δωρεάν πλάνο για να ξεκινήσω;",
         answer:
-          "Ναι! Το δωρεάν πλάνο Starter σας επιτρέπει να δημιουργήσετε ένα βασικό μενού με έως 10 είδη και έναν QR κωδικό. Είναι ο τέλειος τρόπος να δοκιμάσετε το FeastQR πριν αναβαθμίσετε.",
+          "Ναι! Το δωρεάν πλάνο Starter σας επιτρέπει να δημιουργήσετε ένα βασικό μενού με έως 10 είδη και έναν QR κωδικό. Είναι ο τέλειος τρόπος να δοκιμάσετε το Restoria QR πριν αναβαθμίσετε.",
       },
       q6: {
         question: "Μπορώ να προσθέσω φωτογραφίες στα είδη του μενού μου;",
@@ -527,9 +577,9 @@ const messages: Resources["common"] = {
       description:
         "Δημιουργήστε και προσαρμόστε online μενού και δημιουργήστε τους δικούς σας QR κώδικες.",
       type: "website",
-      url: "https://www.feastqr.com/",
-      image: "https://www.feastqr.com/og-image.png",
-      siteName: "FeastQR - δημιουργήστε το online μενού σας",
+      url: "https://www.restoriaqr.com/",
+      image: "https://www.restoriaqr.com/og-image.png",
+      siteName: "Restoria QR - δημιουργήστε το online μενού σας",
       locale: "el_GR",
     },
     twitter: {
@@ -600,7 +650,7 @@ const messages: Resources["common"] = {
     areYouSureYouWantToCancelSubscription:
       "Είστε σίγουροι ότι θέλετε να ακυρώσετε τη συνδρομή σας;",
     sadToSeeYouGo:
-      "Λυπούμαστε που φεύγετε :(, αν έχετε σχόλια που μπορούν να μας βοηθήσουν να βελτιωθούμε, γράψτε μας: support@feastqr.com",
+      "Λυπούμαστε που φεύγετε :(, αν έχετε σχόλια που μπορούν να μας βοηθήσουν να βελτιωθούμε, γράψτε μας: support@restoriaqr.com",
     continue: "Συνέχεια",
     plan: "Πλάνο",
     trialDaysRemaining: "Δοκιμαστική περίοδος {{days}} ημερών",
@@ -662,9 +712,11 @@ const messages: Resources["common"] = {
     menuNotFound: "Το μενού δεν βρέθηκε",
     subscriptionCancelled: "Η συνδρομή ακυρώθηκε",
     subscriptionCancelledDescription:
-      "Μη διστάσετε να μας δώσετε σχόλια! support@feastqr.com",
+      "Μη διστάσετε να μας δώσετε σχόλια! support@restoriaqr.com",
     somethingWentWrong: "Κάτι πήγε στραβά.",
     tryAgainLater: "Δοκιμάστε ξανά αργότερα.",
+    dishSaved: "Το πιάτο αποθηκεύτηκε με επιτυχία",
+    dishSavedDescription: "Το πιάτο σας ενημερώθηκε",
   },
   footer: {
     description:
@@ -681,6 +733,8 @@ const messages: Resources["common"] = {
     discordCommunity: "Κοινότητα Discord",
     twitterPage: "Σελίδα Twitter",
     ventures: "Miłosz Jankiewicz ventures.",
+    allRightsReserved:
+      "© {{year}} Restoria QR. Με επιφύλαξη παντός δικαιώματος.",
   },
   paymentSuccess: {
     title: "Επιτυχής πληρωμή",
@@ -704,6 +758,123 @@ const messages: Resources["common"] = {
     weight: "Βάρος",
     ingredients: "Συστατικά",
     noAdditionalInfo: "Δεν υπάρχουν πρόσθετες πληροφορίες",
+  },
+  legal: {
+    general: {
+      lastUpdated: "Τελευταία ενημέρωση: 4 Φεβρουαρίου 2026",
+      contactPhone: "Τηλέφωνο επικοινωνίας",
+    },
+    privacy: {
+      title: "Πολιτική Απορρήτου",
+      intro: {
+        title: "1. Εισαγωγή",
+        content:
+          "Καλώς ήρθατε στο Restoria QR. Δεσμευόμαστε να προστατεύουμε τις προσωπικές σας πληροφορίες.",
+      },
+      sections: {
+        infoCollect: {
+          title: "2. Πληροφορίες που Συλλέγουμε",
+          content: "Συλλέγουμε πληροφορίες που μας παρέχετε άμεσα...",
+        },
+        howUse: {
+          title: "3. Πώς Χρησιμοποιούμε τις Πληροφορίες σας",
+          content:
+            "Χρησιμοποιούμε τις πληροφορίες σας για να παρέχουμε και να βελτιώνουμε τις υπηρεσίες μας...",
+        },
+        payment: {
+          title: "4. Επεξεργασία Πληρωμών",
+          content:
+            "Όλες οι συναλλαγές πληρωμής επεξεργάζονται από την Paddle.com Market Limited...",
+        },
+        dataSharing: {
+          title: "5. Κοινοποίηση Δεδομένων",
+          content:
+            "Μπορεί να μοιραστούμε τις πληροφορίες σας με παρόχους υπηρεσιών...",
+        },
+        retention: {
+          title: "6. Διατήρηση Δεδομένων",
+          content:
+            "Διατηρούμε τις προσωπικές σας πληροφορίες όσο χρειάζεται...",
+        },
+        rights: {
+          title: "7. Τα Δικαιώματά σας (GDPR)",
+          content: "Αν είστε κάτοικος ΕΟΧ, έχετε συγκεκριμένα δικαιώματα...",
+        },
+        contact: {
+          title: "13. Επικοινωνία",
+          content:
+            "Αν έχετε ερωτήσεις σχετικά με αυτή την Πολιτική Απορρήτου, επικοινωνήστε μαζί μας.",
+        },
+      },
+    },
+    terms: {
+      title: "Όροι & Προϋποθέσεις",
+      intro: {
+        title: "1. Αποδοχή Όρων",
+        content:
+          "Χρησιμοποιώντας το Restoria QR, συμφωνείτε να δεσμεύεστε από αυτούς τους Όρους...",
+      },
+      sections: {
+        desc: {
+          title: "2. Περιγραφή Υπηρεσίας",
+          content:
+            "Το Restoria QR παρέχει ένα σύστημα διαχείρισης ψηφιακού μενού...",
+        },
+        account: {
+          title: "3. Εγγραφή Λογαριασμού",
+          content:
+            "Για να χρησιμοποιήσετε την Υπηρεσία, πρέπει να παρέχετε ακριβείς πληροφορίες.",
+        },
+        payment: {
+          title: "4. Συνδρομή και Πληρωμές",
+          content:
+            "Όλες οι πληρωμές επεξεργάζονται από την Paddle.com Market Limited.",
+        },
+        cancel: {
+          title: "5. Ακύρωση και Επιστροφές",
+          content: "Μπορείτε να ακυρώσετε τη συνδρομή σας οποιαδήποτε στιγμή.",
+        },
+        content: {
+          title: "6. Περιεχόμενο Χρήστη",
+          content:
+            "Διατηρείτε όλα τα δικαιώματα στο περιεχόμενο που ανεβάζετε.",
+        },
+        termination: {
+          title: "10. Τερματισμός",
+          content:
+            "Μπορούμε να αναστείλουμε τον λογαριασμό σας αμέσως αν παραβιάσετε αυτούς τους Όρους.",
+        },
+      },
+    },
+    refund: {
+      title: "Πολιτική Επιστροφών",
+      intro: {
+        title: "1. Επισκόπηση",
+        content:
+          "Στο Restoria QR, θέλουμε να είστε απόλυτα ικανοποιημένοι. Όλες οι πληρωμές επεξεργάζονται από την Paddle.",
+      },
+      sections: {
+        trial: {
+          title: "2. Δωρεάν Δοκιμαστική Περίοδος",
+          content: "Προσφέρουμε δωρεάν δοκιμή 7 ημερών για το πλάνο Starter.",
+        },
+        eligibility: {
+          title: "3. Επιλεξιμότητα Επιστροφής",
+          content:
+            "Προσφέρουμε εγγύηση επιστροφής χρημάτων 14 ημερών για νέους συνδρομητές.",
+        },
+        request: {
+          title: "4. Αίτηση Επιστροφής",
+          content:
+            "Επικοινωνήστε με την ομάδα υποστήριξης στο support@restoriaqr.com.",
+        },
+        processing: {
+          title: "5. Επεξεργασία Επιστροφών",
+          content:
+            "Οι επιστροφές επεξεργάζονται μέσω Paddle σε 5-10 εργάσιμες ημέρες.",
+        },
+      },
+    },
   },
 };
 

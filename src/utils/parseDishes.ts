@@ -60,16 +60,33 @@ export const parseDishes = <T extends FullMenuOutput>(
         description: "-",
       };
 
+      // Filter ingredients by selected language
+      const filteredIngredients = dish.dishIngredients.filter(
+        (ingredient) =>
+          (ingredient as { languageId?: string }).languageId ===
+          selectedLanguage,
+      );
+
+      // Fallback to any ingredients if none found for selected language
+      const dishIngredients =
+        filteredIngredients.length > 0
+          ? filteredIngredients
+          : dish.dishIngredients;
+
       if (!selectedDishesTranslation)
         return {
           ...dish,
           name: backupTranslation.name,
           description: backupTranslation.description,
+          dishIngredients,
+          allIngredients: dish.dishIngredients, // Preserve unfiltered ingredients
         };
 
       return {
         ...dish,
         ...selectedDishesTranslation,
+        dishIngredients,
+        allIngredients: dish.dishIngredients, // Preserve unfiltered ingredients
       };
     });
 

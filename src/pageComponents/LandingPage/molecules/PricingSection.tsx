@@ -66,7 +66,12 @@ function PricingButton({
 
   const handleClick = async () => {
     if (isBusiness) {
-      window.location.href = "mailto:support@feastqr.com";
+      const contactSection = document.getElementById('contact');
+      if (contactSection) {
+        contactSection.scrollIntoView({ behavior: 'smooth' });
+      } else {
+        router.push("/#contact");
+      }
       return;
     }
 
@@ -97,7 +102,7 @@ function PricingButton({
   if (isBusiness) {
     return (
       <Link
-        href="mailto:support@feastqr.com"
+        href="/#contact"
         className={`mt-8 flex h-14 w-full items-center justify-center rounded-xl text-base font-semibold transition-all duration-300 ${
           buttonStyle === "primary"
             ? "bg-[#FF811A] text-white hover:bg-[#E5740F] hover:shadow-lg hover:shadow-[#FF811A]/25"

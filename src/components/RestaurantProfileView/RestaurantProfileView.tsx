@@ -505,15 +505,9 @@ export const RestaurantProfileView = ({
         {/* Dishes Section */}
         <div className="py-8">
           <div className="grid grid-cols-2 justify-items-center gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-            {/* Duplicated for testing - remove this later */}
-            {[
-              ...filteredDishes,
-              ...filteredDishes,
-              ...filteredDishes,
-              ...filteredDishes,
-            ].map((dish, index) => (
+            {filteredDishes.map((dish) => (
               <DishCard
-                key={`${dish.id}-${index}`}
+                key={dish.id}
                 dish={dish}
                 restaurantName={menu.name}
                 restaurantLogo={menu.logoImageUrl}

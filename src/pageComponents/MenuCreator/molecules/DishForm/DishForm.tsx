@@ -70,12 +70,20 @@ export const useUpsertDish = () => {
         imagePath = null;
       }
 
-      await updateBgImage({
-        dishId: newDish.id,
-        imagePath,
-        menuId: menuData.id,
-      });
+      // Only update image if there's an explicit change (upload or delete)
+      if (imagePath !== undefined) {
+        await updateBgImage({
+          dishId: newDish.id,
+          imagePath,
+          menuId: menuData.id,
+        });
+      }
       utils.menus.invalidate();
+      toast({
+        title: t("notifications.dishSaved"),
+        description: t("notifications.dishSavedDescription"),
+        variant: "default",
+      });
     } catch (error) {
       toast({
         title: t("notifications.somethingWentWrong"),
@@ -99,7 +107,6 @@ export const DishForm = ({
   const form = useForm<AddDishFormValuesWithImage>({
     defaultValues: {
       translatedDishData: [],
-      ingredients: [],
       price: 0,
       categoryId: "",
       isVisible: true,
@@ -140,12 +147,6 @@ export const DishForm = ({
     { value: "", label: t("menuCreator.noCategory") },
     ...mappedCategories,
   ];
-  // Convert existing ingredients to options for the select
-  const existingIngredients = form.watch("ingredients") || [];
-  const ingredientOptions = existingIngredients.map((ingredient) => ({
-    value: ingredient,
-    label: ingredient,
-  }));
 
   return (
     <Form {...form}>
@@ -222,6 +223,37 @@ export const DishForm = ({
                         </FormInput>
                       )}
                     />
+                    <FormField
+                      control={form.control}
+                      name={`translatedDishData.${index}.ingredients`}
+                      render={({ field }) => (
+                        <FormInput
+                          label={`${t("dishForm.ingredientsLabel")} (${
+                            lang.languages.isoCode
+                          })`}
+                        >
+                          <CreatableSelect
+                            value={(field.value || []).map((ingredient: string) => ({
+                              value: ingredient,
+                              label: ingredient,
+                            }))}
+                            onChange={(newValue) =>
+                              field.onChange(newValue.map((val) => val.value))
+                            }
+                            onCreateOption={(inputValue) => {
+                              field.onChange([...(field.value || []), inputValue]);
+                            }}
+                            placeholder={t("dishForm.ingredientsPlaceholder")}
+                            isSearchable
+                            isMulti
+                            isClearable
+                            formatCreateLabel={(inputValue) =>
+                              `${t("dishForm.addIngredient")}: ${inputValue}`
+                            }
+                          />
+                        </FormInput>
+                      )}
+                    />
                   </div>
                 </TabsContent>
               ))}
@@ -264,33 +296,6 @@ export const DishForm = ({
                   onChange={(val) => field.onChange(val?.value)}
                   options={categoriesSelectOptions}
                   isLoading={categoriesLoading}
-                />
-              </FormInput>
-            )}
-          />
-          <FormField
-            control={form.control}
-            name="ingredients"
-            render={({ field }) => (
-              <FormInput label={t("dishForm.ingredientsLabel")}>
-                <CreatableSelect
-                  value={field.value.map((ingredient) => ({
-                    value: ingredient,
-                    label: ingredient,
-                  }))}
-                  onChange={(newValue) =>
-                    field.onChange(newValue.map((val) => val.value))
-                  }
-                  onCreateOption={(inputValue) => {
-                    field.onChange([...field.value, inputValue]);
-                  }}
-                  placeholder={t("dishForm.ingredientsPlaceholder")}
-                  isSearchable
-                  isMulti
-                  isClearable
-                  formatCreateLabel={(inputValue) =>
-                    `${t("dishForm.addIngredient")}: ${inputValue}`
-                  }
                 />
               </FormInput>
             )}

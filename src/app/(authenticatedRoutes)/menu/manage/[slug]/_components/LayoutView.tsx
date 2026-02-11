@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useParams, usePathname } from "next/navigation";
 
-import { DashboardNav, type SidebarNavItem } from "~/components/DashboardNav";
+import { DashboardNav } from "~/components/DashboardNav";
 import { Icons } from "~/components/Icons";
 import { TranslatedText } from "~/components/TranslatedText";
 import { api } from "~/trpc/react";

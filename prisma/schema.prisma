@@ -1,41 +1,34 @@
 generator client {
-  provider        = "prisma-client-js"
-  previewFeatures = ["multiSchema"]
+  provider = "prisma-client-js"
 }
 
 datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
-  schemas  = ["public"]
 }
 
-/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
 model Categories {
   id                    String                  @id @default(uuid()) @db.Uuid
   menuId                String                  @map("menu_id") @db.Uuid
-  createdAt             DateTime                @default(now()) @map("created_at") @db.Timestamptz(6)
+  createdAt             DateTime                @default(now()) @map("created_at")
   isVisible             Boolean                 @default(true) @map("is_visible")
-  menus                 Menus                   @relation(fields: [menuId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  menus                 Menus                   @relation(fields: [menuId], references: [id], onDelete: Cascade)
   categoriesTranslation CategoriesTranslation[]
 
   @@map("categories")
-  @@schema("public")
 }
 
-/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
 model CategoriesTranslation {
   categoryId String     @map("category_id") @db.Uuid
   languageId String     @map("language_id") @db.Uuid
   name       String
-  categories Categories @relation(fields: [categoryId], references: [id], onDelete: Cascade, onUpdate: NoAction)
-  languages  Languages  @relation(fields: [languageId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  categories Categories @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  languages  Languages  @relation(fields: [languageId], references: [id], onDelete: Cascade)
 
   @@id([categoryId, languageId])
   @@map("categories_translation")
-  @@schema("public")
 }
 
-/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
 model Dishes {
   id            String   @id @default(uuid()) @db.Uuid
   price         Int
@@ -47,43 +40,39 @@ model Dishes {
   protein       Int?
   weight        Int?
   calories      Int?
-  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  createdAt     DateTime @default(now()) @map("created_at")
   isVisible     Boolean  @default(true) @map("is_visible")
 
-  menus             Menus               @relation(fields: [menuId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  menus             Menus               @relation(fields: [menuId], references: [id], onDelete: Cascade)
   dishIngredients   DishIngredient[]
   dishesTranslation DishesTranslation[]
 
   @@map("dishes")
-  @@schema("public")
 }
 
-/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
 model DishIngredient {
-  ingredientName String @map("ingredient_name")
-  dishId         String @map("dish_id") @db.Uuid
-  dishes         Dishes @relation(fields: [dishId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  ingredientName String    @map("ingredient_name")
+  dishId         String    @map("dish_id") @db.Uuid
+  languageId     String    @map("language_id") @db.Uuid
+  dishes         Dishes    @relation(fields: [dishId], references: [id], onDelete: Cascade)
+  languages      Languages @relation(fields: [languageId], references: [id], onDelete: Cascade)
 
-  @@id([ingredientName, dishId])
+  @@id([dishId, languageId, ingredientName])
   @@map("dish_ingredients")
-  @@schema("public")
 }
 
-/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
 model DishesTranslation {
   dishId      String    @map("dish_id") @db.Uuid
   languageId  String    @map("language_id") @db.Uuid
   name        String
   description String?
-  dishes      Dishes    @relation(fields: [dishId], references: [id], onDelete: Cascade, onUpdate: NoAction)
-  languages   Languages @relation(fields: [languageId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  dishes      Dishes    @relation(fields: [dishId], references: [id], onDelete: Cascade)
+  languages   Languages @relation(fields: [languageId], references: [id], onDelete: Cascade)
 
   @@id([dishId, languageId])
   @@map("dishes_translation")
-  @@schema("public")
 }
 
-/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
 model Languages {
   id                    String                  @id @default(uuid()) @db.Uuid
   name                  String                  @unique
@@ -92,83 +81,75 @@ model Languages {
   categoriesTranslation CategoriesTranslation[]
   dishesTranslation     DishesTranslation[]
   menuLanguages         MenuLanguages[]
+  dishIngredients       DishIngredient[]
 
   @@map("languages")
-  @@schema("public")
 }
 
-/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
 model MenuLanguages {
   menuId     String    @map("menu_id") @db.Uuid
   languageId String    @map("language_id") @db.Uuid
   isDefault  Boolean   @default(false) @map("is_default")
-  languages  Languages @relation(fields: [languageId], references: [id], onDelete: Cascade, onUpdate: NoAction)
-  menus      Menus     @relation(fields: [menuId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  languages  Languages @relation(fields: [languageId], references: [id], onDelete: Cascade)
+  menus      Menus     @relation(fields: [menuId], references: [id], onDelete: Cascade)
 
   @@id([menuId, languageId])
   @@map("menu_languages")
-  @@schema("public")
 }
 
-/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
 model Menus {
   id                 String          @id @default(uuid()) @db.Uuid
-  name               String          @db.VarChar
+  name               String
   userId             String          @map("user_id") @db.Uuid
-  slug               String          @unique @db.VarChar
-  backgroundImageUrl String?         @map("background_image_url") @db.VarChar
-  city               String          @db.VarChar
-  address            String          @db.VarChar
-  isPublished        Boolean?        @default(false) @map("is_published")
-  contactNumber      String?         @map("contact_number") @db.VarChar
-  currencySymbol     String          @default("$") @map("currency_symbol") @db.VarChar
-  facebookUrl        String?         @map("facebook_url") @db.VarChar
-  googleReviewUrl    String?         @map("google_review_url") @db.VarChar
-  instagramUrl       String?         @map("instagram_url") @db.VarChar
-  logoImageUrl       String?         @map("logo_image_url") @db.VarChar
+  slug               String          @unique
+  backgroundImageUrl String?         @map("background_image_url")
+  city               String
+  address            String
+  isPublished        Boolean         @default(false) @map("is_published")
+  contactNumber      String?         @map("contact_number")
+  currencySymbol     String          @default("$") @map("currency_symbol")
+  facebookUrl        String?         @map("facebook_url")
+  googleReviewUrl    String?         @map("google_review_url")
+  instagramUrl       String?         @map("instagram_url")
+  logoImageUrl       String?         @map("logo_image_url")
   deliveryPrice      Int?            @map("delivery_price")
-  createdAt          DateTime?       @default(now()) @map("created_at") @db.Timestamptz(6)
-  updatedAt          DateTime?       @default(now()) @map("updated_at") @db.Timestamptz(6)
+  createdAt          DateTime        @default(now()) @map("created_at")
+  updatedAt          DateTime        @default(now()) @map("updated_at")
   categories         Categories[]
   dishes             Dishes[]
   menuLanguages      MenuLanguages[]
   businessHours      BusinessHours[]
-  profiles           Profiles        @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  profiles           Profiles        @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([slug], map: "idx_menus_slug")
   @@map("menus")
-  @@schema("public")
 }
 
-/// Business hours for each day of the week per restaurant
 model BusinessHours {
   id        String  @id @default(uuid()) @db.Uuid
   menuId    String  @map("menu_id") @db.Uuid
-  dayOfWeek Int     @map("day_of_week") // 0=Sunday, 1=Monday, ..., 6=Saturday
-  openTime  String? @map("open_time") @db.VarChar // "09:00" format
-  closeTime String? @map("close_time") @db.VarChar // "22:00" format
+  dayOfWeek Int     @map("day_of_week")
+  openTime  String? @map("open_time")
+  closeTime String? @map("close_time")
   isClosed  Boolean @default(false) @map("is_closed")
 
-  menus Menus @relation(fields: [menuId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  menus Menus @relation(fields: [menuId], references: [id], onDelete: Cascade)
 
   @@unique([menuId, dayOfWeek])
   @@map("business_hours")
-  @@schema("public")
 }
 
-/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
-/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
 model Profiles {
-  id         String    @id @default(uuid()) @db.Uuid
-  email      String    @unique @db.VarChar
-  username   String?   @unique @db.VarChar
-  fullName   String?   @map("full_name") @db.VarChar
-  updatedAt  DateTime? @map("updated_at") @db.Timestamptz(6)
-  created_at DateTime? @default(now()) @db.Timestamptz(6)
-  menus      Menus[]
+  id                   String    @id @default(uuid()) @db.Uuid
+  email                String    @unique
+  username             String?   @unique
+  fullName             String?   @map("full_name")
+  updatedAt            DateTime? @map("updated_at")
+  created_at           DateTime? @default(now())
+  scheduledDeletionAt  DateTime? @map("scheduled_deletion_at")
+  menus                Menus[]
 
   @@map("profiles")
-  @@schema("public")
 }
 
 enum Continents {
@@ -181,7 +162,6 @@ enum Continents {
   South_America @map("South America")
 
   @@map("continents")
-  @@schema("public")
 }
 
 enum TagType {
@@ -198,5 +178,4 @@ enum TagType {
   lactose_free
 
   @@map("tag_type")
-  @@schema("public")
 }

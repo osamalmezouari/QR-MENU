@@ -1,0 +1,252 @@
+{
+  "config": {
+    "configFile": "C:\\Elbaz\\PROJECTS\\SaaS\\FeastQR\\playwright.config.ts",
+    "rootDir": "C:/Elbaz/PROJECTS/SaaS/FeastQR/src/e2e/tests",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "C:\\Elbaz\\PROJECTS\\SaaS\\FeastQR\\src\\e2e\\global-setup.ts",
+    "globalTeardown": "C:\\Elbaz\\PROJECTS\\SaaS\\FeastQR\\src\\e2e\\global-teardown.ts",
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Elbaz/PROJECTS/SaaS/FeastQR/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "C:/Elbaz/PROJECTS/SaaS/FeastQR/src/e2e/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "html",
+        {
+          "outputFolder": "playwright-report"
+        }
+      ],
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "playwright-report/results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "runAgents": "none",
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.58.2",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "restaurant-creation.spec.ts",
+      "file": "restaurant-creation.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "🍽️ Complete Restaurant Creation E2E Tests",
+          "file": "restaurant-creation.spec.ts",
+          "line": 26,
+          "column": 6,
+          "specs": [
+            {
+              "title": "should add dishes to a restaurant",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 52666,
+                      "error": {
+                        "message": "TimeoutError: locator.click: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[role=\"dialog\"]').getByRole('button', { name: /Save/i })\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"submit\" data-loading=\"false\" class=\"relative select-none inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none ring-offset-background bg-primary text-primary-foreground hover:bg-primary/90 h-10 py-2 px-4\">Save</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - element is outside of the viewport\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - element is outside of the viewport\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    19 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - element is outside of the viewport\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n",
+                        "stack": "TimeoutError: locator.click: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[role=\"dialog\"]').getByRole('button', { name: /Save/i })\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"submit\" data-loading=\"false\" class=\"relative select-none inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none ring-offset-background bg-primary text-primary-foreground hover:bg-primary/90 h-10 py-2 px-4\">Save</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - element is outside of the viewport\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - element is outside of the viewport\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    19 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - element is outside of the viewport\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\n    at DishHelpers.submitDish (C:\\Elbaz\\PROJECTS\\SaaS\\FeastQR\\src\\e2e\\utils\\ui-helpers.ts:978:19)\n    at DishHelpers.addDish (C:\\Elbaz\\PROJECTS\\SaaS\\FeastQR\\src\\e2e\\utils\\ui-helpers.ts:992:5)\n    at C:\\Elbaz\\PROJECTS\\SaaS\\FeastQR\\src\\e2e\\tests\\restaurant-creation.spec.ts:170:5",
+                        "location": {
+                          "file": "C:\\Elbaz\\PROJECTS\\SaaS\\FeastQR\\src\\e2e\\utils\\ui-helpers.ts",
+                          "column": 19,
+                          "line": 978
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39m..\\utils\\ui-helpers.ts:978\n\n\u001b[0m \u001b[90m 976 |\u001b[39m     \u001b[36mawait\u001b[39m saveBtn\u001b[33m.\u001b[39mscrollIntoViewIfNeeded()\u001b[33m;\u001b[39m\n \u001b[90m 977 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39mpage\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m300\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 978 |\u001b[39m     \u001b[36mawait\u001b[39m saveBtn\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                   \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 979 |\u001b[39m\n \u001b[90m 980 |\u001b[39m     \u001b[90m// Wait for dialog to close\u001b[39m\n \u001b[90m 981 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39mpage\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Elbaz\\PROJECTS\\SaaS\\FeastQR\\src\\e2e\\utils\\ui-helpers.ts",
+                            "column": 19,
+                            "line": 978
+                          },
+                          "message": "TimeoutError: locator.click: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[role=\"dialog\"]').getByRole('button', { name: /Save/i })\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"submit\" data-loading=\"false\" class=\"relative select-none inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none ring-offset-background bg-primary text-primary-foreground hover:bg-primary/90 h-10 py-2 px-4\">Save</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - element is outside of the viewport\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - element is outside of the viewport\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    19 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - element is outside of the viewport\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\n\n\u001b[90m   at \u001b[39m..\\utils\\ui-helpers.ts:978\n\n\u001b[0m \u001b[90m 976 |\u001b[39m     \u001b[36mawait\u001b[39m saveBtn\u001b[33m.\u001b[39mscrollIntoViewIfNeeded()\u001b[33m;\u001b[39m\n \u001b[90m 977 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39mpage\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m300\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 978 |\u001b[39m     \u001b[36mawait\u001b[39m saveBtn\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                   \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 979 |\u001b[39m\n \u001b[90m 980 |\u001b[39m     \u001b[90m// Wait for dialog to close\u001b[39m\n \u001b[90m 981 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39mpage\u001b[0m\n\u001b[2m    at DishHelpers.submitDish (C:\\Elbaz\\PROJECTS\\SaaS\\FeastQR\\src\\e2e\\utils\\ui-helpers.ts:978:19)\u001b[22m\n\u001b[2m    at DishHelpers.addDish (C:\\Elbaz\\PROJECTS\\SaaS\\FeastQR\\src\\e2e\\utils\\ui-helpers.ts:992:5)\u001b[22m\n\u001b[2m    at C:\\Elbaz\\PROJECTS\\SaaS\\FeastQR\\src\\e2e\\tests\\restaurant-creation.spec.ts:170:5\u001b[22m"
+                        }
+                      ],
+                      "stdout": [
+                        {
+                          "text": "Wizard Step 1: Submitting BasicInfo...\n"
+                        },
+                        {
+                          "text": "Wizard Step 2: Branding...\n"
+                        },
+                        {
+                          "text": "Uploaded cover image: C:\\Elbaz\\PROJECTS\\SaaS\\FeastQR\\src\\e2e\\fixtures\\test-cover.svg\n"
+                        },
+                        {
+                          "text": "Accepted crop — clicked Confirm\n"
+                        },
+                        {
+                          "text": "Uploaded logo image: C:\\Elbaz\\PROJECTS\\SaaS\\FeastQR\\src\\e2e\\fixtures\\test-logo.svg\n"
+                        },
+                        {
+                          "text": "Accepted crop — clicked Confirm\n"
+                        },
+                        {
+                          "text": "Wizard Step 3: Languages...\n"
+                        },
+                        {
+                          "text": "Selected language: English\n"
+                        },
+                        {
+                          "text": "Selected language: Italian\n"
+                        },
+                        {
+                          "text": "Set default language: English\n"
+                        },
+                        {
+                          "text": "Wizard Step 4: Hours...\n"
+                        },
+                        {
+                          "text": "Day 0: 11:00 - 22:00\n"
+                        },
+                        {
+                          "text": "Day 1: Set to Closed\n"
+                        },
+                        {
+                          "text": "Day 2: 11:00 - 22:00\n"
+                        },
+                        {
+                          "text": "Day 3: 11:00 - 22:00\n"
+                        },
+                        {
+                          "text": "Day 4: 11:00 - 22:00\n"
+                        },
+                        {
+                          "text": "Day 5: 11:00 - 23:00\n"
+                        },
+                        {
+                          "text": "Day 6: 11:00 - 23:00\n"
+                        },
+                        {
+                          "text": "Wizard Step 5: Additional Info...\n"
+                        },
+                        {
+                          "text": "✅ Delivery price: 5.99\n"
+                        },
+                        {
+                          "text": "✅ Facebook: https://facebook.com/testitalian\n"
+                        },
+                        {
+                          "text": "✅ Instagram: https://instagram.com/testitalian\n"
+                        },
+                        {
+                          "text": "✅ Google Review: https://g.page/testitalian\n"
+                        },
+                        {
+                          "text": "Waiting for wizard to complete and redirect...\n"
+                        },
+                        {
+                          "text": "Reached management page with slug: test-italian-restaurant-1770821042990-530-new-york-269\n"
+                        },
+                        {
+                          "text": "Filled category name for language tab 0: \"Antipasti\"\n"
+                        },
+                        {
+                          "text": "Filled category name for language tab 1: \"Antipasti\"\n"
+                        },
+                        {
+                          "text": "Opened macronutrients accordion (was content hidden)\n"
+                        },
+                        {
+                          "text": "✅ Closed macronutrients accordion (content was visible)\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-02-11T14:44:02.489Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Elbaz\\PROJECTS\\SaaS\\FeastQR\\test-results\\restaurant-creation-🍽️-Co-01e56--add-dishes-to-a-restaurant-chromium\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Elbaz\\PROJECTS\\SaaS\\FeastQR\\test-results\\restaurant-creation-🍽️-Co-01e56--add-dishes-to-a-restaurant-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Elbaz\\PROJECTS\\SaaS\\FeastQR\\src\\e2e\\utils\\ui-helpers.ts",
+                        "column": 19,
+                        "line": 978
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "677fc15d69c1a6e3e396-761a76698ab16b08215b",
+              "file": "restaurant-creation.spec.ts",
+              "line": 146,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-02-11T14:44:00.722Z",
+    "duration": 55195.622,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

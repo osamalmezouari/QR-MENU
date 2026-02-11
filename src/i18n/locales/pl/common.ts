@@ -28,17 +28,21 @@ const messages = {
     passwordConfirm: "Hasła muszą być takie same",
   },
   common: {
-    passwordSpecialCharacterValidation: "Hasło musi zawierać znak specjalny",
-    passwordLengthValidation: "Hasło musi mieć minimum 8 znaków",
-    passwordUppercaseValidation: "Hasło musi zawierać wielką literę",
-    passwordLowercaseValidation: "Hasło musi zawierać małą literę",
-    passwordConfirmationValidation: "Hasła muszą być takie same",
-    confirmYourEmail: "Potwierdź swój adres email",
-    backButton: "Wróć",
-    noTranslation: "Brak tłumaczenia",
-    emailLabel: "Email",
+    emailLabel: "E-Mail",
     passwordLabel: "Hasło",
     passwordConfirmLabel: "Potwierdź hasło",
+    backButton: "Powrót",
+    noTranslation: "Brak tłumaczenia",
+    passwordSpecialCharacterValidation: "Hasło musi zawierać znak specjalny",
+    passwordLengthValidation: "Hasło musi mieć co najmniej 8 znaków",
+    passwordUppercaseValidation: "Hasło musi zawierać wielką literę",
+    passwordLowercaseValidation: "Hasło musi zawierać małą literę",
+    passwordConfirmationValidation: "Hasła muszą się zgadzać",
+    confirmYourEmail: "Potwierdź swój e-mail",
+    cancel: "Anuluj",
+    loading: "Ładowanie...",
+    error: "Błąd",
+    somethingWentWrong: "Coś poszło nie tak",
   },
   dashboard: {
     title: "Restauracje",
@@ -67,6 +71,46 @@ const messages = {
   },
   settingsPage: {
     headerDescription: "Zarządzaj ustawieniami swojego konta",
+  },
+  settings: {
+    password: {
+      title: "Hasło",
+      description: "Zaktualizuj hasło do swojego konta",
+    },
+    deleteAccount: {
+      title: "Strefa Niebezpieczeństwa",
+      description: "Trwale usuń swoje konto i wszystkie dane",
+      button: "Usuń Konto",
+      confirmTitle: "Usunąć Twoje Konto?",
+      confirmDescription:
+        "Ta akcja zaplanuje usunięcie Twojego konta za 90 dni. Po tym okresie wszystkie Twoje dane, w tym:",
+      dataMenus: "Wszystkie menu restauracji",
+      dataDishes: "Wszystkie dania i kategorie",
+      dataImages: "Wszystkie przesłane obrazy (z chmury)",
+      dataSettings: "Ustawienia konta i preferencje",
+      confirmWarning:
+        "Tej akcji nie można cofnąć po upływie 90-dniowego okresu.",
+      confirmButton: "Tak, Zaplanuj Usunięcie",
+      scheduledTitle: "Usunięcie Konta Zaplanowane",
+      scheduledDescription:
+        "Twoje konto zostanie usunięte {{date}}. Możesz to anulować w dowolnym momencie przed tą datą.",
+      pendingTitle: "Usunięcie Konta Zaplanowane",
+      pendingDescription:
+        "Twoje konto jest zaplanowane do usunięcia {{date}}. Po tej dacie wszystkie Twoje dane zostaną trwale usunięte.",
+      cancelButton: "Anuluj Usunięcie Konta",
+      cancelConfirmTitle: "Anulować Usunięcie Konta?",
+      cancelConfirmDescription:
+        "Czy na pewno chcesz anulować usunięcie swojego konta? Twoje konto pozostanie aktywne, a wszystkie dane zostaną zachowane.",
+      confirmCancelButton: "Tak, Zachowaj Moje Konto",
+      cancelledTitle: "Usunięcie Anulowane",
+      cancelledDescription:
+        "Usunięcie Twojego konta zostało anulowane. Twoje konto jest teraz aktywne.",
+      confirmInputLabel: 'Wpisz "{{confirmationText}}" aby potwierdzić',
+      confirmInputPlaceholder: "Wpisz tekst potwierdzający tutaj",
+      confirmationText: "USUŃ MOJE KONTO",
+      confirmationMismatch:
+        "Tekst nie pasuje. Wpisz dokładnie: {{confirmationText}}",
+    },
   },
   createMenu: {
     header: "Stwórz",
@@ -156,6 +200,7 @@ const messages = {
     features: "Funkcje",
     pricing: "Cennik",
     faqs: "FAQ",
+    contact: "Kontakt",
   },
   menuCreator: {
     changeLanguage: "Zmień język",
@@ -335,7 +380,7 @@ const messages = {
       step4: "Klienci Skanują i Zamawiają",
     },
     features: {
-      tagline: "Dlaczego FeastQR",
+      tagline: "Dlaczego Restoria QR",
       title: "Oszczędzaj Czas, Oszczędzaj Pieniądze,",
       titleHighlight: "Docieraj do Wszystkich",
       subtitle:
@@ -344,7 +389,7 @@ const messages = {
         title: "Wielojęzyczne",
         titleSuffix: "Menu",
         description:
-          "Oferuj swoje menu w języku arabskim, angielskim, francuskim, hiszpańskim i ponad 15 innych językach. Turyści i miejscowi mogą czytać Twoje menu w swoim własnym języku.",
+          "Oferuj swoje menu w 10 językach: arabskim, angielskim, francuskim, hiszpańskim, niemieckim, włoskim, portugalskim, polskim, holenderskim i greckim. Turyści i miejscowi mogą czytać Twoje menu w swoim własnym języku.",
       },
       zeroPrinting: {
         title: "Zero",
@@ -366,7 +411,7 @@ const messages = {
         "Aktualizuj menu natychmiast i oszczędzaj na druku, zapewniając klientom bezproblemowe cyfrowe doświadczenie. Bez pobierania aplikacji — wystarczy zeskanować.",
       feature1: "Aktualizuj ceny i pozycje natychmiast",
       feature2: "Wyeliminuj koszty druku na zawsze",
-      feature3: "15+ Języków (Tłumaczenie automatyczne)",
+      feature3: "10 Języków",
       feature4: "Bez Aplikacji - Działa na każdym telefonie",
     },
     newPricing: {
@@ -394,7 +439,7 @@ const messages = {
         description: "Idealny dla restauracji jednolokalowych",
         feature1: "Zarządzaj 1 restauracją",
         feature2: "Cyfrowe menu QR z natychmiastowymi aktualizacjami",
-        feature3: "Wsparcie wielojęzyczne (AR, EN, FR, ES, PL)",
+        feature3: "Wsparcie wielojęzyczne (10 języków)",
         feature4: "Kategorie menu i warianty dań",
         feature5: "Informacje żywieniowe i tagi dietetyczne",
         feature6: "Generuj kody QR i unikalny URL menu",
@@ -439,16 +484,16 @@ const messages = {
       tagline: "Masz Pytania?",
       title: "Często Zadawane",
       titleHighlight: "Pytania",
-      subtitle: "Wszystko, co musisz wiedzieć o FeastQR i cyfrowych menu",
+      subtitle: "Wszystko, co musisz wiedzieć o Restoria QR i cyfrowych menu",
       q1: {
-        question: "Jak FeastQR oszczędza mi pieniądze?",
+        question: "Jak Restoria QR oszczędza mi pieniądze?",
         answer:
-          "Z FeastQR nigdy więcej nie musisz drukować menu. Za każdym razem, gdy zmieniasz cenę, dodajesz danie lub aktualizujesz ofertę, Twoje cyfrowe menu aktualizuje się natychmiast — bez dodatkowych kosztów. Wydrukuj raz (tylko kod QR) i gotowe na zawsze.",
+          "Z Restoria QR nigdy więcej nie musisz drukować menu. Za każdym razem, gdy zmieniasz cenę, dodajesz danie lub aktualizujesz ofertę, Twoje cyfrowe menu aktualizuje się natychmiast — bez dodatkowych kosztów. Wydrukuj raz (tylko kod QR) i gotowe na zawsze.",
       },
       q2: {
-        question: "Jakie języki obsługuje FeastQR?",
+        question: "Jakie języki obsługuje Restoria QR?",
         answer:
-          "FeastQR obsługuje ponad 15 języków, w tym arabski, angielski, francuski, hiszpański, niemiecki, włoski, portugalski, chiński i więcej. Twoi klienci po prostu dotykają, aby przełączyć język — idealne dla obszarów turystycznych i międzynarodowych gości.",
+          "Restoria QR obsługuje 10 języków: arabski, angielski, francuski, hiszpański, niemiecki, włoski, portugalski, polski, holenderski i grecki. Twoi klienci po prostu dotykają, aby przełączyć język — idealne dla obszarów turystycznych.",
       },
       q3: {
         question: "Jak szybko mogę zaktualizować menu?",
@@ -463,7 +508,7 @@ const messages = {
       q5: {
         question: "Czy jest darmowy plan, od którego mogę zacząć?",
         answer:
-          "Tak! Nasz darmowy plan Starter pozwala stworzyć podstawowe menu z maksymalnie 10 pozycjami i jednym kodem QR. To idealny sposób, aby wypróbować FeastQR przed uaktualnieniem, aby odblokować więcej funkcji.",
+          "Tak! Nasz darmowy plan Starter pozwala stworzyć podstawowe menu z maksymalnie 10 pozycjami i jednym kodem QR. To idealny sposób, aby wypróbować Restoria QR przed uaktualnieniem, aby odblokować więcej funkcji.",
       },
       q6: {
         question: "Czy mogę dodać zdjęcia do pozycji menu?",
@@ -531,9 +576,9 @@ const messages = {
       description:
         "Twórz i dostosuj menu internetowe oraz uzyskuj własne kody QR, aby zapewnić klientom wygodę i szybkość zamawiania.",
       type: "website",
-      url: "https://www.feastqr.com/",
-      image: "https://www.feastqr.com/og-image.png",
-      siteName: "FeastQR - stwórz swoje menu online",
+      url: "https://www.restoriaqr.com/",
+      image: "https://www.restoriaqr.com/og-image.png",
+      siteName: "Restoria QR - stwórz swoje menu online",
       locale: "pl_PL",
     },
     twitter: {
@@ -603,7 +648,7 @@ const messages = {
     areYouSureYouWantToCancelSubscription:
       "Czy na pewno chcesz anulować subskrypcję?",
     sadToSeeYouGo:
-      "Smutek nas ogarnia, że odchodzisz :(, jeśli masz jakieś uwagi, które mogą pomóc nam w rozwoju, napisz do nas na adres: support@feastqr.com",
+      "Smutek nas ogarnia, że odchodzisz :(, jeśli masz jakieś uwagi, które mogą pomóc nam w rozwoju, napisz do nas na adres: support@restoriaqr.com",
     continue: "Kontynuuj",
     plan: "Plan",
     trialDaysRemaining: "{{days}}-dniowy okres próbny",
@@ -665,9 +710,11 @@ const messages = {
     menuNotFound: "Nie znaleziono menu",
     subscriptionCancelled: "Subskrypcja anulowana",
     subscriptionCancelledDescription:
-      "Daj nam znać, co moglibyśmy zrobić lepiej na adres: support@feastqr.com",
+      "Daj nam znać, co moglibyśmy zrobić lepiej na adres: support@restoriaqr.com",
     somethingWentWrong: "Coś poszło nie tak. ",
     tryAgainLater: "Spróbuj ponownie później.",
+    dishSaved: "Danie zostało zapisane pomyślnie",
+    dishSavedDescription: "Twój posiłek został zaktualizowany",
   },
   footer: {
     description:
@@ -684,6 +731,7 @@ const messages = {
     discordCommunity: "Społeczność Discord",
     twitterPage: "Strona Twitter",
     ventures: "Miłosz Jankiewicz ventures.",
+    allRightsReserved: "© {{year}} Restoria QR. Wszelkie prawa zastrzeżone.",
   },
   paymentSuccess: {
     title: "Płatność zakończona sukcesem",
@@ -710,11 +758,117 @@ const messages = {
     noAdditionalInfo: "Brak dodatkowych informacji",
   },
   legal: {
-    lastUpdated: "Ostatnia Aktualizacja",
-    contactEmail: "support@feastqr.com",
-    privacyEmail: "privacy@feastqr.com",
-    legalEmail: "legal@feastqr.com",
-    billingEmail: "billing@feastqr.com",
+    general: {
+      lastUpdated: "Ostatnia aktualizacja: 4 lutego 2026",
+      contactPhone: "Telefon kontaktowy",
+    },
+    privacy: {
+      title: "Polityka Prywatności",
+      intro: {
+        title: "1. Wstęp",
+        content:
+          "Witamy w Restoria QR. Jesteśmy zobowiązani do ochrony Twoich danych osobowych.",
+      },
+      sections: {
+        infoCollect: {
+          title: "2. Gromadzone informacje",
+          content: "Gromadzimy informacje, które podajesz nam bezpośrednio...",
+        },
+        howUse: {
+          title: "3. Jak wykorzystujemy Twoje informacje",
+          content:
+            "Wykorzystujemy Twoje informacje w celu świadczenia i ulepszania naszych usług...",
+        },
+        payment: {
+          title: "4. Przetwarzanie płatności",
+          content:
+            "Wszystkie transakcje płatnicze są przetwarzane przez Paddle.com Market Limited...",
+        },
+        dataSharing: {
+          title: "5. Udostępnianie danych",
+          content: "Możemy udostępniać Twoje informacje usługodawcom...",
+        },
+        retention: {
+          title: "6. Przechowywanie danych",
+          content:
+            "Przechowujemy Twoje dane osobowe tak długo, jak jest to konieczne...",
+        },
+        rights: {
+          title: "7. Twoje prawa (RODO)",
+          content:
+            "Jeśli jesteś mieszkańcem EOG, przysługują Ci określone prawa...",
+        },
+        contact: {
+          title: "13. Kontakt",
+          content:
+            "Jeśli masz pytania dotyczące tej Polityki Prywatności, skontaktuj się z nami.",
+        },
+      },
+    },
+    terms: {
+      title: "Regulamin",
+      intro: {
+        title: "1. Akceptacja Warunków",
+        content:
+          "Korzystając z Restoria QR, zgadzasz się na przestrzeganie niniejszego Regulaminu...",
+      },
+      sections: {
+        desc: {
+          title: "2. Opis Usługi",
+          content: "Restoria QR zapewnia system zarządzania cyfrowym menu...",
+        },
+        account: {
+          title: "3. Rejestracja Konta",
+          content: "Aby korzystać z Usługi, musisz podać dokładne informacje.",
+        },
+        payment: {
+          title: "4. Subskrypcja i Płatności",
+          content:
+            "Wszystkie płatności są przetwarzane przez Paddle.com Market Limited.",
+        },
+        cancel: {
+          title: "5. Anulowanie i Zwroty",
+          content: "Możesz anulować subskrypcję w dowolnym momencie.",
+        },
+        content: {
+          title: "6. Treści Użytkownika",
+          content: "Zachowujesz wszelkie prawa do przesyłanych treści.",
+        },
+        termination: {
+          title: "10. Rozwiązanie Umowy",
+          content:
+            "Możemy natychmiast zawiesić Twoje konto w przypadku naruszenia Regulaminu.",
+        },
+      },
+    },
+    refund: {
+      title: "Polityka Zwrotów",
+      intro: {
+        title: "1. Przegląd",
+        content:
+          "Chcemy, abyś był w pełni zadowolony z Restoria QR. Płatności przetwarza Paddle.",
+      },
+      sections: {
+        trial: {
+          title: "2. Okres Próbny",
+          content: "Oferujemy 7-dniowy bezpłatny okres próbny.",
+        },
+        eligibility: {
+          title: "3. Uprawnienia do Zwrotu",
+          content:
+            "Oferujemy 14-dniową gwarancję zwrotu pieniędzy dla nowych subskrybentów.",
+        },
+        request: {
+          title: "4. Jak zażądać zwrotu",
+          content: "Skontaktuj się z nami pod adresem support@restoriaqr.com.",
+        },
+        processing: {
+          title: "5. Przetwarzanie Zwrotu",
+          content:
+            "Zwroty są przetwarzane przez Paddle w ciągu 5-10 dni roboczych.",
+        },
+      },
+    },
   },
 };
 

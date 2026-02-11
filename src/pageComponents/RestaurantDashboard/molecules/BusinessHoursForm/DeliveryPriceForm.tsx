@@ -34,7 +34,7 @@ export const DeliveryPriceForm = ({
 
   const form = useForm<DeliveryPriceFormValues>({
     defaultValues: {
-      deliveryPrice: value !== undefined ? value : (defaultPrice ?? null),
+      deliveryPrice: value !== undefined ? value : defaultPrice ?? null,
     },
     values: value !== undefined ? { deliveryPrice: value } : undefined,
   });
@@ -44,10 +44,10 @@ export const DeliveryPriceForm = ({
 
   const onSubmit = async (values: DeliveryPriceFormValues) => {
     if (onChange) {
-        onChange(values.deliveryPrice);
-        return;
+      onChange(values.deliveryPrice);
+      return;
     }
-    if(!menuId) return;
+    if (!menuId) return;
 
     try {
       await mutateAsync({
@@ -73,11 +73,11 @@ export const DeliveryPriceForm = ({
   // Sync for controlled mode
   useEffect(() => {
     if (onChange) {
-        const sub = form.watch((val) => {
-            // Check undefined to allow null
-            if(val.deliveryPrice !== undefined) onChange(val.deliveryPrice);
-        });
-        return () => sub.unsubscribe();
+      const sub = form.watch((val) => {
+        // Check undefined to allow null
+        if (val.deliveryPrice !== undefined) onChange(val.deliveryPrice);
+      });
+      return () => sub.unsubscribe();
     }
   }, [form, onChange]);
 
@@ -135,8 +135,10 @@ export const DeliveryPriceForm = ({
                     {...field}
                     value={field.value ?? ""}
                     onChange={(e) => {
-                      const value = e.target.value;
-                      field.onChange(value === "" ? null : parseFloat(value));
+                      const inputValue = e.target.value;
+                      field.onChange(
+                        inputValue === "" ? null : parseFloat(inputValue),
+                      );
                     }}
                   />
                 </div>
@@ -145,11 +147,11 @@ export const DeliveryPriceForm = ({
           />
 
           {!hideSubmit && (
-          <Button type="submit" className="mt-4 w-full" disabled={isLoading}>
-            {isLoading
-              ? t("deliveryPriceForm.saving", "Saving...")
-              : t("deliveryPriceForm.save", "Save")}
-          </Button>
+            <Button type="submit" className="mt-4 w-full" disabled={isLoading}>
+              {isLoading
+                ? t("deliveryPriceForm.saving", "Saving...")
+                : t("deliveryPriceForm.save", "Save")}
+            </Button>
           )}
         </div>
       </form>

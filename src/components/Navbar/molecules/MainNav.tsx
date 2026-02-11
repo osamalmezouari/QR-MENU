@@ -7,7 +7,7 @@ import { cn } from "~/utils/cn";
 import { Icons } from "~/components/Icons";
 import { MobileNav } from "./MobileNav";
 import { type Route } from "next";
-import { FeastQRLogo } from "./FeastQRLogo";
+import { RestoriaQRLogo } from "./RestoriaQRLogo";
 
 export type NavItem = {
   title: string | React.ReactNode;
@@ -25,7 +25,10 @@ export function MainNav({ items, children }: MainNavProps) {
   const segment = useSelectedLayoutSegment();
   const [showMobileMenu, setShowMobileMenu] = React.useState<boolean>(false);
 
-  const handleClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+  const handleClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    href: string,
+  ) => {
     if (href.startsWith("/#")) {
       e.preventDefault();
       const id = href.replace("/#", "");
@@ -39,7 +42,7 @@ export function MainNav({ items, children }: MainNavProps) {
   return (
     <div className="flex gap-6 md:gap-10">
       <Link href="/" className="hidden items-center space-x-2 md:flex">
-        <FeastQRLogo />
+        <RestoriaQRLogo />
       </Link>
       {items?.length ? (
         <nav className="hidden gap-8 md:flex">
@@ -50,7 +53,8 @@ export function MainNav({ items, children }: MainNavProps) {
               onClick={(e) => handleClick(e, item.href as string)}
               className={cn(
                 "flex items-center text-sm font-medium transition-colors hover:text-[#FF811A]",
-                item.href.startsWith(`/${segment || ""}`) && !item.href.includes("#")
+                item.href.startsWith(`/${segment || ""}`) &&
+                  !item.href.includes("#")
                   ? "text-[#1C1C1C]"
                   : "text-[#696969]",
                 item.disabled && "cursor-not-allowed opacity-80",
@@ -67,7 +71,7 @@ export function MainNav({ items, children }: MainNavProps) {
         onClick={() => setShowMobileMenu(!showMobileMenu)}
       >
         {showMobileMenu ? <Icons.close /> : <Icons.menu />}
-        <span className="font-bold text-[#1C1C1C]">FeastQR</span>
+        <span className="font-bold text-[#1C1C1C]">Restoria QR</span>
       </button>
       {showMobileMenu && items && (
         <MobileNav items={items}>{children}</MobileNav>

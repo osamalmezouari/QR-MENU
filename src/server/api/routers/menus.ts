@@ -229,6 +229,7 @@ const getFullMenu = async (slug: string, db: PrismaClient) =>
           dishIngredients: {
             select: {
               ingredientName: true,
+              languageId: true,
             },
           },
 
@@ -277,14 +278,15 @@ const fullRestaurantValidationSchema = z.object({
       openTime: z.string().nullable(),
       closeTime: z.string().nullable(),
       isClosed: z.boolean(),
-    })
+    }),
   ),
-  imagePaths: z.object({
-    logo: z.string().nullable().optional(),
-    cover: z.string().nullable().optional(),
-  }).optional(),
+  imagePaths: z
+    .object({
+      logo: z.string().nullable().optional(),
+      cover: z.string().nullable().optional(),
+    })
+    .optional(),
 });
-
 
 export const menusRouter = createTRPCRouter({
   createFullRestaurant: privateProcedure
@@ -317,10 +319,10 @@ export const menusRouter = createTRPCRouter({
 
       if (currentMenuCount >= maxMenus && maxMenus !== 0) {
         if (maxMenus === 0) {
-           throw new TRPCError({
-              code: "FORBIDDEN",
-              message: "You need an active subscription.",
-            });
+          throw new TRPCError({
+            code: "FORBIDDEN",
+            message: "You need an active subscription.",
+          });
         }
         throw new TRPCError({
           code: "FORBIDDEN",
@@ -336,7 +338,10 @@ export const menusRouter = createTRPCRouter({
             name: menuData.name,
             address: menuData.address,
             city: menuData.city,
-            slug: generateMenuSlug({ name: menuData.name, city: menuData.city }),
+            slug: generateMenuSlug({
+              name: menuData.name,
+              city: menuData.city,
+            }),
             userId: ctx.user.id,
             contactNumber: menuData.contactPhoneNumber,
             currencySymbol: menuData.currencySymbol,
@@ -347,7 +352,7 @@ export const menusRouter = createTRPCRouter({
             googleReviewUrl: socials?.googleReviewUrl || null,
             logoImageUrl: imagePaths?.logo || null,
             backgroundImageUrl: imagePaths?.cover || null,
-          }
+          },
         });
 
         // Add Languages
@@ -358,40 +363,42 @@ export const menusRouter = createTRPCRouter({
         // If no default provided but languages exist, pick first
         let specificDefault = defaultLanguageId;
         if (!specificDefault && finalLanguageIds.size > 0) {
-            specificDefault = Array.from(finalLanguageIds)[0];
+          specificDefault = Array.from(finalLanguageIds)[0];
         }
 
         // If no languages at all, add Polish as default fallback (legacy behavior)
         if (finalLanguageIds.size === 0) {
-            // We need the ID for Polish.
-            const polishLang = await prisma.languages.findUnique({ where: { name: POLISH_LANGUAGE_NAME }});
-            if (polishLang) {
-                finalLanguageIds.add(polishLang.id);
-                specificDefault = polishLang.id;
-            }
+          // We need the ID for Polish.
+          const polishLang = await prisma.languages.findUnique({
+            where: { name: POLISH_LANGUAGE_NAME },
+          });
+          if (polishLang) {
+            finalLanguageIds.add(polishLang.id);
+            specificDefault = polishLang.id;
+          }
         }
 
         if (finalLanguageIds.size > 0) {
-             await prisma.menuLanguages.createMany({
-                data: Array.from(finalLanguageIds).map(langId => ({
-                    menuId: newMenu.id,
-                    languageId: langId,
-                    isDefault: langId === specificDefault
-                }))
-            });
+          await prisma.menuLanguages.createMany({
+            data: Array.from(finalLanguageIds).map((langId) => ({
+              menuId: newMenu.id,
+              languageId: langId,
+              isDefault: langId === specificDefault,
+            })),
+          });
         }
 
         // Add Hours
         if (hours && hours.length > 0) {
-            await prisma.businessHours.createMany({
-                data: hours.map(h => ({
-                    menuId: newMenu.id,
-                    dayOfWeek: h.dayOfWeek,
-                    openTime: h.openTime,
-                    closeTime: h.closeTime,
-                    isClosed: h.isClosed
-                }))
-            });
+          await prisma.businessHours.createMany({
+            data: hours.map((h) => ({
+              menuId: newMenu.id,
+              dayOfWeek: h.dayOfWeek,
+              openTime: h.openTime,
+              closeTime: h.closeTime,
+              isClosed: h.isClosed,
+            })),
+          });
         }
 
         return newMenu;
@@ -776,6 +783,14 @@ export const menusRouter = createTRPCRouter({
   upsertDish: privateProcedure
     .input(addDishValidationSchema.extend({ menuId: z.string() }))
     .mutation(({ ctx, input }) => {
+      // Flatten ingredients from all translations
+      const allIngredients = input.translatedDishData.flatMap((translation) =>
+        (translation.ingredients || []).map((ingredientName) => ({
+          ingredientName,
+          languageId: translation.languageId,
+        })),
+      );
+
       return ctx.db.dishes.upsert({
         where: {
           id: input.id || "00000000-0000-0000-0000-000000000000",
@@ -804,9 +819,7 @@ export const menusRouter = createTRPCRouter({
           calories: input.calories ?? null,
           dishIngredients: {
             createMany: {
-              data: input.ingredients.map((ingredient) => ({
-                ingredientName: ingredient,
-              })),
+              data: allIngredients,
             },
           },
         },
@@ -823,9 +836,7 @@ export const menusRouter = createTRPCRouter({
               dishId: input.id,
             },
             createMany: {
-              data: input.ingredients.map((ingredient) => ({
-                ingredientName: ingredient,
-              })),
+              data: allIngredients,
             },
           },
           dishesTranslation: {

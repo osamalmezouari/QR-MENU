@@ -10,7 +10,7 @@ import { LanguageToggle } from "../LanguageToggle/LanguageToggle";
 import { useTranslation } from "react-i18next";
 import { TranslatedText } from "../TranslatedText";
 import { Fraunces, Urbanist } from "next/font/google";
-import { FeastQRLogo } from "./molecules/FeastQRLogo";
+import { RestoriaQRLogo } from "./molecules/RestoriaQRLogo";
 import { cn } from "~/utils/cn";
 import { Icons } from "../Icons";
 import { MobileNav } from "./molecules/MobileNav";
@@ -46,6 +46,10 @@ const navbarItems: NavItem[] = [
     title: <TranslatedText id="navbar.faqs"></TranslatedText>,
     href: "/#faqs" as any,
   },
+  {
+    title: <TranslatedText id="navbar.contact"></TranslatedText>,
+    href: "/#contact" as any,
+  },
 ];
 
 export const Navbar = () => {
@@ -56,10 +60,13 @@ export const Navbar = () => {
   const pathname = usePathname();
   const router = useRouter();
 
-  const handleClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+  const handleClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    href: string,
+  ) => {
     if (href.startsWith("/#")) {
       const id = href.replace("/#", "");
-      
+
       // If we're on the homepage, just scroll to the section
       if (pathname === "/") {
         e.preventDefault();
@@ -75,15 +82,17 @@ export const Navbar = () => {
   };
 
   return (
-    <header className={`${fraunces.variable} ${urbanist.variable} ${urbanist.className} fixed top-0 z-50 w-full border-b border-gray-100 bg-white/95 backdrop-blur-md`}>
+    <header
+      className={`${fraunces.variable} ${urbanist.variable} ${urbanist.className} fixed top-0 z-50 w-full border-b border-gray-100 bg-white/95 backdrop-blur-md`}
+    >
       <div className="container flex h-20 items-center justify-between py-4">
         {/* Left - Logo */}
         <Link href="/" className="flex items-center">
-          <FeastQRLogo />
+          <RestoriaQRLogo />
         </Link>
 
         {/* Center - Navigation Links */}
-        <nav className="hidden absolute left-1/2 -translate-x-1/2 gap-8 md:flex">
+        <nav className="absolute left-1/2 hidden -translate-x-1/2 gap-8 md:flex">
           {navbarItems.map((item, index) => (
             <Link
               key={index}
@@ -108,12 +117,12 @@ export const Navbar = () => {
           ) : (
             <Link
               href="/login"
-              className="hidden md:inline-flex items-center justify-center rounded-lg border-2 border-[#FF811A] bg-[#FF811A] px-6 py-2 text-sm font-medium text-white transition-all hover:bg-transparent hover:text-[#FF811A]"
+              className="hidden items-center justify-center rounded-lg border-2 border-[#FF811A] bg-[#FF811A] px-6 py-2 text-sm font-medium text-white transition-all hover:bg-transparent hover:text-[#FF811A] md:inline-flex"
             >
               {t("navbar.login")}
             </Link>
           )}
-          
+
           {/* Mobile Menu Button */}
           <button
             className="flex items-center md:hidden"
@@ -123,11 +132,9 @@ export const Navbar = () => {
           </button>
         </div>
       </div>
-      
+
       {/* Mobile Menu */}
-      {showMobileMenu && (
-        <MobileNav items={navbarItems} />
-      )}
+      {showMobileMenu && <MobileNav items={navbarItems} />}
     </header>
   );
 };

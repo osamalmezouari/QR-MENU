@@ -4,6 +4,7 @@ import Link from "next/link";
 import { type PropsWithChildren } from "react";
 import { withPublicRoute } from "~/providers/AuthProvider/withPublicRoute";
 import { Fraunces, Urbanist } from "next/font/google";
+import { useTranslation } from "react-i18next";
 
 // Fraunces - Elegant serif font for headings (same as landing page)
 const fraunces = Fraunces({
@@ -20,6 +21,7 @@ const urbanist = Urbanist({
 });
 
 const Layout = ({ children }: PropsWithChildren) => {
+  const { t } = useTranslation();
   return (
     <div
       className={`${fraunces.variable} ${urbanist.variable} ${urbanist.className} flex h-screen w-screen overflow-hidden bg-[#F8FAFC]`}
@@ -58,7 +60,7 @@ const Layout = ({ children }: PropsWithChildren) => {
                 />
               </svg>
             </div>
-            <span className="text-xl font-semibold text-white">FeastQR</span>
+            <span className="text-xl font-semibold text-white">Restoria QR</span>
           </Link>
         </div>
 
@@ -70,7 +72,7 @@ const Layout = ({ children }: PropsWithChildren) => {
           </p>
           <div className="mt-4">
             <p className="font-semibold text-[#FF811A]">Restaurant Owner</p>
-            <p className="text-sm text-white/70">Happy FeastQR Customer</p>
+            <p className="text-sm text-white/70">Happy Restoria QR Customer</p>
           </div>
         </div>
       </div>
@@ -85,7 +87,7 @@ const Layout = ({ children }: PropsWithChildren) => {
         {/* Footer */}
         <div className="px-8 py-6 text-center lg:text-left">
           <p className="text-sm text-gray-400">
-            © 2024 FeastQR. All rights reserved.
+            {t("footer.allRightsReserved", { year: new Date().getFullYear() })}
           </p>
         </div>
       </div>
